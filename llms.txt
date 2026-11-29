@@ -19,6 +19,7 @@
 
 ## ブログ（AI導入の実践知）
 
+- [Claude Codeは、仕事の用途を前置きに書き足しただけで手数が6割増えた](https://ngraph.jp/blog/20261129-claude-code-maeoki-tesuu)
 - [「取ってきて実行する命令は安全検査に止められる」と書いたスキルが、Claudeの公式マーケットにあった](https://ngraph.jp/blog/20261128-convex-skill-anzen-kensa)
 - [79%と25%、OpenAIの社内でAIに任せた研究の仕事は種類で成功率が3倍開いていた](https://ngraph.jp/blog/20261127-openai-ai-seikouritsu-shurui)
 - [同じサーバーに置いたAIの見張り役は、合図を受け取って354件の攻撃を全部通した](https://ngraph.jp/blog/20261126-ai-mihari-onaji-server)
