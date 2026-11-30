@@ -659,6 +659,14 @@
   "sub": "予備研究の報告",
   "title": "Claude Codeは、前置きで手数が増えた"
  },
+ "20261130-fukui-kencho-ai-shirabemono": {
+  "article_h1": "391分と10分、福井県庁の30人の実証でAIが一番役に立たなかったのは調べものだった",
+  "fs": 47,
+  "pattern": "c7-chara",
+  "scene": "o10_chart_board",
+  "sub": "福井県庁30人の実証。プログラミングは391分",
+  "title": "AIは、調べものでは10分しか削れなかった"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,
