@@ -667,6 +667,13 @@
   "sub": "福井県庁30人の実証。プログラミングは391分",
   "title": "AIは、調べものでは10分しか削れなかった"
  },
+ "20261201-doordash-kensaku-kirihanashi": {
+  "article_h1": null,
+  "fs": 47,
+  "pattern": "c7-bignumber",
+  "sub": "AIの内蔵検索を自前に切り出して",
+  "title": "DoorDashは、検索代を減らした"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,
