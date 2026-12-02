@@ -19,6 +19,7 @@
 
 ## ブログ（AI導入の実践知）
 
+- [5分と30分、AIのキャッシュが消えるまでの差で、作り直しの代金は請求の23.1%と9.3%に分かれた](https://ngraph.jp/blog/20261202-cache-jumyo-kyukei)
 - [DoorDashは、AIに任せていた検索を自前に切り出して、検索代を98%減らした](https://ngraph.jp/blog/20261201-doordash-kensaku-kirihanashi)
 - [391分と10分、福井県庁の30人の実証でAIが一番役に立たなかったのは調べものだった](https://ngraph.jp/blog/20261130-fukui-kencho-ai-shirabemono)
 - [Claude Codeは、仕事の用途を前置きに書き足しただけで手数が6割増えた](https://ngraph.jp/blog/20261129-claude-code-maeoki-tesuu)

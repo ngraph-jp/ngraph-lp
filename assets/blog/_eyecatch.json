@@ -674,6 +674,14 @@
   "sub": "AIの内蔵検索を自前に切り出して",
   "title": "DoorDashは、検索代を減らした"
  },
+ "20261202-cache-jumyo-kyukei": {
+  "article_h1": "5分と30分、AIのキャッシュが消えるまでの差で、作り直しの代金は請求の23.1%と9.3%に分かれた",
+  "fs": 42,
+  "pattern": "c7-chara",
+  "scene": "o12_calendar_hourglass",
+  "sub": "休憩1回で、前置き全体が作り直しに",
+  "title": "Claudeのキャッシュは、5分で消える"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,

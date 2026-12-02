@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+<title>5分と30分、AIのキャッシュが消えるまでの差で、作り直しの代金は請求の23.1%と9.3%に分かれた | NGraphブログ</title>
+<meta name="description" content="Claudeのキャッシュは既定5分、GPT-5.6以降は既定30分。Requestyの30日の実測では、作り直しの代金が請求の23.1%と9.3%に分かれました。寿命をそろえると差が消える理由と、人の間に合わせた選び方を整理します。">
+<meta property="og:title" content="5分と30分、AIのキャッシュが消えるまでの差で、作り直しの代金は請求の23.1%と9.3%に分かれた | NGraphブログ">
+<meta property="og:description" content="Claudeのキャッシュは既定5分、GPT-5.6以降は既定30分。Requestyの30日の実測では、作り直しの代金が請求の23.1%と9.3%に分かれました。寿命をそろえると差が消える理由と、人の間に合わせた選び方を整理します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ngraph.jp/blog/20261202-cache-jumyo-kyukei">
+<meta property="og:site_name" content="株式会社NGraph">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ngraph.jp/assets/blog/20261202-cache-jumyo-kyukei.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ngraph.jp/blog/20261202-cache-jumyo-kyukei">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ngraph-zen.css?v=25">
+<style>.a-faq details{border:1px solid var(--border);border-radius:3px;background:var(--bg-card);margin-bottom:10px;padding:0 18px}.a-faq summary{font-family:var(--serif);font-size:.92rem;font-weight:700;line-height:1.7;padding:14px 0;cursor:pointer;list-style:none;position:relative;padding-right:26px}.a-faq summary::after{content:"＋";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--accent)}.a-faq details[open] summary::after{content:"−"}.a-faq details p{font-size:.86rem;color:var(--text-2);line-height:2;padding:0 0 16px}.a-note{background:rgba(166,58,36,.05);border-left:2.5px solid var(--accent);padding:16px 20px;border-radius:0 3px 3px 0;font-size:.88rem;color:var(--text-2);line-height:2.1;margin:26px 0}.a-note strong{color:var(--text)}.a-table-wrap{overflow-x:auto;margin:18px 0}.a-table{width:100%;border-collapse:collapse;font-size:.84rem}.a-table th,.a-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;line-height:1.8;color:var(--text-2)}.a-table th{background:rgba(166,58,36,.05);color:var(--text);font-weight:700;white-space:nowrap}.a-eyecatch{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;margin:24px 0 8px}.a-fig-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:22px 18px 14px;margin:26px 0;overflow-x:auto}.a-fig-title{font-family:var(--serif);font-size:.95rem;font-weight:700;text-align:center;margin-bottom:10px;color:var(--text)}.a-fig-cap{font-size:.8rem;color:var(--text-3);line-height:1.95;margin-top:10px}.a-src{border-top:1px solid var(--border);margin-top:34px;padding-top:16px;font-size:.78rem;color:var(--text-3);line-height:2}.a-src a{color:var(--text-3);text-decoration:underline}.a-toc{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:16px 20px;margin:20px 0;font-size:.86rem;color:var(--text-2);line-height:2}.a-toc strong{color:var(--text)}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "5分と30分、AIのキャッシュが消えるまでの差で、作り直しの代金は請求の23.1%と9.3%に分かれた",
+  "image": "https://ngraph.jp/assets/blog/20261202-cache-jumyo-kyukei.jpg",
+  "description": "Claudeのキャッシュは既定5分、GPT-5.6以降は既定30分。Requestyの30日の実測では、作り直しの代金が請求の23.1%と9.3%に分かれました。寿命をそろえると差が消える理由と、人の間に合わせた選び方を整理します。",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "inLanguage": "ja",
+  "mainEntityOfPage": "https://ngraph.jp/blog/20261202-cache-jumyo-kyukei",
+  "author": {
+    "@type": "Person",
+    "name": "髙橋 真吾",
+    "jobTitle": "代表取締役",
+    "url": "https://ngraph.jp/company#team",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "株式会社NGraph",
+      "url": "https://ngraph.jp/"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "株式会社NGraph",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ngraph.jp/assets/ngraph-logo-circle.png"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "短い前置きでも、キャッシュされるのか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "最小の長さがあります。Claudeは、Opus 5.5、Sonnet 5.5、Haiku 5.5で512トークンです。OpenAIは、GPT-5.6以降で1,024トークンです。Claudeは、これより短いとキャッシュされず、エラーも返らないと書いています。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "GPTのほうが、Claudeより安いと言えるのか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "言えません。Requestyの30日の実測では、作り直しの代金がClaudeで23.1%、GPTで9.3%でした。ただし同社の試算では、寿命をそろえると、どちらも8.7%です。差は、モデルの優劣ではなく、寿命の設定の差でした。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "休憩中に小さな呼び出しを送る温め直しは、試してよいか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Requestyの再生試算では、Claudeの請求について純節約が約8〜9%でした。同社の記録での試算です。自社では、キャッシュの書き込みと読み出しの記録で、温め直しの呼び出し代を引いたあとの差を試算してから決めます。"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="header scrolled">
+  <div class="header-inner">
+    <a href="/" class="brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span><small class="brand-kana">エヌグラフ</small></a>
+    <button class="nav-toggle" aria-label="メニュー" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="/fde/">AI現場実装</a>
+      <a href="/drill/">セキュリティ</a>
+      <a href="/localai/">Local AI</a>
+      <a href="/cases/">企業分析</a>
+      <a href="/blog/" aria-current="page">ブログ</a>
+      <a href="/company">会社概要</a>
+      <a href="/entry" class="nav-cta">無料で相談する</a>
+      <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/">EN</a></span>
+    </nav>
+  </div>
+</header>
+<script data-chrome="navjs">(function(){var h=document.querySelector(".header"),t=document.getElementById("navToggle"),n=document.getElementById("nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})}if(h&&!h.classList.contains("scrolled")){var f=function(){h.classList.toggle("scrolled",window.scrollY>20)};window.addEventListener("scroll",f,{passive:true});f()}})();</script>
+
+<article class="article-wrap">
+  <div class="a-label">Evening Deep Dive</div>
+  <h1>5分と30分、AIのキャッシュが消えるまでの差で、作り直しの代金は請求の23.1%と9.3%に分かれた</h1>
+  <span class="a-date">2026.12.02 夕 ｜ 株式会社NGraph</span>
+  <img class="a-eyecatch" src="/assets/blog/20261202-cache-jumyo-kyukei.jpg" alt="左に題字「Claudeのキャッシュは、5分で消える」、補足は「休憩1回で、前置き全体が作り直しに」。右に砂時計とカレンダーの線画">
+
+<p>AIが読んだ長い前置きを安く読み直すキャッシュには、寿命があります。</p>
+<p>寿命の既定は、Claudeが5分、OpenAIのGPT-5.6以降が30分です。人が確認や承認や休憩で5分を超えて手を止めると、Claudeでは長い前置きの全体が、書き込み料金で作り直しになります。</p>
+<p>AIの窓口を一本化するサービスを売るRequestyが、2026年12月1日に30日分の実測を公表しました。期限切れのキャッシュを作り直す費用は、Claudeの請求の23.1%、GPTでは9.3%でした。</p>
+<p>ただし同社の試算では、寿命をそろえた途端に差が消えました。差はAIの優劣ではなく、寿命の設定の差でした。私たちは公式の仕様と突き合わせて読み、AIに仕事を渡して人が承認する運用で、何を決めればよいかを整理しました。</p>
+
+<h2>寿命はClaudeが5分、GPT-5.6以降が30分</h2>
+<p>キャッシュとは、AIが一度読んだ長い前置きを、しばらく手元に置いておく仕組みです。前置きとは、指示書や資料、これまでのやり取りなど、毎回AIに送る部分を指します。置いてあれば、安く読み直せます。値段を決める単位はトークンで、AIが文字を数える単位のことです。</p>
+<p>Anthropicの公式ドキュメントによると、Claudeのキャッシュの既定の寿命は5分です。キャッシュした内容が使われるたびに、追加費用なしで寿命が延びます。寿命は、キャッシュを書く、または読むリクエストの開始から数えます。応答の終わりからではありません。</p>
+<p>5分で短いときは、追加費用で1時間の寿命も選べます。OpenAIの対応モデルは、キャッシュを既定で自動にしています。GPT-5.6以降の既定の寿命は30分です。Responses APIでは、最低12時間の寿命も選べます。</p>
+<p>寿命が指すのは、「使われないまま」の時間です。AIが続けて動いているあいだは、使うたびに寿命が延びるので、キャッシュは切れません。切れるのは、人の確認や承認や休憩で、AIへの次の依頼が空いたときです。</p>
+
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>項目</th><th>Claude（Anthropic）</th><th>OpenAI（GPT-5.6以降）</th></tr></thead>
+<tbody>
+<tr><td>既定の寿命</td><td>5分。使われるたびに追加費用なしで延びる</td><td>30分</td></tr>
+<tr><td>長い寿命</td><td>1時間（書き込みは基本入力価格の2倍）</td><td>最低12時間（Responses API。書き込みは通常入力の2.5倍）</td></tr>
+<tr><td>書き込み</td><td>5分寿命は基本入力価格の1.25倍</td><td>30分寿命は通常入力の1.25倍</td></tr>
+<tr><td>読み出し</td><td>0.1倍。Opus 5.5とSonnet 5.5は0.05倍</td><td>多くのモデルで0.1倍。GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6.1 Terraは0.05倍</td></tr>
+<tr><td>最小の長さ</td><td>Opus 5.5、Sonnet 5.5、Haiku 5.5は512トークン</td><td>1,024トークン</td></tr>
+</tbody></table></div>
+<p class="a-fig-cap">表1　キャッシュの寿命と値段（出所は記事末の参考枠のAnthropic2本とOpenAI1本）</p>
+
+<p>倍率はどれも、通常の入力価格に足す額ではなく、書き込みの総額にかかります。例えばClaudeの5分寿命なら、書き込みの代金は基本入力価格の1.25倍そのものです。</p>
+<p>GPT-5.6より前のモデルは、仕組みが別になっています。設定はin_memoryと24hの2つで、in_memoryは使われない状態でおよそ5〜10分、最長1時間という寿命です。24hは、およそ30分から最長24時間残ります。前のモデルに、書き込みの追加料金はありません。</p>
+<p>倍率そのものの話は、以前の記事<a href="/blog/20260820-ai-token-cost">AIの請求は、文字ではなく画像で膨らむ</a>で書きました。この記事では、寿命と人の“間”に絞って話を進めます。</p>
+
+<h2>休憩1回で、代金は0.04ドルから1.05ドルになる</h2>
+<p>Requestyの記事に、わかりやすい例があります。210,000トークンの前置きを持つOpus 5.5のセッションで8分休むと、0.04ドルのキャッシュ読みが、1.05ドルの書き込みに変わる例です。</p>
+
+<div class="a-fig-wrap">
+<p class="a-fig-title">休憩1回で、代金は0.04ドルから1.05ドルへ</p>
+<svg viewBox="0 0 1200 486" width="100%" style="min-width:640px" role="img" aria-label="休憩1回で、代金は0.04ドルから1.05ドルへ"><text x="600.0" y="44" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#5c544a" font-weight="500" text-anchor="middle">210,000トークンのOpus 5.5のセッションで8分休んだ例</text><rect x="220" y="315" width="220" height="20" rx="3" fill="#a63a24"/><text x="330" y="297" font-family="'Zen Kaku Gothic New',sans-serif" font-size="46" fill="#a63a24" font-weight="900" text-anchor="middle">0.04ドル</text><text x="330" y="369" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">キャッシュが生きていた場合</text><rect x="700" y="125" width="220" height="210" rx="3" fill="#cfc5b4"/><text x="810" y="107" font-family="'Zen Kaku Gothic New',sans-serif" font-size="46" fill="#5c544a" font-weight="900" text-anchor="middle">1.05ドル</text><text x="810" y="369" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">8分休んで再開</text><line x1="570" y1="76" x2="570" y2="384" stroke="#8a8172" stroke-width="1" stroke-dasharray="4 4"/><text x="600.0" y="428.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">同じ前置きでも、再開までの間で代金が変わる</text><text x="8" y="470" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：Requesty（2026年12月1日）</text></svg>
+</div>
+<p class="a-fig-cap">図1　休憩1回あたりの代金の例（Opus 5.5・210,000トークン）</p>
+
+<p>この金額は、Opus 5.5の100万トークンあたりの価格でも確かめられました。キャッシュ読みが0.20ドル、5分寿命の書き込みが5ドルなので、210,000トークンでは約0.04ドルと1.05ドルになります。</p>
+<p>原因は、人が手を止めた8分です。再開の最初の1回で、前置きの全体を書き込み料金で払い直すことになります。</p>
+<p>同社は、休憩のたびにかかる額を期待コストとして出しました。5〜30分の休憩1回あたり、Opus 5.5が0.86ドル、GPT-6.1 Solが0.008ドルでした。</p>
+<p>取りこぼし率は、再開の1回が、直前のプロンプトの10%未満しかキャッシュから読めなかった割合です。Opus 5.5は81.0%、GPT-6.1 Solは2.3%でした。同じ5〜30分の休憩でも、寿命が5分のモデルと30分のモデルで、結果は大きく分かれました。</p>
+<p>私たちがこの数字で気になったのは、休憩の長さです。自社の運用に置き換えて、承認待ちの長さを数え直す必要があると考えました。1回の休憩に何分かかるかは、AIの設定ではなく、人の運用で決まります。承認の待ち時間も、会議も、昼休みも、同じ扱いになります。</p>
+
+<h2>23.1%と9.3%の差は、寿命の設定の差だった</h2>
+<p>30日の合計では、期限切れのキャッシュを作り直す費用が、Claudeの請求の23.1%、GPTの請求の9.3%でした。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">作り直しの代金は、請求の23.1%と9.3%に分かれた</p>
+<svg viewBox="0 0 1200 486" width="100%" style="min-width:640px" role="img" aria-label="作り直しの代金は、請求の23.1%と9.3%に分かれた"><text x="600.0" y="44" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#5c544a" font-weight="500" text-anchor="middle">Requestyの30日の実測。期限切れのキャッシュを作り直す費用が請求に占める割合</text><rect x="220" y="125" width="220" height="210" rx="3" fill="#a63a24"/><text x="330" y="107" font-family="'Zen Kaku Gothic New',sans-serif" font-size="46" fill="#a63a24" font-weight="900" text-anchor="middle">23.1%</text><text x="330" y="369" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">Claude</text><rect x="700" y="251" width="220" height="84" rx="3" fill="#cfc5b4"/><text x="810" y="233" font-family="'Zen Kaku Gothic New',sans-serif" font-size="46" fill="#5c544a" font-weight="900" text-anchor="middle">9.3%</text><text x="810" y="369" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">GPT</text><line x1="570" y1="76" x2="570" y2="384" stroke="#8a8172" stroke-width="1" stroke-dasharray="4 4"/><text x="600.0" y="428.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">同じ30日でも、キャッシュを作り直す代金の重さは違った</text><text x="8" y="470" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：Requesty（2026年12月1日）。2026年10月24日〜11月22日の本番トラフィック</text></svg>
+</div>
+<p class="a-fig-cap">図2　作り直しの代金が請求に占める割合（Requestyの30日の実測）</p>
+
+<p>休憩の長さで内訳を見ます。5〜30分の休憩では、Claudeが15.2%、GPTが0.8%でした。30分を超える休憩では、Claudeが7.8%、GPTが8.5%でした。</p>
+<p>読み方を整理します。Claudeの5分は5〜30分の休憩で切れ、GPTの30分は切れません。30分を超えれば、どちらも切れます。</p>
+<p>では寿命をそろえると、どうなるのか。同社は同じ30日の記録に寿命を当てはめて、再計算しました。寿命が5分なら、Claudeが27.5%、GPTが35.6%と出ました。寿命が30分なら、どちらも8.7%です。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">寿命をそろえると、差は消える</p>
+<svg viewBox="0 0 1200 380" width="100%" style="min-width:640px" role="img" aria-label="寿命をそろえると、差は消える"><text x="600.0" y="44" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#5c544a" font-weight="500" text-anchor="middle">同社の試算。作り直しの代金が請求に占める割合</text><text x="274" y="101" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">寿命5分のGPT</text><rect x="292" y="76" width="708" height="34" rx="2" fill="#a63a24"/><text x="1012" y="102" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#a63a24" font-weight="900" text-anchor="start">35.6%</text><text x="274" y="153" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">寿命5分のClaude</text><rect x="292" y="128" width="546" height="34" rx="2" fill="#a63a24"/><text x="850" y="154" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#a63a24" font-weight="900" text-anchor="start">27.5%</text><text x="274" y="205" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">寿命30分のClaude</text><rect x="292" y="180" width="173" height="34" rx="2" fill="#cfc5b4"/><text x="477" y="206" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">8.7%</text><text x="274" y="257" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">寿命30分のGPT</text><rect x="292" y="232" width="173" height="34" rx="2" fill="#cfc5b4"/><text x="477" y="258" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">8.7%</text><text x="600.0" y="322.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">差の正体は、モデルの優劣ではなくキャッシュの寿命の設定だった</text><text x="8" y="364" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：Requesty（2026年12月1日）の試算</text></svg>
+</div>
+<p class="a-fig-cap">図3　寿命をそろえた試算（同社が同じ記録に5分と30分を当てはめた結果）</p>
+
+<p>差の正体は、寿命の設定でした。モデルの出来を比べた数字ではありません。寿命が5分の試算では、GPTのほうが重くなりました。理由は私たちには言えません。言えるのは、寿命をそろえると両者が同じ8.7%になったことまでです。</p>
+<p>数字の出どころには注意が必要です。Requestyは、複数のAIを一本の窓口で使えるようにするサービスを売る会社です。対象は2026年10月24日から11月22日までの30日間の本番トラフィックで、Claude Code、OpenCode、Codex、Pi、Kilo経由の利用でした。プロンプトの本文は見ず、トークンと課金のカウンタだけで数えたものです。</p>
+<p>GPTの比較対象には、GPT-6.1 Solを使っています。30分はOpenAIの文書の既定値だと、同社は書いています。これは同社の集計と試算で、業界全体の数字としては読めません。自社の割合は、自社の請求で測ってください。</p>
+<p>御社でAIに仕事を渡しているなら、まず使っているモデルの寿命が5分なのか30分なのかを確かめてください。次に、人が手を止める時間がその寿命のどちら側に入るかを見ましょう。</p>
+
+<h2>人の“間”に合わせて、寿命と承認の置き方を決める</h2>
+<p>AIエージェントに仕事を渡す運用では、人が確認や承認で止まる時間が必ず生まれます。AIに道具を持たせ、人の確認をどこに挟むかを決める枠組みの名前がハーネスです。キャッシュの寿命は、その設計に直結します。人の間の長さで、選ぶものが変わるからです。</p>
+
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>選択肢</th><th>中身</th><th>代金の変わり方</th><th>向く場面</th></tr></thead>
+<tbody>
+<tr><td>既定のまま</td><td>Claudeは5分、GPT-5.6以降は30分</td><td>寿命の追加料金なし</td><td>人の間が数分以内に収まる仕事</td></tr>
+<tr><td>寿命を延ばす</td><td>Claudeは1時間、OpenAIは最低12時間</td><td>書き込みがClaudeで2倍、OpenAIで2.5倍</td><td>5分を超える間が何度も起きる仕事</td></tr>
+<tr><td>承認をまとめる</td><td>人の確認を1か所に寄せ、止まる回数を減らす</td><td>寿命の追加料金は要らない</td><td>確認の位置を動かせる仕事</td></tr>
+<tr><td>温め直し</td><td>休憩中にごく小さな呼び出しを送り、キャッシュを生かし続ける</td><td>同社の再生試算で、純節約は約8〜9%</td><td>休憩が長引く時間帯がわかる仕事</td></tr>
+</tbody></table></div>
+<p class="a-fig-cap">表2　人の間への対応（出所は表1の3本とRequesty）</p>
+
+<p>温め直しの純節約は、同社がClaudeの請求について、過去の記録を再生して出した試算です。純とは、温め直しの呼び出し代を引いたあとの節約のことです。Claudeは、キャッシュが使われるたびに追加費用なしで寿命が延びるので、小さな呼び出しでも寿命を延ばせます。</p>
+<p>寿命を延ばす選択は、代金の上乗せと引き換えです。例えば210,000トークンの前置きを、Opus 5.5の1時間寿命で書くと、100万トークンあたり8ドルなので約1.68ドルになります。5分寿命の1.05ドルより高い額です。</p>
+<p>承認をまとめる効果も、算数で見てみましょう。例えば、8分かかる承認がAIの作業の途中に5回入る仕事だとします。毎回キャッシュが切れるなら、書き込みの1.05ドルが5回で、5.25ドルかかります。承認を作業の最後の1回にまとめられれば、作り直しは1回で、1.05ドルですむ計算です。これは上の価格だけで組んだ例で、実際の仕事では前置きの長さも休憩の長さも違うでしょう。</p>
+<p>判断の順番は3つあります。1つ目は、人の間の長さを測ること。2つ目は、承認をまとめて間の回数を減らせるかの確認。3つ目に、減らせない間が残った場合の試算が来ます。寿命を延ばす場合と温め直しの場合を、自社の記録で比べてください。</p>
+
+<div class="a-note"><strong>私たちの一次体験：</strong>NGraphでは、Claudeの定時タスクを回しています。毎日決まった時刻に、AIが人のいない状態で記事を書くなどの仕事です。2026年10月14日から28日まで、ブログ系の4つのタスクが、同じ止まり方を毎回していました。AIが道具を使う許可を人に求めたまま誰も答えず、15分たって接続が切れる、という止まり方です。アプリのログで確かめました。人の承認を待つ間に、AIが止まって待つ時間は、15分という単位で実際に生まれていました。Claudeの既定の寿命5分を超える長さです。直し方は、人のいない状態で回すものを、最初から承認の要らない設定で作り直すことでした（10月28日）。ただし、この止まり方でキャッシュの作り直しがいくらかかったかは測っていません。この定時タスクはAPIの従量課金ではなく、請求額も数えていないためです。言えるのは、承認待ちの間が私たちの運用でも5分を超えて生まれていたことと、間をなくす方向で直したことまでです。</div>
+
+<p>私たちの運用では、寿命を延ばすより先に、承認そのものを減らす側で直しました。どこで人が確認し、どこをAIに任せ切るか。現場に入って一緒に決めます。<a href="/entry">無料で相談する</a></p>
+
+<h2>よくある失敗は3つ</h2>
+<ul>
+<li><strong>差をAIの優劣と読んで、乗り換える。</strong>寿命をそろえた同社の試算では、ClaudeもGPTも8.7%でした。見るのはモデル名より、自社の人の間と寿命の組み合わせです。</li>
+<li><strong>寿命を「応答が終わってから5分」と数える。</strong>公式は、キャッシュを書く、または読むリクエストの開始から数えると書いています。応答に時間がかかる仕事ほど、手元の感覚より早く切れます。</li>
+<li><strong>23.1%を自社の割合として使う。</strong>同社を経由した30日、5つのツールでの利用で測った数字にすぎません。自社の割合は、キャッシュの書き込みと読み出しのトークン数を日ごとに並べて測ります。</li>
+</ul>
+
+<h2>よくある質問</h2>
+<div class="a-faq">
+  <details><summary>短い前置きでも、キャッシュされるのか</summary><p>最小の長さがあります。Claudeは、Opus 5.5、Sonnet 5.5、Haiku 5.5で512トークンです。OpenAIは、GPT-5.6以降で1,024トークンです。Claudeは、これより短いとキャッシュされず、エラーも返らないと書いています。</p></details>
+  <details><summary>GPTのほうが、Claudeより安いと言えるのか</summary><p>言えません。Requestyの30日の実測では、作り直しの代金がClaudeで23.1%、GPTで9.3%でした。ただし同社の試算では、寿命をそろえると、どちらも8.7%です。差は、モデルの優劣ではなく、寿命の設定の差でした。</p></details>
+  <details><summary>休憩中に小さな呼び出しを送る温め直しは、試してよいか</summary><p>Requestyの再生試算では、Claudeの請求について純節約が約8〜9%でした。同社の記録での試算です。自社では、キャッシュの書き込みと読み出しの記録で、温め直しの呼び出し代を引いたあとの差を試算してから決めます。</p></details>
+</div>
+
+<h2>明日やること</h2>
+<p>担当者に頼むことは1つです。AIに仕事を渡している運用を1つ選び、直近1週間のキャッシュの書き込みと読み出しのトークン数を、時刻ごとに並べてもらってください。Claudeの応答に付く利用量の欄では、cache_creation_input_tokensが書き込み、cache_read_input_tokensが読み出しを表します。</p>
+<p>書き込みが急に増えた時刻に、人が5分を超えて止まっていないかを、承認の記録と並べて確かめましょう。止まっていたなら、承認の置き場所を動かせるかが、最初の決めどころです。</p>
+<p>その数で、寿命を延ばすか、承認をまとめるかを決めましょう。</p>
+
+<div class="a-cta">
+  <p style="font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--text)">AIに仕事を渡し、人がどこで確認するか。一緒に決めます。</p>
+  <p>NGraphは福井市の会社です。福井・石川・富山は訪問、それ以外の地域はオンラインで、エンジニアが現場に入ってAIを業務に組み込みます。</p>
+  <a href="/entry" class="btn btn-primary">無料で相談する</a>
+  <p style="margin-top:14px;font-size:.78rem"><a href="/fde/" style="color:var(--accent);border-bottom:1px solid var(--accent)">AI現場実装（FDE）のサービス詳細はこちら →</a></p>
+</div>
+<div class="a-src">参考（一次情報）：Requestyは発表日、そのほかは閲覧日（2026年12月2日）<br>
+・Anthropic「<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Prompt caching</a>」（閲覧日 2026年12月2日）<br>
+・Anthropic「<a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Pricing</a>」（閲覧日 2026年12月2日）<br>
+・OpenAI「<a href="https://developers.openai.com/api/docs/guides/prompt-caching" target="_blank" rel="noopener">Prompt caching</a>」（閲覧日 2026年12月2日）<br>
+・Requesty「<a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" target="_blank" rel="noopener">Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses</a>」（2026年12月1日）</div>
+
+  <a href="/blog/" class="a-back">← ブログ一覧に戻る</a>
+</article>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
+      <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
+      <a href="/entry" class="footer-cta">無料で相談する →</a>
+    </div>
+    <nav class="footer-nav" aria-label="サイトマップ">
+      <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>
+      <div><h4>プロダクト</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="/company#tech">構造化技術</a></div>
+      <div><h4>記事・無料ツール</h4><a href="/blog/">ブログ</a><a href="/cases/">企業分析（アルケー）</a></div>
+      <div><h4>会社</h4><a href="/company">会社概要</a><a href="/recruit">採用</a><a href="/entry">お問い合わせ</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="規約"><a href="/privacy">プライバシーポリシー</a><a href="/legal">特定商取引法に基づく表記</a><a href="/en/">English</a></nav>
+  </div>
+</footer>
+<script>
+</script>
+</body>
+</html>
