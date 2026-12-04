@@ -19,6 +19,7 @@
 
 ## ブログ（AI導入の実践知）
 
+- [重みを公開したAIの首位は、有料AIの93日前の点数にいる](https://ngraph.jp/blog/20261204-open-weight-93nichi-okure)
 - [NSAが棚卸しを求めた256ビットの楕円曲線で、うちのサイトの証明書は署名されていた](https://ngraph.jp/blog/20261203-nsa-taiyoshi-angou-shomei)
 - [5分と30分、AIのキャッシュが消えるまでの差で、作り直しの代金は請求の23.1%と9.3%に分かれた](https://ngraph.jp/blog/20261202-cache-jumyo-kyukei)
 - [DoorDashは、AIに任せていた検索を自前に切り出して、検索代を98%減らした](https://ngraph.jp/blog/20261201-doordash-kensaku-kirihanashi)
