@@ -1,20 +1,35 @@
 // ngraph.jp Worker: /api/* をFunctionsへ、その他は静的アセットへ
 import { onRequestPost as ask } from './functions/api/ask.js';
+import { secure, securityTxt } from './functions/lib/security.js';
 
 export default {
   async fetch(request, env, ctx) {
-    const { pathname } = new URL(request.url);
-    // 取引先チェックは 2026-10-19 に公開を終え、社内のスキルだけで使う（functions/ のコードは社内から呼ぶ）。
-    if (pathname === '/check' || pathname === '/check/' || pathname === '/api/kcheck' || pathname === '/api/lead') {
-      return gone();
+    const url = new URL(request.url);
+    // http で来た人は https へ送る（本番の名前だけ。手元の localhost は送らない）
+    if (url.protocol === 'http:' && HTTPS_HOSTS.has(url.hostname)) {
+      url.protocol = 'https:';
+      // 301 はブラウザが覚える。設定を誤った時に抜け出せるよう、覚える時間を5分にしておく（HSTS を延ばす時に一緒に延ばす）
+      return secure(new Response(null, { status: 301, headers: { location: url.toString(), 'cache-control': 'max-age=300' } }));
     }
-    if (pathname === '/api/ask') {
-      if (request.method === 'POST') return ask({ request, env });
-      return methodNotAllowed();
-    }
-    return injectJpWrap(await env.ASSETS.fetch(request));
+    return secure(await route(request, env, url.pathname));
   },
 };
+
+const route = async (request, env, pathname) => {
+  // 取引先チェックは 2026-10-19 に公開を終え、社内のスキルだけで使う（functions/ のコードは社内から呼ぶ）。
+  if (pathname === '/check' || pathname === '/check/' || pathname === '/api/kcheck' || pathname === '/api/lead') {
+    return gone();
+  }
+  if (pathname === '/api/ask') {
+    if (request.method === 'POST') return ask({ request, env });
+    return methodNotAllowed();
+  }
+  if (pathname === '/.well-known/security.txt') return securityTxt();
+  return injectJpWrap(await env.ASSETS.fetch(request));
+};
+
+// http から https へ送る名前（本番だけ）。守りの設定と security.txt は functions/lib/security.js
+const HTTPS_HOSTS = new Set(['ngraph.jp', 'www.ngraph.jp']);
 
 // 日本語の折返し（js/jp-wrap.js）を全HTMLの <head> 末尾に差し込む。
 // 記事97本＋今後の記事にタグを書かずに済ませるため、配信時に付ける（2026-09-05）
