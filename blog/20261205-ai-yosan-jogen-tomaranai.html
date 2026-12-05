@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+<title>Google Cloudの予算はAIの請求を止めず、Claudeの上限は仕事ごと止める | NGraphブログ</title>
+<meta name="description" content="Google Cloudの予算は請求を止めません。Claudeの上限は請求も仕事も止め、OpenAIは見張りと強制を選べます。3社の公式資料から、上限とアラートを仕事ごとに使い分ける順番を整理します。">
+<meta property="og:title" content="Google Cloudの予算はAIの請求を止めず、Claudeの上限は仕事ごと止める | NGraphブログ">
+<meta property="og:description" content="Google Cloudの予算は請求を止めません。Claudeの上限は請求も仕事も止め、OpenAIは見張りと強制を選べます。3社の公式資料から、上限とアラートを仕事ごとに使い分ける順番を整理します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ngraph.jp/blog/20261205-ai-yosan-jogen-tomaranai">
+<meta property="og:site_name" content="株式会社NGraph">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ngraph.jp/assets/blog/20261205-ai-yosan-jogen-tomaranai.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ngraph.jp/blog/20261205-ai-yosan-jogen-tomaranai">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ngraph-zen.css?v=25">
+<style>.a-faq details{border:1px solid var(--border);border-radius:3px;background:var(--bg-card);margin-bottom:10px;padding:0 18px}.a-faq summary{font-family:var(--serif);font-size:.92rem;font-weight:700;line-height:1.7;padding:14px 0;cursor:pointer;list-style:none;position:relative;padding-right:26px}.a-faq summary::after{content:"＋";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--accent)}.a-faq details[open] summary::after{content:"−"}.a-faq details p{font-size:.86rem;color:var(--text-2);line-height:2;padding:0 0 16px}.a-note{background:rgba(166,58,36,.05);border-left:2.5px solid var(--accent);padding:16px 20px;border-radius:0 3px 3px 0;font-size:.88rem;color:var(--text-2);line-height:2.1;margin:26px 0}.a-note strong{color:var(--text)}.a-table-wrap{overflow-x:auto;margin:18px 0}.a-table{width:100%;border-collapse:collapse;font-size:.84rem}.a-table th,.a-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;line-height:1.8;color:var(--text-2)}.a-table th{background:rgba(166,58,36,.05);color:var(--text);font-weight:700;white-space:nowrap}.a-eyecatch{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;margin:24px 0 8px}.a-fig-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:22px 18px 14px;margin:26px 0;overflow-x:auto}.a-fig-title{font-family:var(--serif);font-size:.95rem;font-weight:700;text-align:center;margin-bottom:10px;color:var(--text)}.a-fig-cap{font-size:.8rem;color:var(--text-3);line-height:1.95;margin-top:10px}.a-src{border-top:1px solid var(--border);margin-top:34px;padding-top:16px;font-size:.78rem;color:var(--text-3);line-height:2}.a-src a{color:var(--text-3);text-decoration:underline}.a-toc{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:16px 20px;margin:20px 0;font-size:.86rem;color:var(--text-2);line-height:2}.a-toc strong{color:var(--text)}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Google Cloudの予算はAIの請求を止めず、Claudeの上限は仕事ごと止める",
+  "image": "https://ngraph.jp/assets/blog/20261205-ai-yosan-jogen-tomaranai.jpg",
+  "description": "Google Cloudの予算は請求を止めません。Claudeの上限は請求も仕事も止め、OpenAIは見張りと強制を選べます。3社の公式資料から、上限とアラートを仕事ごとに使い分ける順番を整理します。",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "inLanguage": "ja",
+  "mainEntityOfPage": "https://ngraph.jp/blog/20261205-ai-yosan-jogen-tomaranai",
+  "author": {
+    "@type": "Person",
+    "name": "髙橋 真吾",
+    "jobTitle": "代表取締役",
+    "url": "https://ngraph.jp/company#team",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "株式会社NGraph",
+      "url": "https://ngraph.jp/"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "株式会社NGraph",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ngraph.jp/assets/ngraph-logo-circle.png"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Google Cloudで予算を設定すれば、請求は止まりますか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "止まりません。アラートのみの予算は、使用も支出も自動では止めません。実際の支出の計算に、通常、最大24時間かかるのも理由の1つです。止めたい場合は、限られたサービスが対象の支出上限か、請求の無効化がありますが、後者は全サービスが止まり、削除される恐れもあります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Claudeの上限に達したら、いつ戻りますか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ティアの上限に達した場合、次の月の1日 00:00 UTCまで止まります。日本時間では1日の午前9時です。それより早く動かすには、上限の引き上げを申請します。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "OpenAIの強制の上限は、すぐ効きますか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "すぐには効きません。強制は即時ではないので、記録上の支出が設定額をわずかに超えることがあります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "上限とアラート、どちらを使えばよいですか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "止まってよい仕事には上限を、止まると困る仕事にはアラートと、それを読む人を付けます。先に、仕事ごとに止まってよいかを分けます。"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="header scrolled">
+  <div class="header-inner">
+    <a href="/" class="brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span><small class="brand-kana">エヌグラフ</small></a>
+    <button class="nav-toggle" aria-label="メニュー" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="/fde/">AI現場実装</a>
+      <a href="/drill/">セキュリティ</a>
+      <a href="/localai/">Local AI</a>
+      <a href="/cases/">企業分析</a>
+      <a href="/blog/" aria-current="page">ブログ</a>
+      <a href="/company">会社概要</a>
+      <a href="/entry" class="nav-cta">無料で相談する</a>
+      <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/">EN</a></span>
+    </nav>
+  </div>
+</header>
+<script data-chrome="navjs">(function(){var h=document.querySelector(".header"),t=document.getElementById("navToggle"),n=document.getElementById("nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})}if(h&&!h.classList.contains("scrolled")){var f=function(){h.classList.toggle("scrolled",window.scrollY>20)};window.addEventListener("scroll",f,{passive:true});f()}})();</script>
+
+<article class="article-wrap">
+  <div class="a-label">Evening Deep Dive</div>
+  <h1>Google Cloudの予算はAIの請求を止めず、Claudeの上限は仕事ごと止める</h1>
+  <span class="a-date">2026.12.05 夕 ｜ 株式会社NGraph</span>
+  <img class="a-eyecatch" src="/assets/blog/20261205-ai-yosan-jogen-tomaranai.jpg" alt="左に題字「予算アラートは、AIの請求を止めない」、右上に「通知のみ」の判子。下の表にGoogleの予算は請求も使用も自動で止めない、Claudeのティア上限は届くと翌月1日まで利用停止と書かれた書類">
+
+<p>予算を設定しても、AIの請求は止まらないことがあります。</p>
+<p>AIのAPIは、ソフト同士をつなぐ窓口です。使った分だけ請求される従量課金で、自社の仕組みからAIを呼び出す会社が増えています。使いすぎを防ぐために入れるのが、予算と上限の設定です。</p>
+<p>結論から言うと、この2つは3社で意味が違います。Google Cloudの予算は、知らせるだけで請求を止めません。Claudeの上限は、請求を確実に止める反面、仕事も一緒に止めるものです。OpenAIは、見張るだけの設定と、止める設定の二本立てです。</p>
+<p>Google Cloudの公式ドキュメントは、実際の費用の計算に「通常、最大24時間かかる」と書いています。知らせが届くころには、使いすぎはもう進んでいるかもしれません。では、止めるには何を設定すればよいのでしょうか。</p>
+<p>この記事でわかることは3つあります。3社の設定が止めるものの違い、止まったことに気づけない落とし穴、そして止めてよい仕事と止めてはいけない仕事の分け方です。</p>
+
+<h2>3社の「使いすぎ対策」は、止めるものが違う</h2>
+<p>先に言葉を分けます。アラートは、基準に達したら知らせる設定です。上限は、達したら使えなくする設定です。名前に「予算」「上限」とあっても、中身がどちらなのかは、会社ごとに違います。</p>
+
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>設定</th><th>請求を止めるか</th><th>止まったときの返事</th><th>注意点</th></tr></thead>
+<tbody>
+<tr><td>Googleの予算</td><td>止めない</td><td>—</td><td>アラートのみ。閾値に達しても、使用も請求も自動では防がない</td></tr>
+<tr><td>Googleの支出上限</td><td>新しい使用を止める</td><td>—</td><td>対象は限られたサービスだけ。アラートのみの予算よりずっと速く発動する</td></tr>
+<tr><td>Googleの請求の無効化</td><td>全サービスを止める</td><td>—</td><td>削除される恐れがあり、復旧の保証はない。予算超えを防ぐ保証もない</td></tr>
+<tr><td>Claudeのティア上限</td><td>止める</td><td>HTTP 429</td><td>次の月の1日 00:00 UTCまで止まる</td></tr>
+<tr><td>Claudeの自分で決める上限</td><td>止める</td><td>HTTP 400</td><td>ティアの上限は超えられない</td></tr>
+<tr><td>OpenAIの支出アラート</td><td>止めない</td><td>—</td><td>通知を送るだけで、通信は続く</td></tr>
+<tr><td>OpenAIの強制の上限</td><td>止める</td><td>HTTP 429</td><td>即時ではなく、設定額を少し超えることがある</td></tr>
+<tr><td>OpenAIのキーごとの上限</td><td>止める</td><td>HTTP 429</td><td>毎月の初めにリセットされる</td></tr>
+</tbody></table></div>
+<p class="a-fig-cap">表1　3社の設定の違い（出所は記事末の参考枠。「—」は、確かめた資料に値の記載がない欄）</p>
+
+<div class="a-fig-wrap">
+<p class="a-fig-title">Googleの予算は、請求を止める側に入っていない</p>
+<svg viewBox="0 0 1200 640" width="100%" style="min-width:640px" role="img" aria-label="Googleの予算は、請求を止める側に入っていない"><text x="600.0" y="44" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#5c544a" font-weight="500" text-anchor="middle">各社の設定を、請求を止めるかと、仕事が止まるかで並べる</text><rect x="300" y="76" width="620" height="408" fill="none" stroke="#8a8172" stroke-width="1"/><rect x="300" y="76" width="310.0" height="204.0" fill="rgba(92,84,74,.05)"/><text x="455.0" y="185.14" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">今回調べた設定には無い</text><rect x="610.0" y="76" width="310.0" height="204.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="169.91500000000002" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">Claudeの上限</text><text x="765.0" y="200.365" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">利用が止まる</text><rect x="300" y="280.0" width="310.0" height="204.0" fill="rgba(166,58,36,.08)"/><text x="455.0" y="373.91499999999996" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#a63a24" font-weight="700" text-anchor="middle">Googleの予算</text><text x="455.0" y="404.36499999999995" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#a63a24" font-weight="700" text-anchor="middle">OpenAIのアラート</text><rect x="610.0" y="280.0" width="310.0" height="204.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="373.91499999999996" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">Googleの請求の無効化</text><text x="765.0" y="404.36499999999995" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">OpenAIの強制の上限</text><line x1="610.0" y1="76" x2="610.0" y2="484" stroke="#2b2620" stroke-width="1.4"/><line x1="300" y1="280.0" x2="920" y2="280.0" stroke="#2b2620" stroke-width="1.4"/><text x="610.0" y="522" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="middle">仕事（右が止まる）</text><text x="278" y="280.0" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="end">請求（上が止める）</text><text x="600.0" y="582.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">止めたいなら上限、見張りたいならアラート。止まる前提で仕事を分ける</text><text x="8" y="624" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：Google Cloud・Anthropic・OpenAIの公式資料（2026年12月5日閲覧）</text></svg>
+</div>
+<p class="a-fig-cap">図1　各社の設定の位置（出所は表1と同じ）</p>
+
+<p>表のHTTP 429や400は、ソフトが返す結果の番号です。上限に達すると、AIの側からこの番号の返事が来ます。画面で人が見るのではなく、自分たちの仕組みが受け取ります。</p>
+<p>同じ「上限」でも、止める範囲と、止まったあとに起きることが違います。次の章から、1社ずつ見ます。</p>
+
+<h2>Google Cloudの予算は、知らせるだけで止めない</h2>
+<p>Google Cloudの予算には、アラートのみの予算と、上限をかける設定があります。まず、よく設定される前者から見ます。</p>
+<p>公式ドキュメントは、アラートのみの予算は使用も支出も自動では止めない、と書いています。設定した割合に達しても、サービスの使用も請求も防がれません。届くのは知らせだけです。</p>
+<p>しかも、知らせは費用が発生したあとに届きます。遅れはどれくらいでしょうか。実際の支出の計算に、通常、最大24時間かかるのです。月の予算は、遅れて報告される使用料や税を見込んで、翌月の最初の2日間も費用を追い続けます。実費は概算で、請求書が確定するまで変わりうるとも書かれています。</p>
+<p>このため公式は、使える資金より低く予算を設定するよう勧めています。予算は、使い切ってよい金額ではなく、手前で気づくための線として置くものです。</p>
+<p>止めたいときの選択肢は、2つあります。1つ目は支出上限です。対象は限られたサービスだけで、指定したプロジェクトでそのサービスの新しい使用を、上限が解除されるまで止めます。アラートのみの予算よりずっと速く発動すると書かれています。</p>
+<p>2つ目は、通知を受けてプロジェクトから請求を外す手順です。これは強い手段です。無料枠のサービスも含め、プロジェクト内の全サービスが終了します。リソースが取り戻せない形で削除されることがあり、サービスが戻る保証もありません。</p>
+<p>さらに、費用の発生から通知までに遅れがあるので、全サービスが止まる時点で、まだ届いていない使用分の費用がかかりえます。公式の例の手順に従っても、予算を超えて使わないことは保証されない、とあります。</p>
+<p>つまりGoogle Cloudでは、請求を止める設定と、予算の金額を守る保証は、別のものです。<a href="/entry">自社のAIの設定がどちらに当たるか、一緒に確かめる</a></p>
+
+<h2>Claudeの上限は確実に止まる。気づけるかは別の問題</h2>
+<p>Anthropicの上限は、Google Cloudの予算と性格が逆です。上限に達すると、AIの利用そのものが止まります。</p>
+<p>上限は2種類あります。1つ目は、使用ティアごとの月額の上限です。Startは500ドル、Buildは1,000ドル、Scaleは200,000ドルです。Customには月額の上限が無く、担当チームと取り決めます。ティアは、利用履歴とアカウントの状態から自動で決まります。</p>
+<p>2つ目は、ティアの上限より低く、自分で決める上限です。Claudeの管理画面で設定します。ティアの上限は超えられません。ワークスペースごとに、支出上限と回数の上限を設定することもできます。Google CloudやAWS経由で使うClaudeでは、既定のワークスペースの支出上限は使えません。</p>
+<p>ティアの上限に達すると、次の月の1日 00:00 UTCまで止まります。日本時間では1日の午前9時です。それより早く動かすには、上限の引き上げを申請します。返ってくる番号は429です。開発用の部品が自動でやり直す再試行も、再開まで失敗します。</p>
+<p>自分で決めた上限に達したときは、番号が400に変わります。公式ドキュメントが書いているのは、ここまでです。止まったことを誰が、どこで知るのかは、読む側が決めるしかありません。</p>
+
+<div class="a-note"><strong>NGraphの視点：</strong>うちでは、定時で動かすAIの仕事に、AnthropicのAPIを使っています。受信した資料の整理や、朝昼夕の巡回などです。その月の支出上限を、自分で設定していました。9月は13日から、10月は23日から、それぞれ翌月1日まで、上限に達して仕事が全部止まりました。返ってきたのは「上限に達した」という旨の400のエラーです。止まったという知らせは、ほかの通知と一緒に積まれただけで、しばらく誰も読みませんでした。上限額は上げていません。月末に止まる前提にして、止まってよい仕事だけをそこに載せる運用に変えました。</div>
+
+<p>私たちは、ここから1つの結論を得ました。確実に止まる上限は、安全側の動きです。ただ、止まって困る仕事に付けると、その仕事が丸ごと止まります。上限は、止まってよい仕事に付けます。</p>
+
+<h2>OpenAIは見張ると止めるを選べるが、止めるのは即時ではない</h2>
+<p>OpenAIは、見張る設定と止める設定を分けています。</p>
+<p>支出アラートは、基準に達すると通知を送るだけで、APIの通信は続きます。強制の上限をオンにすると、記録された支出が上限に達したあとで、該当するリクエストが429で失敗します。プロジェクトの支出上限は、リクエストを止めずに見張るだけの使い方も可能です。</p>
+<p>ただし、強制は即時ではありません。記録上の支出が、設定額をわずかに超えることがあります。プロジェクトの支出上限を作ると、上限の100%のアラートも、既定で一緒に作られます。</p>
+<p>APIキーごとに、月の強制上限を設定することもできます。毎月の初めにリセットされ、上限に達したキーのリクエストはHTTP 429で失敗し、返事には api_key_spend_limit_exceeded と書かれます。試作用と本番用でキーを分けておけば、止める範囲も分けられるのです。</p>
+<p>これとは別に、OpenAIが組織ごとに承認する、月の使用上限があります。自分で設定する支出上限とは別のものです。購入の累計が閾値に達すると、ティアは自動で上がります。Freeは対象地域で100ドル、Buildは購入累計5ドルで500ドル、Launchは同100ドルで5,000ドル、Growは同500ドルで200,000ドルです。</p>
+
+<div class="a-fig-wrap">
+<p class="a-fig-title">OpenAIの月の使用上限は、Freeで100ドル、Launchで5,000ドル</p>
+<svg viewBox="0 0 1200 328" width="100%" style="min-width:640px" role="img" aria-label="OpenAIの月の使用上限は、Freeで100ドル、Launchで5,000ドル"><text x="600.0" y="44" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#5c544a" font-weight="500" text-anchor="middle">OpenAIが組織ごとに承認する月の使用上限（ドル）</text><text x="162" y="101" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Launch</text><rect x="180" y="76" width="820" height="34" rx="2" fill="#a63a24"/><text x="1012" y="102" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#a63a24" font-weight="900" text-anchor="start">5,000ドル</text><text x="162" y="153" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Build</text><rect x="180" y="128" width="82" height="34" rx="2" fill="#cfc5b4"/><text x="274" y="154" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">500ドル</text><text x="162" y="205" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Free</text><rect x="180" y="180" width="16" height="34" rx="2" fill="#cfc5b4"/><text x="208" y="206" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">100ドル</text><text x="600.0" y="270.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">Growは200,000ドル。この図には入れていない</text><text x="8" y="312" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：OpenAI「Rate limits」（2026年12月5日閲覧）</text></svg>
+</div>
+<p class="a-fig-cap">図2　OpenAIのティアごとの月の使用上限（出所はOpenAIのRate limits）</p>
+
+<h2>よくある失敗は3つ</h2>
+<ul>
+<li><strong>Googleの予算アラートを付けて、上限を付けたと思い込む。</strong>アラートのみの予算は、使用も請求も自動では止めません。しかも通知の元になる実際の支出の計算に、通常、最大24時間かかります。</li>
+<li><strong>上限で止まったのに、誰も気づかない。</strong>自分で決めたClaudeの上限は400、ティアの上限は429で返ります。うちでは9月と10月に、止まったという知らせが、ほかの通知に埋もれました。</li>
+<li><strong>請求の自動停止を入れて、本番のリソースごと止める。</strong>請求を無効にすると、プロジェクト内の全サービスが終了し、リソースが削除されることもあります。サービスが戻る保証はなく、それでも予算を超えない保証もありません。</li>
+</ul>
+
+<h2>上限とアラートは、仕事ごとに決める</h2>
+<p>設定を選ぶ前に、決めることは1つです。「この仕事は止まってよいか」。止まってよい仕事には上限を、止まると困る仕事にはアラートと、読む人を付けます。</p>
+
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>手順</th><th>決めること</th><th>例</th></tr></thead>
+<tbody>
+<tr><td>1. 並べる</td><td>AIのAPIを使う仕事を、すべて書き出す</td><td>夜間の自動処理、社内の試作、客向けのチャット</td></tr>
+<tr><td>2. 分ける</td><td>止まると客や売上に響くかで、2つに分ける</td><td>夜間の自動処理と社内の試作は、止まってよい側</td></tr>
+<tr><td>3. 上限を付ける</td><td>止まってよい仕事に、強制の上限を付ける</td><td>Claudeの上限、OpenAIの強制の上限</td></tr>
+<tr><td>4. 見張る</td><td>止まると困る仕事に、アラートを付け、読む人を決める</td><td>客向けのチャットは、アラートと人の目</td></tr>
+<tr><td>5. 気づく</td><td>400や429の返事を受け取る担当を決める</td><td>止まった知らせを、ほかの通知と分ける</td></tr>
+</tbody></table></div>
+<p class="a-fig-cap">表2　上限とアラートの振り分け手順（例は、考え方を示すための想定）</p>
+
+<p>Googleの予算は、この表では4の側にしか入りません。止める設定ではないからです。止めたい仕事には、別に上限を用意します。</p>
+<p>明日、担当者に頼むことは1つです。AIのAPIを使っている仕事を全部書き出し、それぞれに「止まったら困るか」を、はい、いいえで書いてもらいます。<a href="/fde/">AI現場実装（FDE）の詳細はこちら</a></p>
+
+<h2>よくある質問</h2>
+<div class="a-faq">
+  <details><summary>Google Cloudで予算を設定すれば、請求は止まりますか</summary><p>止まりません。アラートのみの予算は、使用も支出も自動では止めません。実際の支出の計算に、通常、最大24時間かかるのも理由の1つです。止めたい場合は、限られたサービスが対象の支出上限か、請求の無効化がありますが、後者は全サービスが止まり、削除される恐れもあります。</p></details>
+  <details><summary>Claudeの上限に達したら、いつ戻りますか</summary><p>ティアの上限に達した場合、次の月の1日 00:00 UTCまで止まります。日本時間では1日の午前9時です。それより早く動かすには、上限の引き上げを申請します。</p></details>
+  <details><summary>OpenAIの強制の上限は、すぐ効きますか</summary><p>すぐには効きません。強制は即時ではないので、記録上の支出が設定額をわずかに超えることがあります。</p></details>
+  <details><summary>上限とアラート、どちらを使えばよいですか</summary><p>止まってよい仕事には上限を、止まると困る仕事にはアラートと、それを読む人を付けます。先に、仕事ごとに止まってよいかを分けます。</p></details>
+</div>
+
+<div class="a-cta">
+  <p style="font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--text)">AIの上限とアラートを、仕事ごとにどう分けるか。一緒に決めます。</p>
+  <p>NGraphは福井市の会社です。福井・石川・富山は訪問、それ以外の地域はオンラインで、エンジニアが現場に入ってAIを業務に組み込みます。</p>
+  <a href="/entry" class="btn btn-primary">無料で相談する</a>
+  <p style="margin-top:14px;font-size:.78rem"><a href="/fde/" style="color:var(--accent);border-bottom:1px solid var(--accent)">AI現場実装（FDE）のサービス詳細はこちら →</a></p>
+</div>
+<div class="a-src">参考（一次情報）：閲覧日はいずれも2026年12月5日<br>
+・Google Cloud「<a href="https://docs.cloud.google.com/billing/docs/how-to/budgets" target="_blank" rel="noopener">Create, edit, or delete budgets and budget alerts | Cloud Billing | Google Cloud Documentation</a>」<br>
+・Google Cloud「<a href="https://docs.cloud.google.com/billing/docs/how-to/budget-api-overview" target="_blank" rel="noopener">Get started with the Cloud Billing Budget API | Google Cloud Documentation</a>」<br>
+・Google Cloud「<a href="https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications" target="_blank" rel="noopener">Disable billing usage with notifications | Cloud Billing | Google Cloud Documentation</a>」<br>
+・Anthropic「<a href="https://platform.claude.com/docs/en/api/rate-limits" target="_blank" rel="noopener">Rate limits - Claude Platform Docs</a>」<br>
+・OpenAI「<a href="https://developers.openai.com/api/docs/guides/rate-limits" target="_blank" rel="noopener">Rate limits | OpenAI API</a>」<br>
+・OpenAI「<a href="https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform" target="_blank" rel="noopener">Managing projects in the API platform | OpenAI Help Center</a>」</div>
+
+  <a href="/blog/" class="a-back">← ブログ一覧に戻る</a>
+</article>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
+      <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
+      <a href="/entry" class="footer-cta">無料で相談する →</a>
+    </div>
+    <nav class="footer-nav" aria-label="サイトマップ">
+      <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>
+      <div><h4>プロダクト</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="/company#tech">構造化技術</a></div>
+      <div><h4>記事・無料ツール</h4><a href="/blog/">ブログ</a><a href="/cases/">企業分析（アルケー）</a></div>
+      <div><h4>会社</h4><a href="/company">会社概要</a><a href="/recruit">採用</a><a href="/entry">お問い合わせ</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="規約"><a href="/privacy">プライバシーポリシー</a><a href="/legal">特定商取引法に基づく表記</a><a href="/en/">English</a></nav>
+  </div>
+</footer>
+<script>
+</script>
+</body>
+</html>

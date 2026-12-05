@@ -697,6 +697,13 @@
   "sub": "遅れは29日で、64日から93日に",
   "title": "重みを公開したAIの首位は、有料AIの93日前の点数にいる"
  },
+ "20261205-ai-yosan-jogen-tomaranai": {
+  "article_h1": "Google Cloudの予算はAIの請求を止めず、Claudeの上限は仕事ごと止める",
+  "fs": 78,
+  "pattern": "c7-document",
+  "sub": "AI利用の予算と上限",
+  "title": "予算アラートは、AIの請求を止めない"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,
