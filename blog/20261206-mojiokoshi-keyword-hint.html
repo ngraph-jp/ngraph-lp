@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+<title>MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら7語が直った | NGraphブログ</title>
+<meta name="description" content="Microsoftが12月3日に出した文字起こしAI「MAI Transcribe 2.5」は、固有名詞のヒントを1万語まで受け取れます。手元の文字起こしAIで9語のヒントを試すと7語が直り、ヒントに無い1語が崩れました。ヒントの効き方と、使う前に決めること。">
+<meta property="og:title" content="MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら7語が直った | NGraphブログ">
+<meta property="og:description" content="Microsoftが12月3日に出した文字起こしAI「MAI Transcribe 2.5」は、固有名詞のヒントを1万語まで受け取れます。手元の文字起こしAIで9語のヒントを試すと7語が直り、ヒントに無い1語が崩れました。ヒントの効き方と、使う前に決めること。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ngraph.jp/blog/20261206-mojiokoshi-keyword-hint">
+<meta property="og:site_name" content="株式会社NGraph">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ngraph.jp/assets/blog/20261206-mojiokoshi-keyword-hint.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ngraph.jp/blog/20261206-mojiokoshi-keyword-hint">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ngraph-zen.css?v=25">
+<style>.a-faq details{border:1px solid var(--border);border-radius:3px;background:var(--bg-card);margin-bottom:10px;padding:0 18px}.a-faq summary{font-family:var(--serif);font-size:.92rem;font-weight:700;line-height:1.7;padding:14px 0;cursor:pointer;list-style:none;position:relative;padding-right:26px}.a-faq summary::after{content:"＋";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--accent)}.a-faq details[open] summary::after{content:"−"}.a-faq details p{font-size:.86rem;color:var(--text-2);line-height:2;padding:0 0 16px}.a-note{background:rgba(166,58,36,.05);border-left:2.5px solid var(--accent);padding:16px 20px;border-radius:0 3px 3px 0;font-size:.88rem;color:var(--text-2);line-height:2.1;margin:26px 0}.a-note strong{color:var(--text)}.a-table-wrap{overflow-x:auto;margin:18px 0}.a-table{width:100%;border-collapse:collapse;font-size:.84rem}.a-table th,.a-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;line-height:1.8;color:var(--text-2)}.a-table th{background:rgba(166,58,36,.05);color:var(--text);font-weight:700;white-space:nowrap}.a-eyecatch{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;margin:24px 0 8px}.a-fig-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:22px 18px 14px;margin:26px 0;overflow-x:auto}.a-fig-title{font-family:var(--serif);font-size:.95rem;font-weight:700;text-align:center;margin-bottom:10px;color:var(--text)}.a-fig-cap{font-size:.8rem;color:var(--text-3);line-height:1.95;margin-top:10px}.a-src{border-top:1px solid var(--border);margin-top:34px;padding-top:16px;font-size:.78rem;color:var(--text-3);line-height:2}.a-src a{color:var(--text-3);text-decoration:underline}.a-toc{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:16px 20px;margin:20px 0;font-size:.86rem;color:var(--text-2);line-height:2}.a-toc strong{color:var(--text)}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら7語が直った",
+  "image": "https://ngraph.jp/assets/blog/20261206-mojiokoshi-keyword-hint.jpg",
+  "description": "Microsoftが12月3日に出した文字起こしAI「MAI Transcribe 2.5」は、固有名詞のヒントを1万語まで受け取れます。手元の文字起こしAIで9語のヒントを試すと7語が直り、ヒントに無い1語が崩れました。ヒントの効き方と、使う前に決めること。",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "inLanguage": "ja",
+  "mainEntityOfPage": "https://ngraph.jp/blog/20261206-mojiokoshi-keyword-hint",
+  "author": {
+    "@type": "Person",
+    "name": "髙橋 真吾",
+    "jobTitle": "代表取締役",
+    "url": "https://ngraph.jp/company#team",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "株式会社NGraph",
+      "url": "https://ngraph.jp/"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "株式会社NGraph",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ngraph.jp/assets/ngraph-logo-circle.png"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "日本語でも使えますか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "手引きの65言語の表に、日本語（ja）があります。2.5も前の版の2も対応です。ただ、発表には日本語に絞った数字が載っていないので、自社の録音で試して確かめます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ヒントは何語入れればよいですか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "上限は2.5が10,000語、前の版の2が200語です。何語がよいかの目安は、この記事では示しません。私たちの実験は9語で、直った語、直らなかった語、崩れた語が出ました。まず少ない語数で、ヒントなしとヒントありを比べます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "録音は保存されますか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "手引きによると、MAI-Transcribeを呼ぶ窓口のFast transcriptionは、応答を返したあとに音声も文字起こし結果も保存しません。処理は、作ったSpeechリソースのリージョン、またはデータゾーンの中で行われます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "手元のPCで動かす方がよいのは、どんなときですか",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "録音を社外に出せないときです。うちは、faster-whisperのlarge-v3-turboをPCのCPUで動かしています。録音の約半分の時間がかかり、例えば60分の会議なら約30分です。"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="header scrolled">
+  <div class="header-inner">
+    <a href="/" class="brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span><small class="brand-kana">エヌグラフ</small></a>
+    <button class="nav-toggle" aria-label="メニュー" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="/fde/">AI現場実装</a>
+      <a href="/drill/">セキュリティ</a>
+      <a href="/localai/">Local AI</a>
+      <a href="/cases/">企業分析</a>
+      <a href="/blog/" aria-current="page">ブログ</a>
+      <a href="/company">会社概要</a>
+      <a href="/entry" class="nav-cta">無料で相談する</a>
+      <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/">EN</a></span>
+    </nav>
+  </div>
+</header>
+<script data-chrome="navjs">(function(){var h=document.querySelector(".header"),t=document.getElementById("navToggle"),n=document.getElementById("nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})}if(h&&!h.classList.contains("scrolled")){var f=function(){h.classList.toggle("scrolled",window.scrollY>20)};window.addEventListener("scroll",f,{passive:true});f()}})();</script>
+
+<article class="article-wrap">
+  <div class="a-label">Evening Deep Dive</div>
+  <h1>MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら7語が直った</h1>
+  <span class="a-date">2026.12.06 夕 ｜ 株式会社NGraph</span>
+  <img class="a-eyecatch" src="/assets/blog/20261206-mojiokoshi-keyword-hint.jpg" alt="左に「ヒントで固有名詞は直る でも全部ではない」の題字、右に大きな数字「7語」。9語中、正しく出た語がヒントなしの3語からヒントありの7語に増えたと書かれている">
+
+<p>Microsoftが12月3日に、文字起こしAIの新版を出しました。「MAI Transcribe 2.5」は、固有名詞のヒントを1万語まで受け取れます。</p>
+<p>文字起こしAIは、話し声を文字にするソフトです。ヒントとは、聞き取りにくい語の候補を先に渡し、その語に寄せて聞き取らせる機能のことです。</p>
+<p>手元で動かしている別の文字起こしAIに、固有名詞9語のヒントを渡して試しました。正しく出た語は、ヒントなしの3語からヒントありの7語に増えています。ただ、ヒントに入れていない1語が、ヒントありの回だけ崩れました。試したのはMAIそのものではなく、別の実装です。</p>
+<p>結論は、ヒントは効くが答えを強制しない、というものです。公式の手引きも、ヒントであって、その通りに出力させる指定ではない、と書いています。だから一覧を渡して終わりにせず、残る誤りの確かめ方まで決めてから使います。</p>
+<p>この記事でわかることは3つ。12月3日に出たものの中身、手元の実験で見えたヒントの効き方と限界、使う前に社内で決めることです。</p>
+
+<h2>12月3日に何が出たか</h2>
+<p>Microsoft AIは2026年12月3日に、音声を文字にするモデルの新版「MAI Transcribe 2.5」を発表しました。同じ日に、使い方を説明するMicrosoft Learnの手引きも更新されています。</p>
+<p>下の表は、発表ページと手引きに書かれた値だけを並べたものです。「—」は、私たちが確かめた資料に値の記載がない欄です。</p>
+
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>項目</th><th>MAI Transcribe 2.5</th><th>前の版 MAI Transcribe 2</th></tr></thead>
+<tbody>
+<tr><td>公開日</td><td>2026年12月3日</td><td>—</td></tr>
+<tr><td>料金</td><td>音声1時間あたり0.10ドル</td><td>—</td></tr>
+<tr><td>ヒントの上限</td><td>10,000語</td><td>200語</td></tr>
+<tr><td>対応言語</td><td>65言語</td><td>60言語</td></tr>
+<tr><td>日本語</td><td>対応</td><td>対応</td></tr>
+<tr><td>出力の型</td><td>verbatimが既定、clean</td><td>—</td></tr>
+<tr><td>話者分け</td><td>既定でオフ</td><td>—</td></tr>
+<tr><td>提供先</td><td>Microsoft Foundry、OpenRouter、Microsoft Labs、Vercel</td><td>—</td></tr>
+</tbody></table></div>
+<p class="a-fig-cap">表1　MAI Transcribe 2.5と前の版の違い。出所は記事末の参考枠</p>
+
+<p>表の言葉を先に説明します。verbatimは、言いよどみや言い直しまで話した通りに残す出力です。cleanは、つなぎ言葉を消して読みやすく整えた出力です。話者分けは、誰がどこを話したかを分けて印を付ける機能を指します。</p>
+<p>発表は、ヒントの上限を「競合の多くのモデルの10倍」と書いています。例として、製品カタログ、薬の一覧、顧客名簿、法律用語集を、1回のリクエストで渡せると挙げました。リクエストとは、AIに仕事を頼む1回の呼び出しのことです。</p>
+
+<p>手引きには、使うときの注意点も並んでいました。話者分けは既定でオフです。オンにすると、扱える録音は話者分けなしより短くなります。言語の指定は1言語だけで、自動判別がうまくいかず、確実なときだけ使うよう書かれています。音声の形式は、WAV、MP3、FLAC、Ogg-Opusです。</p>
+<p>スマホの録音を渡すなら、形式を先に確かめてください。会議の録音を話者ごとに分けたいときも、録音の長さとの兼ね合いを見る必要があります。</p>
+
+<h2>1万語のヒントは「答え」ではなく「手がかり」</h2>
+<p>注目したいのは、ヒントの数より扱いです。手引きは、この機能を「Terms are hints, not forced output.」と説明しています。ヒントであって、その通りに出力させる指定ではない、という意味です。</p>
+<p>用途として挙げられているのは、専門用語、略語、製品名、そして文脈だけでは区別しにくい固有名詞です。薬の名前、品番、地名など、聞き間違えやすい語が最初から正しく綴られる、というのが発表の主張です。</p>
+<p>私の読みは、候補を足す機能、というものです。AIの耳が聞き取った音に、近い語があれば寄せる。近い語が無ければ寄せない。この読みが正しいなら、一覧に載せた語でも直らないことがあります。</p>
+<p>では実際はどうなのか。MAIは試せていないので、同じ種類のヒントを持つ手元のAIで確かめました。<a href="/entry">自社の録音でヒントがどう効くか、一緒に確かめる</a></p>
+
+<h2>手元のAIに9語のヒントを渡した実験</h2>
+<p>12月6日に、Windows標準の音声合成「Microsoft Haruka」に、固有名詞を入れた25.9秒の原稿を読ませました。同じモデルで2回、文字にしています。1回目はヒントなしです。2回目は、faster-whisperのhotwordsという、ヒントの語を渡す設定で、固有名詞9語を渡しました。</p>
+<p>9語は、髙橋、問屋町、ラフォーレ北野、NG-4502、へしこ、越前ガニ、三国、勝山、松任谷です。松任谷は架空の担当者名、NG-4502は架空の型番です。問屋町とラフォーレ北野は、NGraphの所在地にあたります。</p>
+
+<div class="a-note"><strong>NGraphの視点：</strong>うちでは11月22日から、スマホで撮った録音を社内のPCで自動で文字にする仕組みを動かしています。使っているのは、OpenAIのWhisperを軽く動かせるようにしたオープンソースのfaster-whisperで、モデルはlarge-v3-turboです。PCのCPUで動かすので、録音は社外に出ません。2分40秒の試験録音は1分17秒で処理できました。最初に入れたlarge-v3は、35秒の録音に45秒と41秒かかり、録音より長くなったのでturboに替えています。今回の実験も、この同じモデルです。</div>
+
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>語</th><th>ヒントなし</th><th>ヒントあり</th></tr></thead>
+<tbody>
+<tr><td>髙橋</td><td>誤り：高橋</td><td>誤り：高橋</td></tr>
+<tr><td>問屋町</td><td>誤り：豊谷町</td><td>正しい</td></tr>
+<tr><td>ラフォーレ北野</td><td>誤り：ラフォーレキタノ</td><td>正しい</td></tr>
+<tr><td>NG-4502</td><td>正しい</td><td>正しい</td></tr>
+<tr><td>へしこ</td><td>誤り：エシコ</td><td>誤り：エシコ</td></tr>
+<tr><td>越前ガニ</td><td>誤り：エチゼンガニ</td><td>正しい</td></tr>
+<tr><td>三国</td><td>正しい</td><td>正しい</td></tr>
+<tr><td>勝山</td><td>正しい</td><td>正しい</td></tr>
+<tr><td>松任谷</td><td>誤り：松東屋</td><td>正しい</td></tr>
+<tr><td>型番</td><td>正しい</td><td>誤り：ガタバン</td></tr>
+</tbody></table></div>
+<p class="a-fig-cap">表2　固有名詞9語と、ヒントに入れていない「型番」の出方。2026年12月6日、合成音声1本。型番だけは、ヒントに入れていない語</p>
+
+<p>正しく出た語は、ヒントなしが3語、ヒントありが7語でした。問屋町、ラフォーレ北野、越前ガニ、松任谷の4語が、ヒントで直っています。</p>
+
+<div class="a-fig-wrap">
+<p class="a-fig-title">正しく出た固有名詞は、3語から7語になった</p>
+<svg viewBox="0 0 1200 486" width="100%" style="min-width:640px" role="img" aria-label="正しく出た固有名詞は、3語から7語になった"><text x="600.0" y="44" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#5c544a" font-weight="500" text-anchor="middle">固有名詞9語・合成音声1本・手元の文字起こしAI</text><rect x="220" y="245" width="220" height="90" rx="3" fill="#a63a24"/><text x="330" y="227" font-family="'Zen Kaku Gothic New',sans-serif" font-size="46" fill="#a63a24" font-weight="900" text-anchor="middle">3語</text><text x="330" y="369" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">ヒントなし</text><rect x="700" y="125" width="220" height="210" rx="3" fill="#cfc5b4"/><text x="810" y="107" font-family="'Zen Kaku Gothic New',sans-serif" font-size="46" fill="#5c544a" font-weight="900" text-anchor="middle">7語</text><text x="810" y="369" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">ヒントあり</text><line x1="570" y1="76" x2="570" y2="384" stroke="#8a8172" stroke-width="1" stroke-dasharray="4 4"/><text x="600.0" y="428.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">直らなかった語が2語残り、ヒントに無い1語が崩れた</text><text x="8" y="470" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：NGraph自社実測（2026年12月6日・faster-whisper large-v3-turbo）</text></svg>
+</div>
+<p class="a-fig-cap">図1　ヒントなしとヒントありで、正しく出た固有名詞の数。出所は表2と同じ</p>
+
+<p>直らなかった語は2つあります。髙橋は、旧字の「髙」が新字の「高」で出ました。へしこは「エシコ」のままです。ヒントを渡しても、置き換わらなかったことになります。</p>
+<p>ところが、ヒントに入れていない「型番」が崩れました。ヒントなしでは正しく出たのに、ヒントありの回だけ「ガタバン」になっています。金額の「98,000円」は、どちらの回も正しく出ています。処理時間は、ヒントなしが12.8秒、ヒントありが12.1秒。モデルの読み込みを除けば、ほぼ同じです。</p>
+<p>この実験には限界があります。使ったのは、機械の合成音声を1回ずつ読ませた録音です。人の声も、雑音も、複数人の会議も含まれていません。へしこが直らなかった理由は、音声合成の読み方か認識か、切り分けていない状態です。faster-whisperのhotwordsはMAIのphraseListとは別の実装で、MAIの効き方を、ここから語る材料にはなりません。</p>
+
+<h2>数字がずれて見える理由</h2>
+<p>発表には数字が並びます。どれも、日本語の会議録音にそのまま当てはめられる数字ではありません。何を測った数字なのか、順に分けます。</p>
+<p>1つ目は、64言語の平均4.5%です。多言語の評価用データFLEURSで64言語中1位となり、単語誤り率の平均が4.5%だったと発表は書いています。単語誤り率とは、正解の文と比べて、置き換え、抜け、余計な語が全体の何割あったかを表す数字です。セルビア語は文字体系の違いで平均から除かれ、値はFLEURSの評価用データの、例ごとの平均だと注記にあります。日本語に絞った数字は、この発表には載っていません。しかも日本語は単語の間に空白が無いので、単語をどう区切って数えたかは、注記から読み取れません。</p>
+<p>2つ目は、相対23%です。前の版と比べ、以前から対応していた60言語で、単語誤り率を相対で23%下げたという数字になります。相対とは、前の版の誤りを、その23%分だけ減らした、という意味を指します。つまり、新しい版の誤り率そのものではありません。</p>
+<p>3つ目は、速さです。1時間の音声を6秒未満で文字にする、という数字は社内計測だと注記にあります。Scribe v3、GPT-Transcribe、Gemini 3.5 Transcribeとの倍率も、Artificial Analysisの速度の数値にもとづくと書かれています。社内の計測と第三者の数値が、同じ並びに置かれた形です。</p>
+<p>うちの実験は、この並びに入れられません。9語、合成音声1本で、機械も別です。比べるためではなく、ヒントがどう動くかを見るための実験でした。</p>
+
+<div class="a-fig-wrap">
+<p class="a-fig-title">1時間の録音は、手元PCと発表値で桁が違う</p>
+<svg viewBox="0 0 1200 486" width="100%" style="min-width:640px" role="img" aria-label="1時間の録音は、手元PCと発表値で桁が違う"><text x="600.0" y="44" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#5c544a" font-weight="500" text-anchor="middle">手元PCは約30分の計算例、MAIは6秒未満と書かれた社内計測</text><rect x="220" y="125" width="220" height="210" rx="3" fill="#a63a24"/><text x="330" y="107" font-family="'Zen Kaku Gothic New',sans-serif" font-size="46" fill="#a63a24" font-weight="900" text-anchor="middle">1800秒</text><text x="330" y="369" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">手元のPC・約30分（計算例）</text><rect x="700" y="315" width="220" height="20" rx="3" fill="#cfc5b4"/><text x="810" y="297" font-family="'Zen Kaku Gothic New',sans-serif" font-size="46" fill="#5c544a" font-weight="900" text-anchor="middle">6秒</text><text x="810" y="369" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">MAI・6秒未満（社内計測）</text><line x1="570" y1="76" x2="570" y2="384" stroke="#8a8172" stroke-width="1" stroke-dasharray="4 4"/><text x="600.0" y="428.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">測った機械も測り方も別なので、速さの比較には使えない</text><text x="8" y="470" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：NGraph実測（2026年11月22日）からの計算例、Microsoft AI（2026年12月3日）</text></svg>
+</div>
+<p class="a-fig-cap">図2　1時間の録音の処理時間。手元PCは、実測から出した計算例</p>
+
+<p>図の手元PCは、実測から出した計算例です。2分40秒の録音を1分17秒で処理したので、時間は録音の約半分かかります。例えば60分の会議なら約30分です。料金も例えば、1ドル150円で計算すると、MAIの0.10ドルは1時間あたり約15円になります。</p>
+<p>速くて安い。それでも、選ぶ決め手は速さと料金だけではありません。次の章で、使う前に決めることを見ます。</p>
+
+<h2>使う前に決める3つ</h2>
+<p>1つ目は、録音をどこで処理するかです。リージョンとは、クラウドの処理が行われるデータセンターの地域を指します。手引きの利用できるリージョンの表には9つが並び、私たちが12月6日に確かめた時点で、日本は入っていません。</p>
+<p class="a-fig-cap">表の9つ：centralindia・centralus・eastus・northeurope・southeastasia・swedencentral・westeurope・westus・westus2。</p>
+<p>別の手引きには、MAI-Transcribeを呼ぶ窓口のFast transcriptionは、応答を返したあとに音声も文字起こし結果も保存しない、とあります。処理は、作ったSpeechリソースのリージョン、またはデータゾーンの中で行われるとも書かれています。この2つを重ねると、日本の会社が使う場合、録音は表にある国外のリージョンのどれかで処理されると考えるのが自然です。日本では使えない、という意味ではありません。録音を国外で処理してよいか。使う前に、社内で決めます。</p>
+<p>2つ目は、ヒントの一覧を誰が持つかです。発表は顧客名簿を例に挙げていますが、名簿は取引先や個人の名前の集まりです。どの名前を、いつ、誰の確認で一覧に入れるのか。持つ人が決まっていないと、古い一覧が効き続けます。</p>
+<p>そして3つ目は、残る誤りを誰が当てるかです。出力の型は既定でverbatimで、手引きは、記録、品質確認、分析向けだと説明しています。一方でcleanは、読みやすい反面、話した通りの記録ではありません。実験のように、ヒントを渡しても直らない語が残る前提で、人が確かめる場所を先に置くことが、前提になります。</p>
+
+<h2>よくある失敗は3つと、明日の手順</h2>
+<ul>
+<li><strong>名簿を全部入れれば、固有名詞は直ると思う。</strong>実験では、9語を渡して2語が直らず、渡していない1語が崩れました。手引きも、ヒントは強制の出力ではないと書いています。</li>
+<li><strong>読みやすいcleanの出力だけを残す。</strong>cleanは、つなぎ言葉を消して整えた出力です。話した通りの記録が、手元に残りません。原文のverbatimも、別に残しておくのが安全です。</li>
+<li><strong>速くて安いので、会議の録音をすべて国外で処理する。</strong>6秒未満は社内計測の発表値です。処理されるリージョンを確かめずに出すと、録音が国外に出ていたことに、あとで気づきます。</li>
+</ul>
+<p>3つとも、公式の文書か手元の実験に書かれたことから出ています。<a href="/entry">自社の録音で、どれに当たるか一緒に確かめる</a></p>
+
+<p>そこで、最初の1日でやることを3つに絞ります。</p>
+<ol>
+<li>社名、人名、品名、地名の一覧を作ります。最初は少ない語数で構いません。</li>
+<li>短い録音を1本選び、ヒントなしとヒントありで文字にして、結果を並べて比べます。</li>
+<li>直らない語は、あとで辞書で置き換えるか、人が当てる語として、一覧の横に記録します。</li>
+</ol>
+<p>録音を社外に出せない場合は、うちのように手元のPCで動かす道もあります。その場合も、同じ3つの手順で比べられます。</p>
+
+<h2>よくある質問</h2>
+<div class="a-faq">
+  <details><summary>日本語でも使えますか</summary><p>手引きの65言語の表に、日本語（ja）があります。2.5も前の版の2も対応です。ただ、発表には日本語に絞った数字が載っていないので、自社の録音で試して確かめます。</p></details>
+  <details><summary>ヒントは何語入れればよいですか</summary><p>上限は2.5が10,000語、前の版の2が200語です。何語がよいかの目安は、この記事では示しません。私たちの実験は9語で、直った語、直らなかった語、崩れた語が出ました。まず少ない語数で、ヒントなしとヒントありを比べます。</p></details>
+  <details><summary>録音は保存されますか</summary><p>手引きによると、MAI-Transcribeを呼ぶ窓口のFast transcriptionは、応答を返したあとに音声も文字起こし結果も保存しません。処理は、作ったSpeechリソースのリージョン、またはデータゾーンの中で行われます。</p></details>
+  <details><summary>手元のPCで動かす方がよいのは、どんなときですか</summary><p>録音を社外に出せないときです。うちは、faster-whisperのlarge-v3-turboをPCのCPUで動かしています。録音の約半分の時間がかかり、例えば60分の会議なら約30分です。</p></details>
+</div>
+
+<p style="font-size:.86rem;color:var(--text-2)">あわせて読む：<a href="/blog/20260828-gemini-transcribe">Googleの文字起こしが単語誤り2.6%に——それでも議事録は正確にならない、中小企業が確かめる3点</a></p>
+
+<div class="a-cta">
+  <p style="font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--text)">文字起こしのヒントと、録音の置き場を、会社ごとにどう決めるか。一緒に決めます。</p>
+  <p>NGraphは福井市の会社です。福井・石川・富山は訪問、それ以外の地域はオンラインで、エンジニアが現場に入ってAIを業務に組み込みます。</p>
+  <a href="/entry" class="btn btn-primary">無料で相談する</a>
+  <p style="margin-top:14px;font-size:.78rem"><a href="/fde/" style="color:var(--accent);border-bottom:1px solid var(--accent)">AI現場実装（FDE）のサービス詳細はこちら →</a></p>
+</div>
+<div class="a-src">参考（一次情報）：確認日は2026年12月6日<br>
+・Microsoft AI「<a href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener">MAI Transcribe 2.5: The new frontier of speech recognition</a>」（2026年12月3日）<br>
+・Microsoft Learn「<a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe?pivots=programming-language-rest" target="_blank" rel="noopener">MAI-Transcribe - Speech Service - Foundry Tools</a>」（最終更新 2026年12月3日）<br>
+・Microsoft Learn「<a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security" target="_blank" rel="noopener">Data, privacy, and security for Speech to text - Foundry Tools</a>」（最終更新 2026年11月20日）</div>
+
+  <a href="/blog/" class="a-back">← ブログ一覧に戻る</a>
+</article>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
+      <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
+      <a href="/entry" class="footer-cta">無料で相談する →</a>
+    </div>
+    <nav class="footer-nav" aria-label="サイトマップ">
+      <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>
+      <div><h4>プロダクト</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="/company#tech">構造化技術</a></div>
+      <div><h4>記事・無料ツール</h4><a href="/blog/">ブログ</a><a href="/cases/">企業分析（アルケー）</a></div>
+      <div><h4>会社</h4><a href="/company">会社概要</a><a href="/recruit">採用</a><a href="/entry">お問い合わせ</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="規約"><a href="/privacy">プライバシーポリシー</a><a href="/legal">特定商取引法に基づく表記</a><a href="/en/">English</a></nav>
+  </div>
+</footer>
+<script>
+</script>
+</body>
+</html>
