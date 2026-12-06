@@ -10,9 +10,9 @@
   gtag('js', new Date());
   gtag('config', 'G-L96HMXRK1D');
 </script>
-<title>MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら7語が直った | NGraphブログ</title>
+<title>MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら4語が直った | NGraphブログ</title>
 <meta name="description" content="Microsoftが12月3日に出した文字起こしAI「MAI Transcribe 2.5」は、固有名詞のヒントを1万語まで受け取れます。手元の文字起こしAIで9語のヒントを試すと7語が直り、ヒントに無い1語が崩れました。ヒントの効き方と、使う前に決めること。">
-<meta property="og:title" content="MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら7語が直った | NGraphブログ">
+<meta property="og:title" content="MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら4語が直った | NGraphブログ">
 <meta property="og:description" content="Microsoftが12月3日に出した文字起こしAI「MAI Transcribe 2.5」は、固有名詞のヒントを1万語まで受け取れます。手元の文字起こしAIで9語のヒントを試すと7語が直り、ヒントに無い1語が崩れました。ヒントの効き方と、使う前に決めること。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ngraph.jp/blog/20261206-mojiokoshi-keyword-hint">
@@ -33,7 +33,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら7語が直った",
+  "headline": "MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら4語が直った",
   "image": "https://ngraph.jp/assets/blog/20261206-mojiokoshi-keyword-hint.jpg",
   "description": "Microsoftが12月3日に出した文字起こしAI「MAI Transcribe 2.5」は、固有名詞のヒントを1万語まで受け取れます。手元の文字起こしAIで9語のヒントを試すと7語が直り、ヒントに無い1語が崩れました。ヒントの効き方と、使う前に決めること。",
   "datePublished": "2026-12-06",
@@ -125,7 +125,7 @@
 
 <article class="article-wrap">
   <div class="a-label">Evening Deep Dive</div>
-  <h1>MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら7語が直った</h1>
+  <h1>MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら4語が直った</h1>
   <span class="a-date">2026.12.06 夕 ｜ 株式会社NGraph</span>
   <img class="a-eyecatch" src="/assets/blog/20261206-mojiokoshi-keyword-hint.jpg" alt="左に「ヒントで固有名詞は直る でも全部ではない」の題字、右に大きな数字「7語」。9語中、正しく出た語がヒントなしの3語からヒントありの7語に増えたと書かれている">
 
@@ -220,7 +220,7 @@
 <p class="a-fig-cap">表の9つ：centralindia・centralus・eastus・northeurope・southeastasia・swedencentral・westeurope・westus・westus2。</p>
 <p>別の手引きには、MAI-Transcribeを呼ぶ窓口のFast transcriptionは、応答を返したあとに音声も文字起こし結果も保存しない、とあります。処理は、作ったSpeechリソースのリージョン、またはデータゾーンの中で行われるとも書かれています。この2つを重ねると、日本の会社が使う場合、録音は表にある国外のリージョンのどれかで処理されると考えるのが自然です。日本では使えない、という意味ではありません。録音を国外で処理してよいか。使う前に、社内で決めます。</p>
 <p>2つ目は、ヒントの一覧を誰が持つかです。発表は顧客名簿を例に挙げていますが、名簿は取引先や個人の名前の集まりです。どの名前を、いつ、誰の確認で一覧に入れるのか。持つ人が決まっていないと、古い一覧が効き続けます。</p>
-<p>そして3つ目は、残る誤りを誰が当てるかです。出力の型は既定でverbatimで、手引きは、記録、品質確認、分析向けだと説明しています。一方でcleanは、読みやすい反面、話した通りの記録ではありません。実験のように、ヒントを渡しても直らない語が残る前提で、人が確かめる場所を先に置くことが、前提になります。</p>
+<p>そして3つ目は、残る誤りを誰が当てるかです。出力の型は既定でverbatimで、手引きは、記録、品質確認、分析向けだと説明しています。一方でcleanは、読みやすい反面、話した通りの記録ではありません。実験のように、ヒントを渡しても直らない語が残る前提で、人が確かめる場所を先に置いておきます。</p>
 
 <h2>よくある失敗は3つと、明日の手順</h2>
 <ul>
@@ -228,7 +228,7 @@
 <li><strong>読みやすいcleanの出力だけを残す。</strong>cleanは、つなぎ言葉を消して整えた出力です。話した通りの記録が、手元に残りません。原文のverbatimも、別に残しておくのが安全です。</li>
 <li><strong>速くて安いので、会議の録音をすべて国外で処理する。</strong>6秒未満は社内計測の発表値です。処理されるリージョンを確かめずに出すと、録音が国外に出ていたことに、あとで気づきます。</li>
 </ul>
-<p>3つとも、公式の文書か手元の実験に書かれたことから出ています。<a href="/entry">自社の録音で、どれに当たるか一緒に確かめる</a></p>
+<p>3つとも、公式の文書と手元の実験で見たことにもとづいています。<a href="/entry">自社の録音で、どれに当たるか一緒に確かめる</a></p>
 
 <p>そこで、最初の1日でやることを3つに絞ります。</p>
 <ol>

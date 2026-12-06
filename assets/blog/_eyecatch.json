@@ -705,7 +705,7 @@
   "title": "予算アラートは、AIの請求を止めない"
  },
  "20261206-mojiokoshi-keyword-hint": {
-  "article_h1": "MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら7語が直った",
+  "article_h1": "MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら4語が直った",
   "fs": 47,
   "pattern": "c7-bignumber",
   "sub": "9語中、正しく出た語が3語から7語に",
