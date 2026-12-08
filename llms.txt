@@ -180,6 +180,7 @@
 - [80個のファイルがあるフォルダで、AIは経歴書1本から経験年数を数えていた](https://ngraph.jp/blog/k-read-all-files)
 - [AIで作った社内アプリを現場がAIで直すなら、守りは指示書ではなく本番の手前に置く](https://ngraph.jp/blog/k-app-guardrails)
 - [AIに書かせた社外向けの文には、社内でしか通じない言葉が残る](https://ngraph.jp/blog/k-reader-words)
+- [AIに前の提案書を写させると、名前を替えても前の会社が残る](https://ngraph.jp/blog/k-reuse-deck)
 
 ## 会社情報
 
