@@ -19,6 +19,7 @@
 
 ## ブログ（AI導入の実践知）
 
+- [石川県の「AI・IoT」補助金の事例集で、AIを使っていたのは15社中5社だった](https://ngraph.jp/blog/20261208-ishikawa-ai-iot-jirei-5sha)
 - [MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら4語が直った](https://ngraph.jp/blog/20261206-mojiokoshi-keyword-hint)
 - [Google Cloudの予算はAIの請求を止めず、Claudeの上限は仕事ごと止める](https://ngraph.jp/blog/20261205-ai-yosan-jogen-tomaranai)
 - [重みを公開したAIの首位は、有料AIの93日前の点数にいる](https://ngraph.jp/blog/20261204-open-weight-93nichi-okure)
