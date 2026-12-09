@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+
+<title>Fukui PR film "To live is to make" — a 6-minute film made with AI, and how we made it | NGraph Inc.</title>
+<meta name="description" content="NGraph made a 6 min 10 s film introducing Fukui's industries to business leaders, using AI. Nothing was filmed: each shot is a single still animated by AI, and every number, map and line of text is drawn in code. Watch the film, see how it was made, and get the free plugin, ngraph-film-kit.">
+<meta property="og:title" content="Fukui PR film — a 6-minute film made with AI | NGraph">
+<meta property="og:description" content="Nothing filmed: stills animated by AI, numbers and maps drawn in code. The film, how it was made, and a free plugin.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://ngraph.jp/en/film-kit/">
+<meta property="og:site_name" content="NGraph Inc.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://ngraph.jp/assets/film/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ngraph.jp/en/film-kit/">
+<link rel="alternate" hreflang="ja" href="https://ngraph.jp/film-kit/">
+<link rel="alternate" hreflang="en" href="https://ngraph.jp/en/film-kit/">
+<link rel="alternate" hreflang="x-default" href="https://ngraph.jp/film-kit/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ngraph-zen.css?v=25">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoObject",
+      "@id": "https://ngraph.jp/en/film-kit/#video",
+      "name": "Fukui PR film \"To live is to make\"",
+      "description": "A film introducing Fukui's industries to business leaders. Nothing was filmed: stills were animated by AI, and numbers, maps and text were drawn in code. Japanese narration.",
+      "thumbnailUrl": "https://ngraph.jp/assets/film/ogp.jpg",
+      "duration": "PT6M10S",
+      "inLanguage": "ja",
+      "uploadDate": "2026-12-10",
+      "creator": { "@type": "Organization", "name": "NGraph Inc.", "url": "https://ngraph.jp/" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "ngraph-film-kit",
+      "description": "An agent plugin that takes you from storyboard to finished film one approved step at a time: key frames, animatic, narration, AI clips and the edit.",
+      "codeRepository": "https://github.com/ngraph-jp/ngraph-film-kit",
+      "license": "https://opensource.org/licenses/MIT",
+      "programmingLanguage": "Python",
+      "author": { "@type": "Organization", "name": "NGraph Inc.", "url": "https://ngraph.jp/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "NGraph Inc.", "item": "https://ngraph.jp/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Fukui PR film", "item": "https://ngraph.jp/en/film-kit/" }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* ── /film/ 専用スタイル（zen補完） ── */
+.lp-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--serif);font-size:.8125rem;letter-spacing:.2em;font-weight:600;color:var(--accent);border:1px solid var(--border-strong);border-radius:3px;padding:8px 18px;margin-bottom:24px;background:rgba(255,255,255,.5)}
+.lp-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero{padding:150px 0 40px}
+.hero .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center}
+.hero .hero-copy{max-width:760px}
+.hero-pic img{width:100%;max-width:360px;height:auto;display:block;margin-left:auto;border-radius:4px}
+@media(max-width:900px){.hero .hero-grid{grid-template-columns:1fr}.hero-pic{display:none}}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.film-cta{margin-top:28px}
+@media(max-width:768px){.film-cta{flex-direction:column;align-items:stretch;text-align:center}}
+.hero-cta .sub-link{font-weight:500;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+/* 動画 */
+.film-wrap{max-width:1120px;margin:0 auto}
+.film-frame{position:relative;aspect-ratio:16/9;background:#0d1626;border-radius:4px;overflow:hidden;box-shadow:0 18px 50px rgba(26,46,82,.18)}
+.film-frame .yt,.film-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#0d1626;cursor:pointer;display:block}
+.film-frame .yt img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-play{position:absolute;left:50%;top:50%;width:84px;height:60px;transform:translate(-50%,-50%);transition:transform .2s}
+.yt-play svg{width:100%;height:100%;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+.yt:hover .yt-play,.yt:focus-visible .yt-play{transform:translate(-50%,-50%) scale(1.08)}
+.yt-wait{position:absolute;left:0;right:0;bottom:0;padding:12px;background:rgba(13,22,38,.78);color:#fff;font-size:.9375rem;text-align:center}
+.film-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:14px;font-size:.875rem;color:var(--text-2)}
+.film-cap b{font-family:var(--serif);font-size:1rem;color:var(--text);font-weight:700}
+.prompt-cta{display:block;margin-top:34px}
+.btn-pill{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:14px 30px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-family:inherit;font-size:1.0625rem;font-weight:700;letter-spacing:.03em;cursor:pointer;box-shadow:0 6px 18px rgba(26,46,82,.18);transition:background .15s,transform .15s}
+.btn-pill:hover{background:#132340;transform:translateY(-1px)}
+.btn-pill svg{width:18px;height:18px;flex-shrink:0}
+.btn-pill{white-space:nowrap}
+@media(max-width:380px){.btn-pill{white-space:normal;font-size:.9375rem;gap:8px;padding:12px 16px;line-height:1.5}}
+.prompt-note{font-size:.875rem;color:var(--text-3);line-height:1.8;margin-top:12px}
+.prompt-text{margin-top:6px}
+.prompt-text summary{display:inline-block;font-size:.875rem;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.prompt-text pre{margin-top:10px;text-align:left;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:.875rem;line-height:1.85;color:var(--text-2);background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:14px 16px;max-height:280px;overflow:auto}
+.film-note{margin-top:10px;font-size:.9375rem;color:var(--text-2);line-height:1.85}
+@media(max-width:768px){.prompt-cta{margin-top:18px}.btn-pill{width:100%;justify-content:center;font-size:1rem;padding:14px 20px}.prompt-note{margin:10px auto 0;max-width:30em}}
+/* 作り方 */
+.how{max-width:980px;margin:0 auto;list-style:none;padding:0;counter-reset:how}
+.how li{display:grid;grid-template-columns:56px 1fr;gap:6px 20px;padding:26px 0;border-top:1px solid var(--border)}
+.how li:last-child{border-bottom:1px solid var(--border)}
+.how .n{grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.9375rem;display:flex;align-items:center;justify-content:center}
+.how h3{font-size:1.25rem;font-weight:700;line-height:1.6}
+.how p{font-size:1rem;color:var(--text-2);line-height:1.95}
+.how .tool{display:inline-block;font-size:.8125rem;font-weight:700;background:#e6ebf3;color:var(--accent);border-radius:3px;padding:3px 10px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.facts{max-width:980px;margin:40px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fact{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:26px 28px}
+.fact h3{font-size:1.125rem;font-weight:700;line-height:1.6;margin-bottom:10px}
+.fact p{font-size:.9375rem;color:var(--text-2);line-height:1.95}
+.fact p+p{margin-top:8px}
+.fact .note{font-size:.875rem;color:var(--text-3)}
+@media(max-width:768px){
+  .hero{padding:120px 0 28px}
+  .how li{grid-template-columns:44px 1fr;gap:4px 14px;padding:22px 0}
+  .how .n{width:34px;height:34px;font-size:.875rem}
+  .how h3{font-size:1.125rem}
+  .facts{grid-template-columns:1fr}
+  .fact{padding:22px 20px}
+}
+/* 2つの入口 */
+.paths{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:stretch}
+.path{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:34px 32px;display:flex;flex-direction:column}
+.path.main{border:2px solid var(--accent);background:rgba(26,46,82,.04)}
+.path-pic{display:block;width:auto;max-width:100%;height:190px;object-fit:contain;margin:0 auto 22px;border-radius:4px}
+@media(max-width:768px){.path-pic{height:160px}}
+.path .kind{font-size:.875rem;font-weight:700;color:var(--accent);margin-bottom:8px}
+.path h3{font-size:1.5rem;font-weight:700;line-height:1.5;margin-bottom:14px}
+.path p{font-size:1rem;color:var(--text-2);line-height:1.95}
+.path ul{margin:14px 0 0;padding-left:1.2em;font-size:.9375rem;color:var(--text-2);line-height:1.9}
+.path .go{margin-top:auto;padding-top:22px}
+.path code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.8125rem;background:#eceef1;border-radius:3px;padding:2px 6px;word-break:break-all}
+.btn-line{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 26px;border:1.5px solid var(--accent);border-radius:3px;color:var(--accent);font-weight:700;letter-spacing:.04em;background:#fff}
+.btn-line:hover{background:rgba(26,46,82,.06)}
+.btn-line svg,.path .btn svg{width:18px;height:18px}
+@media(max-width:900px){.paths{grid-template-columns:1fr}.path{padding:26px 22px}.path h3{font-size:1.3125rem}}
+/* フォーム */
+.lp-form{max-width:640px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border-strong);border-radius:4px;padding:40px 36px}
+.lp-form label{display:block;font-size:.875rem;font-weight:600;margin-bottom:6px;color:var(--text)}
+.lp-form label .req{color:var(--accent);font-size:.8125rem;margin-left:5px}
+.lp-form label .opt{color:var(--text-3);font-size:.8125rem;margin-left:5px;font-weight:400}
+.lp-form input,.lp-form textarea,.lp-form select{width:100%;padding:13px 16px;border:1px solid var(--border-strong);border-radius:3px;font-size:1rem;font-family:inherit;background:rgba(255,255,255,.7);color:var(--text);margin-bottom:16px;outline:none}
+.lp-form input:focus,.lp-form textarea:focus,.lp-form select:focus{border-color:var(--accent)}
+.lp-form textarea{min-height:110px;resize:vertical}
+.lp-form .btn{width:100%;justify-content:center;border:none;cursor:pointer;font-family:inherit}
+.lead-note{font-size:.8125rem;color:var(--text-3);text-align:center;margin-top:10px}
+.lead-done{text-align:center;padding:18px 0 6px}
+.lead-done h4{font-family:var(--serif);font-size:1.125rem;font-weight:700;color:var(--accent);margin-bottom:8px}
+.lead-done p{font-size:.875rem;color:var(--text-2);line-height:1.9}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:768px){.lp-form{padding:28px 20px}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="/en/" class="brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+    <button class="nav-toggle" aria-label="Menu" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/en/fde/">AI Adoption Support</a>
+      <a href="/en/drill/">Security</a>
+      <a href="/en/localai/">Local AI</a>
+      <a href="/blog/">Blog (JA)</a>
+      <a href="/en/cases/">Company Analysis</a>
+      <a href="/en/company">Company</a>
+      <a href="/en/entry" class="nav-cta">Free consultation</a>
+      <span class="lang-switch"><a href="/film-kit/">JA</a><span class="sep">/</span><span class="on">EN</span></span>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="lp-badge"><span class="dot"></span>Fukui PR film</span>
+      <h1 class="hero-tagline" style="font-size:clamp(1.5rem,6vw,2.5rem);line-height:1.35;letter-spacing:.01em"><span class="nb">No camera.</span> <span class="nb">No editing software.</span><br><span class="nb">A 6-minute film</span> <span class="nb">made with an AI agent.</span><br><span class="hl">So can you.</span></h1>
+      <div class="hero-cta prompt-cta">
+        <button type="button" class="btn-pill" id="copyPrompt" data-done="Copied">Copy prompt for your agent<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7"/></svg></button>
+        <p class="prompt-note">Paste it into Claude Code to start a film with the free plugin, NGraph FilmKit.</p>
+        <details class="prompt-text"><summary>See the prompt</summary><pre id="promptText">I want to use AI to make a short narrated film, like the Fukui Prefecture PR film NGraph made. Please use the free, open-source plugin "NGraph FilmKit": https://github.com/ngraph-jp/ngraph-film-kit
+
+1. Read the repository's README and check that I have everything it needs (including the Google Cloud setup). If anything is missing, walk me through it one step at a time.
+2. Install the plugin: `claude plugin marketplace add ngraph-jp/ngraph-film-kit`, then `claude plugin install ngraph-film-kit@ngraph-film-kit`. Tell me if I need to restart to load it.
+3. Start the plugin's film skill and ask me about the film's theme, length and audience.
+
+Go one step at a time and wait for my OK each time. Before anything that costs money, tell me the estimated cost.</pre></details>
+      </div>
+    </div>
+    <div class="hero-pic" aria-hidden="true"><img src="/assets/film/storyboard.webp" alt="" width="816" height="768"></div>
+  </div>
+</section>
+
+<!-- ── 動画 ── -->
+<section class="section" id="film" style="padding-top:24px">
+  <div class="container">
+    <div class="film-wrap">
+      <div class="film-frame">
+        <!-- 動画は YouTube。公開したら data-yt に動画のID（watch?v= の後ろ）を入れる。押すまで YouTube を読み込まない -->
+        <button type="button" class="yt" id="filmVideo" data-yt="" data-wait="The film is coming soon" aria-label="Play the film (YouTube)">
+          <img src="/assets/film/poster.webp" alt="" width="1280" height="720">
+          <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#1a2e52"/><path d="M27 34l18-10-18-10z" fill="#fff"/></svg></span>
+        </button>
+      </div>
+      <div class="film-cap">
+        <span><b>“To live is to make”</b>　Fukui PR film</span>
+        <span>6 min 10 s · Japanese narration · music by Suno · plays on YouTube</span>
+      </div>
+      <p class="film-note">A film that introduces Fukui's industries to business leaders from outside the prefecture. Nothing was filmed: each shot is a single still, animated by AI.</p>
+      <div class="hero-cta film-cta">
+        <a href="#apply" class="btn btn-primary">Talk to us about AI adoption <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-4-4l4 4-4 4"/></svg></a>
+        <a href="#plugin" class="sub-link">Get the free plugin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 作り方 ── -->
+<section class="section section-alt" id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">Instruct in words. Look. Correct.</h2>
+      <p class="section-sub">We repeated that until the film was done. Here are the steps, in order.</p>
+    </div>
+    <ol class="how reveal">
+      <li><span class="n">1</span><h3>Write the storyboard and script</h3><p>We decided what to say, then wrote each cut: what is shown, the narration, the on-screen text and its length. Numbers come from the prefecture's own material, and only figures we checked against their source made it into the film.</p></li>
+      <li><span class="n">2</span><h3>Turn one still into a few seconds of video<span class="tool">Gemini</span></h3><p>Every moving shot is a single still that AI turned into a 4–8 second clip. The instruction: change nothing in the picture, add no text, and only push in slowly. We checked the start, middle and end of every clip by eye, and cut anything that broke.</p></li>
+      <li><span class="n">3</span><h3>Draw numbers, maps and text in code</h3><p>AI video garbles text and numbers, so it never draws them. The ranking cards, the map of Japan and the titles are drawn in the browser. The map is built in 3D from the Geospatial Information Authority of Japan's elevation data.</p></li>
+      <li><span class="n">4</span><h3>Add voice and music<span class="tool">Suno</span></h3><p>The narration is synthesised speech. The music was made with Suno, an AI music service. It dips a little whenever the voice speaks.</p></li>
+      <li><span class="n">5</span><h3>Render frame by frame</h3><p>Footage, numbers and maps sit in one 3D scene, and the camera travels between them. We captured it one frame at a time and joined it with the sound.</p></li>
+    </ol>
+    <div class="facts reveal">
+      <div class="fact">
+        <h3>What it cost</h3>
+        <p>We generated 116 AI clips, including ones we didn't use and remakes. At the service's list prices, that comes to about ¥6,400 (an estimate).</p>
+        <p class="note">On top of that: image and speech fees, and the people's time.</p>
+      </div>
+      <div class="fact">
+        <h3>Rules we kept</h3>
+        <p>AI never draws numbers or text. Only numbers checked against their source. A person checks every AI clip for glitches.</p>
+        <p class="note">What AI does and what people decide are kept apart.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 2つの入口 ── -->
+<section class="section" id="plugin">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">The same approach, for your work.</h2>
+      <p class="section-sub">You can make a film yourself with the plugin. Bringing AI into your work, we do together.</p>
+    </div>
+    <div class="paths reveal">
+      <div class="path main">
+        <img class="path-pic" src="/assets/film/together.webp" alt="" width="816" height="618" loading="lazy">
+        <div class="kind">Talk to NGraph</div>
+        <h3>Put AI to work in your business</h3>
+        <p>Like this film, we split what AI does from what people decide, and bring AI into your day-to-day work. From choosing where to start until it is actually used on the floor.</p>
+        <ul>
+          <li>We decide together where to start</li>
+          <li>We work inside your operations until it sticks</li>
+          <li>On site in Fukui, Ishikawa and Toyama; online elsewhere</li>
+        </ul>
+        <div class="go"><a href="#apply" class="btn btn-primary">Free consultation <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-4-4l4 4-4 4"/></svg></a></div>
+      </div>
+      <div class="path">
+        <img class="path-pic" src="/assets/film/plugin.webp" alt="" width="700" height="678" loading="lazy">
+        <div class="kind">Use the free plugin</div>
+        <h3>NGraph FilmKit</h3>
+        <p>An AI agent plugin that packages how this film was made. It goes from storyboard to key frames, animatic, narration, AI clips and the final edit, stopping for your approval at each step. Before anything that costs money, it shows the cost and waits.</p>
+        <ul>
+          <li>Runs in Claude Code</li>
+          <li>You pay your own Google Cloud usage</li>
+          <li>Free, MIT licence</li>
+        </ul>
+        <div class="go"><a href="https://github.com/ngraph-jp/ngraph-film-kit" target="_blank" rel="noopener" class="btn-line" id="pluginLink">View on GitHub <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8v8M16 4l-9 9M13 16H4V7"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 相談フォーム ── -->
+<section class="section section-alt" id="apply">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">Talk to us about AI adoption</h2>
+      <p class="section-sub">Talk to us about bringing AI into your work, even if you don't know where to start. We usually reply by email within 2–3 business days.</p>
+    </div>
+    <div class="lp-form reveal">
+      <form id="lpForm" action="https://script.google.com/macros/s/AKfycbwapQO_yL3jQ4CmxaaLsZwiXsI3GR-dbgDiGmYEs_HGsbWeuZ7okov9jxGSS5J9bfit/exec" method="POST">
+        <div class="hp-field" aria-hidden="true"><label>Please leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="お問い合わせ種別" value="福井県PR動画のページ（/en/film-kit/ 英語）からの相談">
+        <input type="hidden" name="お問い合わせ内容" id="lpMsg" value="">
+        <label for="fCo">Company or organisation<span class="req">Required</span></label>
+        <input type="text" id="fCo" name="会社名・店舗名" autocomplete="organization" required>
+        <label for="fName">Your name<span class="req">Required</span></label>
+        <input type="text" id="fName" name="お名前" autocomplete="name" required>
+        <label for="fMail">Email<span class="req">Required</span></label>
+        <input type="email" id="fMail" name="メールアドレス" autocomplete="email" inputmode="email" required>
+        <label for="lpKind">What it's about<span class="opt">Optional</span></label>
+        <select id="lpKind" name="_kind">
+          <option value="">Choose one</option>
+          <option>AI in our operations</option>
+          <option>Where to start</option>
+          <option>Making a film</option>
+          <option>The plugin</option>
+          <option>Something else</option>
+        </select>
+        <label for="lpNote">Message<span class="opt">Optional</span></label>
+        <textarea id="lpNote" name="_note" placeholder="e.g. Quotes and order admin take too long. Can AI help?"></textarea>
+        <button type="submit" class="btn btn-primary" id="lpSubmit">Send</button>
+        <p class="lead-note">By submitting, you agree to our <a href="/en/privacy" target="_blank" rel="noopener" style="text-decoration:underline">Privacy Policy</a></p>
+      </form>
+      <div class="lead-done" id="lpDone" style="display:none">
+        <h4>Thank you, we got your message</h4>
+        <p>We'll read it and reply by email.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rel" aria-label="Other services">
+  <div class="rel-in">
+    <div class="rel-k">Other services</div>
+    <ul class="rel-list">
+      <li><a href="/en/fde/"><span class="rel-kind">Put AI into your work</span><b>AI Adoption Support (FDE)</b><span class="rel-go" aria-hidden="true">→</span></a></li>
+      <li><a href="/en/drill/"><span class="rel-kind">Prepare for attacks</span><b>NGraph Cyber Drill</b><span class="rel-go" aria-hidden="true">→</span></a></li>
+      <li><a href="/en/starter/"><span class="rel-kind">First steps with generative AI</span><b>Generative AI Starter Set</b><span class="rel-go" aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="/en/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">Making the meaning of the real world readable by AI.</p>
+      <p class="footer-addr"><span class="biz">NGraph Inc.</span>Laforet Kitano 201, 1-124 Toiyacho, Fukui City, Fukui 918-8231, Japan</p>
+      <a href="/en/entry" class="footer-cta">Free consultation →</a>
+    </div>
+    <nav class="footer-nav" aria-label="Sitemap">
+      <div><h4>Services</h4><a href="/en/fde/">AI Adoption Support (FDE)</a><a href="/en/drill/">NGraph Cyber Drill</a><a href="/en/localai/">Local AI Pack</a><a href="/en/starter/">Generative AI Starter Set</a></div>
+      <div><h4>Products</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="/en/company#tech">Structuring technology</a></div>
+      <div><h4>Articles &amp; free tools</h4><a href="/blog/">Blog (JA)</a><a href="/en/cases/">Company Analysis: Arche</a></div>
+      <div><h4>Company</h4><a href="/en/company">Company profile</a><a href="/en/recruit">Careers</a><a href="/en/entry">Contact</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="Legal"><a href="/en/privacy">Privacy Policy</a><a href="/en/legal">Specified Commercial Transactions Act notice</a><a href="/">日本語</a></nav>
+  </div>
+</footer>
+
+<script>
+// ── ナビ・reveal ──
+var hd=document.querySelector('.header');
+function onScroll(){if(window.scrollY>20)hd.classList.add('scrolled');else hd.classList.remove('scrolled');}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+var t=document.getElementById('navToggle'),n=document.getElementById('nav');
+t.addEventListener('click',function(){n.classList.toggle('open')});
+n.addEventListener('click',function(e){if(e.target.tagName==='A')n.classList.remove('open')});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){if(location.search.indexOf('noreveal')>-1){el.classList.add('in');return}io.observe(el)});
+
+// ── 動画（YouTube）：押したときだけ埋め込みを読む。開いただけで YouTube の通信を起こさない ──
+(function(){
+var b=document.getElementById('filmVideo');
+b.addEventListener('click',function(){
+  var id=b.getAttribute('data-yt');
+  if(!id){if(!b.querySelector('.yt-wait')){var w=document.createElement('span');w.className='yt-wait';w.textContent=b.getAttribute('data-wait');b.appendChild(w);}return;}
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1';
+  f.title=b.getAttribute('aria-label');
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen=true;
+  b.replaceWith(f);
+  if(window.gtag)gtag('event','film_play');
+});
+document.getElementById('pluginLink').addEventListener('click',function(){if(window.gtag)gtag('event','film_plugin_click');});
+})();
+
+// ── プロンプトのコピー ──
+(function(){
+var b=document.getElementById('copyPrompt'),t=document.getElementById('promptText'),label=b.innerHTML;
+function ok(){b.textContent=b.getAttribute('data-done');if(window.gtag)gtag('event','film_prompt_copy');setTimeout(function(){b.innerHTML=label},2400);}
+b.addEventListener('click',function(){
+  var s=t.textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,fb);}else fb();
+  function fb(){var a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}a.remove();t.parentNode.open=true;}
+});
+})();
+
+// ── 相談フォーム(GAS) ──
+// GAS は「お問い合わせ内容」だけを本文にするので、任意項目と経路(?src=)を1つの本文にまとめて送る
+(function(){
+var form=document.getElementById('lpForm'),done=document.getElementById('lpDone');
+var SPAM=/(bitcoin|btc|crypto|казино|casino|viagra|cialis|loan|порно|seo\s*service|backlink|telegram|whatsapp\s*\+)/i;
+var src=(new URLSearchParams(location.search).get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,40);
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(form.querySelector('[name="_honey"]').value){form.style.display='none';done.style.display='block';return;}
+  var note=document.getElementById('lpNote').value;
+  if((note.match(/https?:\/\//gi)||[]).length>=3||SPAM.test(note)){alert('Please check your message.');return;}
+  var lines=['【福井県PR動画のページ・英語】からの相談',
+    'ご相談の内容: '+(document.getElementById('lpKind').value||'(未選択)'),
+    '経路: '+(src||'(直接)'),
+    '','ひとこと:',note||'(なし)'];
+  document.getElementById('lpMsg').value=lines.join('\n');
+  var btn=document.getElementById('lpSubmit');btn.disabled=true;btn.textContent='Sending...';
+  fetch(form.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(form))})
+  .then(function(){form.style.display='none';done.style.display='block';if(window.gtag)gtag('event','generate_lead',{form:'film_lp_en',src:src||'direct'});})
+  .catch(function(){alert('Sending failed. Please try again later.');btn.disabled=false;btn.textContent='Send';});
+});
+if(window.gtag&&src)gtag('event','film_src',{src:src});
+})();
+</script>
+</body>
+</html>

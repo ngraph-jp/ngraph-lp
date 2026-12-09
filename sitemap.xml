@@ -573,4 +573,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ngraph.jp/en/legal"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ngraph.jp/legal"/>
   </url>
+  <url>
+    <loc>https://ngraph.jp/film-kit/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ngraph.jp/film-kit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ngraph.jp/en/film-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ngraph.jp/film-kit/"/>
+  </url>
+  <url>
+    <loc>https://ngraph.jp/en/film-kit/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ngraph.jp/film-kit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ngraph.jp/en/film-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ngraph.jp/film-kit/"/>
+  </url>
 </urlset>

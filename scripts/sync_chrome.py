@@ -110,7 +110,7 @@ CTA = {
 # 日英の対になるページ（2026-10-18 英語版を主要10ページに広げた）。en_check.py もこれを使う
 EN_PAIRS = {"index.html": "en/index.html", "fde/index.html": "en/fde/index.html", "entry.html": "en/entry.html",
             "company.html": "en/company.html", "drill/index.html": "en/drill/index.html",
-            "localai/index.html": "en/localai/index.html", "starter/index.html": "en/starter/index.html",
+            "localai/index.html": "en/localai/index.html", "starter/index.html": "en/starter/index.html", "film-kit/index.html": "en/film-kit/index.html",
             "recruit.html": "en/recruit.html", "privacy.html": "en/privacy.html", "legal.html": "en/legal.html"}
 ALT = {}  # 言語切替の行き先。page_url の定義後に EN_PAIRS から埋める
 
