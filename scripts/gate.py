@@ -51,6 +51,7 @@ CHECKS = [
     ("配線漏れ（sitemap / llms.txt / alt）", "publish_check.py", ["--check"], False),
     ("共通フッターのズレ（正本 scripts/chrome/・直すのは sync_chrome.py）", "sync_chrome.py", ["--check"], False),
     ("サイト内リンクの飛び先（ページと #アンカーが実在するか）", "link_check.py", [], False),
+    ("sitemap のページに入口があるか（メニュー・フッター・ほかのページからのリンク）", "reach_check.py", [], False),
     ("図の文字が枠からはみ出していないか（ブラウザで実測）", "svg_fit_check.py", [], False),
     ("句読点だけが1行に落ちていないか（ブラウザで3幅を実測）", "orphan_punct_check.py", [], False),
     ("句の箱（nb）が箱の中で割れていないか（ブラウザで4幅を実測・report-only）", "nb_split_check.py", [], False),
