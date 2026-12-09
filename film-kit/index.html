@@ -42,7 +42,8 @@
       "@type": "VideoObject",
       "@id": "https://ngraph.jp/film-kit/#video",
       "name": "福井県PR動画「生きるとは、つくること。」",
-      "description": "福井の産業を県外の経営者に紹介する動画。撮影はせず、写真1枚ずつをAIで動かし、数字・地図・文字はプログラムで描いた。",
+      "description": "福井の産業を県外の経営者に紹介する動画。撮影はせず、写真1枚ずつをAIで動かし、数字・地図・文字はプログラムで描いた。ナレーションはなく、文字と音楽で見せる。",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/02Us0QfIyzU",
       "thumbnailUrl": "https://ngraph.jp/assets/film/ogp.jpg",
       "duration": "PT6M10S",
       "inLanguage": "ja",
@@ -186,7 +187,7 @@
       <div class="hero-cta prompt-cta">
         <button type="button" class="btn-pill" id="copyPrompt" data-done="コピーしました">エージェント用プロンプトをコピー<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7"/></svg></button>
         <p class="prompt-note"><span class="nb">Claude Code に貼ると、</span><span class="nb">無料のプラグイン NGraph FilmKit で</span><span class="nb">動画づくりが始まります。</span></p>
-        <details class="prompt-text"><summary>コピーされる文を見る</summary><pre id="promptText">NGraphが作った福井県のPR動画のような、ナレーション付きの短い動画をAIで作りたいです。無料・オープンソースのプラグイン「NGraph FilmKit」を使ってください：https://github.com/ngraph-jp/ngraph-film-kit
+        <details class="prompt-text"><summary>コピーされる文を見る</summary><pre id="promptText">NGraphが作った福井県のPR動画のようなの短い動画をAIで作りたいです。無料・オープンソースのプラグイン「NGraph FilmKit」を使ってください：https://github.com/ngraph-jp/ngraph-film-kit
 
 1. リポジトリのREADMEを読んで、必要なもの（Google Cloudの設定を含む）がそろっているか確認してください。足りないものがあれば、手順を一つずつ教えてください。
 2. プラグインを入れてください：`claude plugin marketplace add ngraph-jp/ngraph-film-kit` のあと `claude plugin install ngraph-film-kit@ngraph-film-kit`。読み込むために再起動が必要なら、教えてください。
@@ -204,15 +205,15 @@
   <div class="container">
     <div class="film-wrap">
       <div class="film-frame">
-        <!-- 動画は YouTube。公開したら data-yt に動画のID（watch?v= の後ろ）を入れる。押すまで YouTube を読み込まない -->
-        <button type="button" class="yt" id="filmVideo" data-yt="" data-wait="動画は公開の準備中です" aria-label="動画を再生する（YouTube）">
+        <!-- 動画は YouTube（NGraph のチャンネル・限定公開・v32）。差し替えるときは data-yt の ID を替える。押すまで YouTube を読み込まない -->
+        <button type="button" class="yt" id="filmVideo" data-yt="02Us0QfIyzU" data-wait="動画は公開の準備中です" aria-label="動画を再生する（YouTube）">
           <img src="/assets/film/poster.webp" alt="" width="1280" height="720">
           <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#1a2e52"/><path d="M27 34l18-10-18-10z" fill="#fff"/></svg></span>
         </button>
       </div>
       <div class="film-cap">
         <span><b>「生きるとは、つくること。」</b>　福井県PR動画</span>
-        <span>6分10秒・日本語ナレーション・音楽 Suno・YouTubeで再生します</span>
+        <span>6分10秒・ナレーションなし・音楽 Suno・YouTubeで再生します</span>
       </div>
       <p class="film-note">福井の産業を、県外の経営者に紹介する動画です。撮影はせず、写真1枚ずつをAIで動かしました。</p>
       <div class="hero-cta film-cta">
@@ -231,17 +232,17 @@
       <p class="section-sub"><span class="nb">その繰り返しで、</span><span class="nb">6分の動画をつくりました。</span><span class="nb">順番どおりに書きます。</span></p>
     </div>
     <ol class="how reveal">
-      <li><span class="n">1</span><h3>絵コンテと台本を書く</h3><p>伝えたいことを決め、カットごとに「映すもの・ナレーション・画面の文字・秒数」を書きました。県の資料から使う数字を選び、出どころを確かめた物だけを表にしています。</p></li>
+      <li><span class="n">1</span><h3>絵コンテと台本を書く</h3><p>伝えたいことを決め、カットごとに「映すもの・画面の文字・秒数」を書きました。県の資料から使う数字を選び、出どころを確かめた物だけを表にしています。</p></li>
       <li><span class="n">2</span><h3>写真1枚から、数秒の映像をつくる<span class="tool">Gemini</span></h3><p>動いている映像は、すべて1枚の止め絵をAIで4〜8秒の動画にした物です。指示は「写っている物を変えない・文字を足さない・カメラはゆっくり寄るだけ」。できた映像は始め・中・終わりを目で見て、崩れた所は使いません。</p></li>
       <li><span class="n">3</span><h3>数字・地図・文字は、プログラムで描く</h3><p>AIの映像は文字や数字が崩れるので、任せません。順位のカード、日本地図、題字は、ブラウザの中で描いています。地図は国土地理院の標高データから立体にしました。</p></li>
-      <li><span class="n">4</span><h3>声と音楽をのせる<span class="tool">Suno</span></h3><p>ナレーションは音声合成です。音楽は、AIで曲をつくるサービス Suno でつくりました。声の間だけ、音楽が少し下がるようにしています。</p></li>
+      <li><span class="n">4</span><h3>音楽をのせる<span class="tool">Suno</span></h3><p>ナレーションは入れず、画面の文字と音楽で見せます。音楽は、AIで曲をつくるサービス Suno でつくりました。カットの切り替えは、曲の拍に合わせています。</p></li>
       <li><span class="n">5</span><h3>1コマずつ書き出す</h3><p>映像・数字・地図を1つの立体の場面に置き、カメラがその間を進みます。それを1コマずつ撮って、音と合わせて動画にしました。</p></li>
     </ol>
     <div class="facts reveal">
       <div class="fact">
         <h3>かかった費用</h3>
         <p>AIで映像をつくった回数は116本（使わなかった物・作り直しを含む）。生成サービスの単価で計算した見込みは、約6,400円です。</p>
-        <p class="note">ほかに、止め絵・音声合成の利用料と、つくる人の時間がかかります。</p>
+        <p class="note">ほかに、止め絵と音楽サービスの利用料と、つくる人の時間がかかります。</p>
       </div>
       <div class="fact">
         <h3>守った決まり</h3>

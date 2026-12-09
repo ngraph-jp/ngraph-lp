@@ -42,7 +42,8 @@
       "@type": "VideoObject",
       "@id": "https://ngraph.jp/en/film-kit/#video",
       "name": "Fukui PR film \"To live is to make\"",
-      "description": "A film introducing Fukui's industries to business leaders. Nothing was filmed: stills were animated by AI, and numbers, maps and text were drawn in code. Japanese narration.",
+      "description": "A film introducing Fukui's industries to business leaders. Nothing was filmed: stills were animated by AI, and numbers, maps and text were drawn in code. No narration: text and music only.",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/02Us0QfIyzU",
       "thumbnailUrl": "https://ngraph.jp/assets/film/ogp.jpg",
       "duration": "PT6M10S",
       "inLanguage": "ja",
@@ -186,7 +187,7 @@
       <div class="hero-cta prompt-cta">
         <button type="button" class="btn-pill" id="copyPrompt" data-done="Copied">Copy prompt for your agent<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7"/></svg></button>
         <p class="prompt-note">Paste it into Claude Code to start a film with the free plugin, NGraph FilmKit.</p>
-        <details class="prompt-text"><summary>See the prompt</summary><pre id="promptText">I want to use AI to make a short narrated film, like the Fukui Prefecture PR film NGraph made. Please use the free, open-source plugin "NGraph FilmKit": https://github.com/ngraph-jp/ngraph-film-kit
+        <details class="prompt-text"><summary>See the prompt</summary><pre id="promptText">I want to use AI to make a short film, like the Fukui Prefecture PR film NGraph made. Please use the free, open-source plugin "NGraph FilmKit": https://github.com/ngraph-jp/ngraph-film-kit
 
 1. Read the repository's README and check that I have everything it needs (including the Google Cloud setup). If anything is missing, walk me through it one step at a time.
 2. Install the plugin: `claude plugin marketplace add ngraph-jp/ngraph-film-kit`, then `claude plugin install ngraph-film-kit@ngraph-film-kit`. Tell me if I need to restart to load it.
@@ -204,15 +205,15 @@ Go one step at a time and wait for my OK each time. Before anything that costs m
   <div class="container">
     <div class="film-wrap">
       <div class="film-frame">
-        <!-- 動画は YouTube。公開したら data-yt に動画のID（watch?v= の後ろ）を入れる。押すまで YouTube を読み込まない -->
-        <button type="button" class="yt" id="filmVideo" data-yt="" data-wait="The film is coming soon" aria-label="Play the film (YouTube)">
+        <!-- 動画は YouTube（NGraph のチャンネル・限定公開・v32）。差し替えるときは data-yt の ID を替える。押すまで YouTube を読み込まない -->
+        <button type="button" class="yt" id="filmVideo" data-yt="02Us0QfIyzU" data-wait="The film is coming soon" aria-label="Play the film (YouTube)">
           <img src="/assets/film/poster.webp" alt="" width="1280" height="720">
           <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#1a2e52"/><path d="M27 34l18-10-18-10z" fill="#fff"/></svg></span>
         </button>
       </div>
       <div class="film-cap">
         <span><b>“To live is to make”</b>　Fukui PR film</span>
-        <span>6 min 10 s · Japanese narration · music by Suno · plays on YouTube</span>
+        <span>6 min 10 s · no narration · music by Suno · plays on YouTube</span>
       </div>
       <p class="film-note">A film that introduces Fukui's industries to business leaders from outside the prefecture. Nothing was filmed: each shot is a single still, animated by AI.</p>
       <div class="hero-cta film-cta">
@@ -231,17 +232,17 @@ Go one step at a time and wait for my OK each time. Before anything that costs m
       <p class="section-sub">We repeated that until the film was done. Here are the steps, in order.</p>
     </div>
     <ol class="how reveal">
-      <li><span class="n">1</span><h3>Write the storyboard and script</h3><p>We decided what to say, then wrote each cut: what is shown, the narration, the on-screen text and its length. Numbers come from the prefecture's own material, and only figures we checked against their source made it into the film.</p></li>
+      <li><span class="n">1</span><h3>Write the storyboard and script</h3><p>We decided what to say, then wrote each cut: what is shown, the on-screen text and its length. Numbers come from the prefecture's own material, and only figures we checked against their source made it into the film.</p></li>
       <li><span class="n">2</span><h3>Turn one still into a few seconds of video<span class="tool">Gemini</span></h3><p>Every moving shot is a single still that AI turned into a 4–8 second clip. The instruction: change nothing in the picture, add no text, and only push in slowly. We checked the start, middle and end of every clip by eye, and cut anything that broke.</p></li>
       <li><span class="n">3</span><h3>Draw numbers, maps and text in code</h3><p>AI video garbles text and numbers, so it never draws them. The ranking cards, the map of Japan and the titles are drawn in the browser. The map is built in 3D from the Geospatial Information Authority of Japan's elevation data.</p></li>
-      <li><span class="n">4</span><h3>Add voice and music<span class="tool">Suno</span></h3><p>The narration is synthesised speech. The music was made with Suno, an AI music service. It dips a little whenever the voice speaks.</p></li>
+      <li><span class="n">4</span><h3>Add music<span class="tool">Suno</span></h3><p>There is no narration: the on-screen text and the music carry the film. The music was made with Suno, an AI music service, and the cuts land on its beats.</p></li>
       <li><span class="n">5</span><h3>Render frame by frame</h3><p>Footage, numbers and maps sit in one 3D scene, and the camera travels between them. We captured it one frame at a time and joined it with the sound.</p></li>
     </ol>
     <div class="facts reveal">
       <div class="fact">
         <h3>What it cost</h3>
         <p>We generated 116 AI clips, including ones we didn't use and remakes. At the service's list prices, that comes to about ¥6,400 (an estimate).</p>
-        <p class="note">On top of that: image and speech fees, and the people's time.</p>
+        <p class="note">On top of that: image and music-service fees, and the people's time.</p>
       </div>
       <div class="fact">
         <h3>Rules we kept</h3>
