@@ -718,6 +718,14 @@
   "sub": "AI・IoT補助金の事例集を読む",
   "title": "石川県の事例集で、AIを使ったのは15社中5社"
  },
+ "20261209-ai-tanka-84-cache": {
+  "article_h1": "OpenRouterでAIの単価は84%下がったが、新しいモデルへの乗り換えで下がったのは3ポイントだった",
+  "fs": 41,
+  "pattern": "c7-chara",
+  "scene": "o06_ai_box",
+  "sub": "OpenRouter「State of AI, 2026」を読む",
+  "title": "OpenRouterでAIの単価は84%下がったが、新しいモデルへの乗り換えで下がったのは3ポイント"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,
