@@ -40,7 +40,7 @@
 }
 @media(max-width:640px){
   
-  .fg-problem .pb-mid::before{content:"昨日 → 今日";display:block;color:var(--red);font-family:var(--serif);font-size:.9rem;font-weight:700;letter-spacing:.08em;margin-bottom:4px}
+  .fg-problem .pb-mid::before{content:"先週 → 今週";display:block;color:var(--red);font-family:var(--serif);font-size:.9rem;font-weight:700;letter-spacing:.08em;margin-bottom:4px}
 
   .fg-problem .pb-list{display:flex}
   .fg-problem .pb-mid{flex-direction:column;gap:4px}
@@ -74,6 +74,6 @@
   .fg-problem .pb-after .pb-list li.ai{top:0;max-width:52%;font-weight:700;border-width:2px}
 }
 
-html[lang="en"] .fg-problem .pb-mid::before{content:"Yesterday → Today"}
+@media(max-width:640px){html[lang="en"] .fg-problem .pb-mid::before{content:"Last week → This week"}}
 
 @media(max-width:640px){.fg-problem .pb-list li .nb{display:inline-block}}
