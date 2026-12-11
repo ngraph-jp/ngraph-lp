@@ -719,6 +719,13 @@
   "sub": "OpenRouter「State of AI, 2026」を読む",
   "title": "OpenRouterでAIの単価は84%下がったが、新しいモデルへの乗り換えで下がったのは3ポイント"
  },
+ "20261211-gitlab-kakushi-ai-shiji": {
+  "article_h1": "GitLabは7月から、全部の課題ページに人には見えないAIへの指示を入れていた",
+  "fs": 61,
+  "pattern": "c7-terminal",
+  "sub": "curl gitlab.com/…/601517",
+  "title": "GitLabは7月から、全部の課題ページに人には見えないAIへの指示を入れていた"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,

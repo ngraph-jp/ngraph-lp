@@ -19,6 +19,7 @@
 
 ## ブログ（AI導入の実践知）
 
+- [GitLabは7月から、全部の課題ページに人には見えないAIへの指示を入れていた](https://ngraph.jp/blog/20261211-gitlab-kakushi-ai-shiji)
 - [OpenRouterでAIの単価は84%下がったが、新しいモデルへの乗り換えで下がったのは3ポイントだった](https://ngraph.jp/blog/20261209-ai-tanka-84-cache)
 - [MAI Transcribe 2.5が1万語まで受け取る固有名詞のヒントを、手元のAIに9語渡したら4語が直った](https://ngraph.jp/blog/20261206-mojiokoshi-keyword-hint)
 - [Google Cloudの予算はAIの請求を止めず、Claudeの上限は仕事ごと止める](https://ngraph.jp/blog/20261205-ai-yosan-jogen-tomaranai)
