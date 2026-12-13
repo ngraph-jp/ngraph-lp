@@ -733,6 +733,13 @@
   "sub": "1件あたりの代金",
   "title": "単価は同じでも、1件の代金は4倍"
  },
+ "20261213-search-smuggling-ai-chosa": {
+  "article_h1": "考える量を上げたAIほど、先に決めた答えで検索していた",
+  "fs": 47,
+  "pattern": "c7-bignumber",
+  "sub": "Wharton生成AIラボ11モデル1,075回の実験",
+  "title": "考える量を最大にした回の多くが、答えを混ぜて検索"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,
