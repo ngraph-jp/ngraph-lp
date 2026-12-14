@@ -226,7 +226,7 @@
 @keyframes tzdrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .tz-place{text-align:right;line-height:2}
 .header:not(.scrolled) .brand .brand-kana{color:var(--tz-txt3)}
-.header:not(.scrolled) .brand span,.header:not(.scrolled) .nav a:not(.nav-cta),.header:not(.scrolled) .lang-switch,.header:not(.scrolled) .lang-switch a,.header:not(.scrolled) .nav-toggle{color:var(--tz-txt)}
+.header:not(.scrolled) .brand span,.header:not(.scrolled) .nav a,.header:not(.scrolled) .lang-switch,.header:not(.scrolled) .lang-switch a,.header:not(.scrolled) .nav-toggle{color:var(--tz-txt)}
 .header:not(.scrolled) .brand img{filter:invert(1)}
 @media(max-width:900px){
   .tz-frame{padding:84px 20px 24px}
@@ -235,7 +235,7 @@
   .tz-h1{font-size:2rem;line-height:1.5;white-space:normal}
   .tz-lede{font-size:.875rem;line-height:2}
   .tz-eyebrow{margin-bottom:22px}
-  .header:not(.scrolled) .nav.open a:not(.nav-cta),.header:not(.scrolled) .nav.open .lang-switch,.header:not(.scrolled) .nav.open .lang-switch a{color:var(--text)}
+  .header:not(.scrolled) .nav.open a,.header:not(.scrolled) .nav.open .lang-switch,.header:not(.scrolled) .nav.open .lang-switch a{color:var(--text)}
   .header:not(.scrolled) .nav.open .lang-switch .on{color:var(--accent)}
 }
 @media(prefers-reduced-motion:reduce){.tz-cue i{animation:none}}
@@ -329,8 +329,8 @@
 .tz-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px}
 .tz-btn{display:inline-flex;align-items:center;gap:10px;background:var(--hot);color:#16202c;font-weight:700;font-size:1rem;padding:16px 30px;border-radius:4px;transition:background .2s,transform .2s}
 .tz-btn:hover{background:var(--hot-2);transform:translateY(-1px)}
-.tz-link{color:var(--tz-txt);font-size:.9375rem;border-bottom:1px solid var(--tz-line2);padding-bottom:2px}
-.tz-link:hover{border-bottom-color:var(--tz-txt)}
+.tz-link{color:var(--tz-txt2);font-size:.875rem}
+.tz-link:hover{color:var(--tz-txt)}
 /* 絵は動かさず、01→04の数字が順に跳ねて灯る（本人 2026-11-07「イラストは動かさない。動かすのは数字」） */
 .why-turn{height:1px;background:var(--border);max-width:1080px;margin:88px auto 72px}
 .why-h{font-size:var(--fs-h2)}
@@ -621,11 +621,9 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/en/fde/">AI Adoption Support</a>
       <a href="/en/drill/">Security</a>
-      <a href="/en/localai/">Local AI</a>
       <a href="/blog/">Blog (JA)</a>
-      <a href="/en/cases/">Company Analysis</a>
       <a href="/en/company">Company</a>
-      <a href="/en/entry" class="nav-cta">Free consultation</a>
+      <a href="/en/entry" class="nav-cta">Contact</a>
       <span class="lang-switch"><a href="/">JA</a><span class="sep">/</span><span class="on">EN</span></span>
     </nav>
   </div>
@@ -639,8 +637,8 @@
       <div class="tz-copy">
         <div class="tz-eyebrow"><i></i>NGraph Inc. — Fukui</div>
         <h1 class="tz-h1" data-keep-lines>The real world's <em>meaning</em>,<br>in a form AI can read.</h1>
-        <p class="tz-lede"><span class="nb">NGraph is a company whose engineers</span> <span class="nb">come into your workplace</span> <span class="nb">and leave AI in a form</span> <span class="nb">your team actually uses.</span></p>
-        <div class="tz-acts"><a class="tz-btn" href="/en/entry">Free consultation <span aria-hidden="true">→</span></a><a class="tz-link" href="#services">See what we can do</a></div>
+        <p class="tz-lede"><span class="nb">Our engineers come into your workplace</span> <span class="nb">and leave AI that actually gets used.</span></p>
+        <div class="tz-acts"><a class="tz-link" href="#services">See what we do</a><a class="tz-link" href="/en/entry">Contact</a></div>
       </div>
     </div>
     <div class="tz-foot">
@@ -655,26 +653,24 @@
     <div class="section-head reveal">
       <p class="pi-eyebrow">From Fukui, in three kinds of work</p>
       <h2 class="section-title"><span class="nb">NGraph is a company that</span> <span class="nb"><em>puts AI to work</em> in the field.</span></h2>
-      <p class="section-sub"><span class="nb">Engineers who work inside your workplace.</span> <span class="nb">Security from an attacker's point of view.</span> <span class="nb">And the structuring technology behind both.</span> <span class="nb">Three kinds of work</span> <span class="nb">to make AI an asset of your company.</span></p>
     </div>
     <div class="pi-grid reveal">
       <article class="pi-card main">
         <figure class="pi-art"><img src="/assets/brain/ill/card-genba-tight.webp" alt="" loading="lazy"></figure>
         <h3><span class="pi-t1">Build AI into your operations</span><span class="pi-t2">On-site implementation</span></h3>
-        <p class="pi-name">AI Adoption Support (FDE)</p>
-        <p class="pi-d"><span class="nb">Our engineers come into your workplace,</span> <span class="nb">connect your internal data to AI,</span> <span class="nb">and redesign how the work flows.</span></p>
+        <p class="pi-d"><span class="nb">We connect your internal data to AI</span> <span class="nb">and redesign the work.</span></p>
         <a class="pi-go" href="/en/fde/">See AI Adoption Support <i aria-hidden="true">→</i></a>
       </article>
       <article class="pi-card">
         <figure class="pi-art"><img src="/assets/brain/ill/card-menu.webp" alt="" loading="lazy"></figure>
         <h3><span class="pi-t1">Protect your company through an attacker's eyes</span><span class="pi-t2">Security</span></h3>
-        <p class="pi-d"><span class="nb">Every month we check the entry points visible from outside</span> <span class="nb">the same way an attacker would,</span> <span class="nb">and tell you what to fix first.</span></p>
+        <p class="pi-d"><span class="nb">We check the entry points visible from outside,</span> <span class="nb">every month.</span></p>
         <a class="pi-go" href="/en/drill/">See Cyber Drill <i aria-hidden="true">→</i></a>
       </article>
       <article class="pi-card">
         <figure class="pi-art"><img src="/assets/brain/ill/card-brain.webp" alt="" loading="lazy"></figure>
         <h3><span class="pi-t1">The foundation for everything</span><span class="pi-t2">Structuring technology</span></h3>
-        <p class="pi-d"><span class="nb">Technology that organizes business knowledge and decisions</span> <span class="nb">into a form AI can read (an ontology).</span> <span class="nb">It runs in production</span> <span class="nb">in our own products, such as OMISEAI and Teles.</span></p>
+        <p class="pi-d"><span class="nb">We organize business knowledge</span> <span class="nb">into a form AI can read.</span></p>
         <a class="pi-go" href="/en/company#tech">See our structuring technology <i aria-hidden="true">→</i></a>
       </article>
     </div>
@@ -686,7 +682,6 @@
 <section class="section svc" id="service-list">
   <div class="container">
     <h2 class="svc-h reveal">SERVICE</h2>
-    <p class="svc-lead reveal"><span class="nb">From deciding how to use AI,</span> <span class="nb">to building it into the work,</span> <span class="nb">checking your security,</span> <span class="nb">and setting up an AI that runs only inside your company.</span> <span class="nb">Choose what fits your needs.</span></p>
     <div class="svc-row reveal">
       <a class="svc-i" href="/en/fde/"><span class="svc-n">01</span><span class="svc-t">AI Adoption Support (FDE)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
       <a class="svc-i" href="/en/drill/"><span class="svc-n">02</span><span class="svc-t">Cyber Drill</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
@@ -743,7 +738,6 @@
       </div>
       <hr class="fg-rule">
     </div>
-    <p class="fg-statement reveal"><span class="nb">An AI's memory sits with</span> <span class="nb">the person using it</span> <span class="nb">and the company</span> <span class="nb">that provides the AI.</span> <span class="nb">When people change</span> <span class="nb">or you switch AI,</span> <span class="nb"><em>it stops there.</em></span></p>
     <!-- /fig -->
     <div class="why-turn"></div>
     <h3 class="as-h why-h" id="ownership"><span class="nb">So rent the AI,</span> <span class="nb">and keep the record in the company.</span></h3>
@@ -753,17 +747,14 @@
         <figcaption><span class="pill">Until now</span><b><span class="nb">Each person</span> <span class="nb">teaches their own AI</span></b></figcaption>
         <div class="o2-art"><img src="/assets/brain/ill/own-before-crop.webp" alt="One employee talking with their own AI" loading="lazy"></div>
         <p><span class="nb">Cancel or switch the AI,</span> <span class="nb">and what you taught it can't carry over.</span></p>
-        <p><span class="nb">The memory lives</span> <span class="nb">only in that person's AI.</span></p>
       </figure>
       <div class="o2-ar" aria-hidden="true"><i>→</i></div>
       <figure class="o2 after">
         <figcaption><span class="pill red">NGraph</span><b><span class="nb">The company's record,</span> <span class="nb">used by everyone</span></b></figcaption>
         <div class="o2-art"><img src="/assets/brain/ill/own-after-ledger.webp" alt="The CEO and employees each connect from their own device to one shared company record" loading="lazy"></div>
         <p><span class="nb">Whichever AI they use,</span> <span class="nb">the CEO and employees</span> <span class="nb">read the same single record.</span></p>
-        <p><span class="nb">Switch the AI,</span> <span class="nb">and the record stays with the company.</span></p>
       </figure>
     </div>
-    <p class="own-ip reveal"><span class="nb">What we deliver is not an app,</span> <span class="nb">but a record of your work</span> <span class="nb">that becomes your company's asset (IP).</span></p>
     <p class="fg-statement reveal"><span class="nb">Memory belongs to</span> <span class="nb">people and their AI.</span> <span class="nb">The record is</span> <span class="nb"><em>the company's asset</em>.</span></p>
     <!-- /fig -->
   </div>
@@ -797,9 +788,8 @@
       <li class="step"><span class="n">01</span><img src="/assets/brain/ill/step-1.webp" alt=""><h3>Consultation</h3><p><span class="nb">We hear about the work</span> <span class="nb">that troubles you and the information involved</span></p></li>
       <li class="step"><span class="n">02</span><img src="/assets/brain/ill/step-2.webp" alt=""><h3>Estimate</h3><p><span class="nb">We give you the scope,</span> <span class="nb">cost and timeline</span></p></li>
       <li class="step"><span class="n">03</span><img src="/assets/brain/ill/step-3.webp" alt=""><h3>Start small</h3><p><span class="nb">We begin with one task</span> <span class="nb">and make it work on site</span></p></li>
-      <li class="step"><span class="n">04</span><img src="/assets/brain/ill/step-4.webp" alt=""><h3>Hand over</h3><p><span class="nb">We hand over how to use it</span> <span class="nb">and the records.</span> <span class="nb">Maintenance is optional</span></p></li>
+      <li class="step"><span class="n">04</span><img src="/assets/brain/ill/step-4.webp" alt=""><h3>Hand over</h3><p><span class="nb">We hand over how to use it</span> <span class="nb">and the records</span></p></li>
     </ol>
-    <p class="steps-note reveal"><span class="nb">We visit sites in Fukui, Ishikawa and Toyama.</span> <span class="nb">Elsewhere, we work online.</span></p>
   </div>
 </section>
 
@@ -808,12 +798,11 @@
     <div class="section-head reveal">
       <p class="pi-eyebrow">Structuring technology</p>
       <h2 class="section-title">Our products</h2>
-      <p class="section-sub"><span class="nb">Technology that puts business knowledge into a form AI can read:</span> <span class="nb">we use it ourselves first,</span> <span class="nb">before bringing it into your workplace.</span></p>
     </div>
     <div class="pds reveal">
       <a class="pd" href="https://omiseai.com/en/" target="_blank" rel="noopener">
         <figure class="pd-shot"><img src="/assets/brain/prod/omiseai-en.webp" alt="OMISEAI screen" loading="lazy" width="960" height="600"></figure>
-        <div class="pd-body"><p class="pd-h"><b>OMISEAI</b><span class="pd-st live">In live use</span></p><p class="pd-d"><span class="nb">Multilingual QR menus</span> <span class="nb">for restaurants.</span> <span class="nb">Ingredients and allergens too,</span> <span class="nb">in each guest's language.</span></p></div>
+        <div class="pd-body"><p class="pd-h"><b>OMISEAI</b><span class="pd-st live">In live use</span></p><p class="pd-d"><span class="nb">Multilingual QR menus</span> <span class="nb">for restaurants.</span></p></div>
       </a>
       <a class="pd" href="https://nicomachos.com/en" target="_blank" rel="noopener">
         <figure class="pd-shot"><img src="/assets/brain/prod/teles-en.webp" alt="Teles screen" loading="lazy" width="960" height="600"></figure>
@@ -829,7 +818,7 @@
       </a>
       <a class="pd" href="https://autowrite.jp/" target="_blank" rel="noopener">
         <figure class="pd-shot"><img src="/assets/brain/prod/autowrite.webp" alt="AutoWrite screen" loading="lazy" width="960" height="600"></figure>
-        <div class="pd-body"><p class="pd-h"><b>AutoWrite</b><span class="pd-st">Live</span></p><p class="pd-d"><span class="nb">Register your business once,</span> <span class="nb">and AI fills in subsidy plans,</span> <span class="nb">notifications and applications.</span></p></div>
+        <div class="pd-body"><p class="pd-h"><b>AutoWrite</b><span class="pd-st">Live</span></p><p class="pd-d"><span class="nb">AI fills in</span> <span class="nb">your subsidy paperwork.</span></p></div>
       </a>
       <a class="pd" href="/en/cases/">
         <figure class="pd-shot"><img src="/assets/brain/prod/arche-en.webp" alt="Arche screen" loading="lazy" width="960" height="600"></figure>
@@ -854,10 +843,6 @@
           <p class="tm-en">Takahashi Shingo</p>
           <p class="tm-title"><span class="nb">CEO /</span> <span class="nb">AI Planner</span></p>
           <p class="tm-tag"><span class="nb">Listens to the workplace</span> <span class="nb">and turns it into requirements.</span></p>
-          <ul class="tm-list">
-            <li><span class="nb">Web director /</span> <span class="nb">Web planner</span></li>
-            <li><span class="nb">Program Officer,</span> <span class="nb">Ministry of Health, Bangladesh</span> <span class="nb">(JOCV)</span></li>
-          </ul>
         </div>
       </div>
       <div class="tm-center">
@@ -877,14 +862,10 @@
           <p class="tm-en">Matthew John Chana</p>
           <p class="tm-title"><span class="nb">CTO /</span> <span class="nb">AI Engineer</span></p>
           <p class="tm-tag"><span class="nb">Turns requirements</span> <span class="nb">into working AI.</span></p>
-          <ul class="tm-list">
-            <li><span class="nb">About 10 years at robotics and AI</span> <span class="nb">companies in Silicon Valley, USA</span></li>
-            <li><span class="nb">AI agents /</span> <span class="nb">RAG / MCP</span></li>
-          </ul>
         </div>
       </div>
     </div>
-    <p class="fg-statement reveal"><span class="nb">The person who listens</span> <span class="nb">and the person who builds <em>are directly connected.</em></span><br><small class="fg-team-sub"><span class="nb">Nothing is lost in relay,</span> <span class="nb">so the reality of your workplace reaches the AI.</span></small></p>
+    <p class="fg-statement reveal"><span class="nb">The person who listens</span> <span class="nb">and the person who builds <em>are directly connected.</em></span></p>
     <!-- /fig -->
   </div>
 </section>
@@ -895,10 +876,9 @@
       <h2><span class="nb">The first thing to decide:</span> <span class="nb">just one task to start with.</span></h2>
       <p>Consultation and estimates are free.</p>
       <div class="contact-btns">
-        <a href="/en/entry" class="btn btn-primary">Free consultation <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-4-4l4 4-4 4"/></svg></a>
-        <a href="/en/fde/" class="btn btn-ghost">See AI Adoption Support (FDE)</a>
+        <a href="/en/entry" class="btn btn-ghost">Contact <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-4-4l4 4-4 4"/></svg></a>
       </div>
-      <p class="ct-note"><span class="nb">We visit sites in Fukui, Ishikawa and Toyama</span> <span class="nb">| We sign an NDA before starting if you wish</span></p>
+      <p class="ct-note"><span class="nb">We visit sites in Fukui, Ishikawa and Toyama</span></p>
     </div>
   </div>
 </section>
@@ -910,7 +890,7 @@
       <a href="/en/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
       <p class="footer-tag">Making the meaning of the real world readable by AI.</p>
       <p class="footer-addr"><span class="biz">NGraph Inc.</span>Laforet Kitano 201, 1-124 Toiyacho, Fukui City, Fukui 918-8231, Japan</p>
-      <a href="/en/entry" class="footer-cta">Free consultation →</a>
+      <a href="/en/entry" class="footer-cta">Contact →</a>
     </div>
     <nav class="footer-nav" aria-label="Sitemap">
       <div><h4>Services</h4><a href="/en/fde/">AI Adoption Support (FDE)</a><a href="/en/drill/">NGraph Cyber Drill</a><a href="/en/localai/">Local AI Pack</a><a href="/en/starter/">Generative AI Starter Set</a></div>

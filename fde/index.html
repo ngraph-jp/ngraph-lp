@@ -70,12 +70,11 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "パソコンやAIに詳しくなくても依頼できますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。専門用語を使わずに説明し、資料の準備も不要です。現場で実際の業務を見ながら進めます。" } },
-        { "@type": "Question", "name": "FDE（フォワード・デプロイド・エンジニア）とは何ですか？", "acceptedAnswer": { "@type": "Answer", "text": "エンジニアが会社の中に入り、現場の業務に合わせてAIを組み込んでいく支援の形です。" } },
-        { "@type": "Question", "name": "料金はいくらですか？", "acceptedAnswer": { "@type": "Answer", "text": "対象業務と接続範囲で決まります。相談とお見積りは無料です。最初に小さく試すPoC（任意）から始めることもできます。" } },
-        { "@type": "Question", "name": "どんな規模・業種の会社が対象ですか？", "acceptedAnswer": { "@type": "Answer", "text": "中堅・中小企業が中心で、業種は問いません。部署単位の業務から始められます。" } },
-        { "@type": "Question", "name": "既存の業務システムを入れ替える必要はありますか？", "acceptedAnswer": { "@type": "Answer", "text": "ありません。いまお使いのシステム・Excel・チャットツールを前提に、そのあいだにAIを組み込みます。" } },
-        { "@type": "Question", "name": "秘密保持はどうなりますか？", "acceptedAnswer": { "@type": "Answer", "text": "ご希望に応じて着手前にNDA（秘密保持契約）を結び、扱う情報の範囲も事前に合意します。" } }
+        { "@type": "Question", "name": "パソコンやAIに詳しくなくても依頼できますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。専門用語を使わず、資料の準備も不要です。" } },
+        { "@type": "Question", "name": "料金はいくらですか？", "acceptedAnswer": { "@type": "Answer", "text": "対象業務と接続範囲で決まります。お見積りは無料です。" } },
+        { "@type": "Question", "name": "どんな規模・業種の会社が対象ですか？", "acceptedAnswer": { "@type": "Answer", "text": "中堅・中小企業が中心で、業種は問いません。" } },
+        { "@type": "Question", "name": "既存の業務システムを入れ替える必要はありますか？", "acceptedAnswer": { "@type": "Answer", "text": "ありません。いまのシステムやExcelのあいだにAIを組み込みます。" } },
+        { "@type": "Question", "name": "秘密保持はどうなりますか？", "acceptedAnswer": { "@type": "Answer", "text": "ご希望に応じて、着手前にNDAを結びます。" } }
       ]
     }
   ]
@@ -402,11 +401,9 @@
     <nav class="nav" id="nav" aria-label="メイン">
       <a href="/fde/" aria-current="page">AI現場実装</a>
       <a href="/drill/">セキュリティ</a>
-      <a href="/localai/">Local AI</a>
-      <a href="/cases/">企業分析</a>
       <a href="/blog/">ブログ</a>
       <a href="/company">会社概要</a>
-      <a href="#contact" class="nav-cta">無料で相談する</a>
+      <a href="#contact" class="nav-cta">お問い合わせ</a>
       <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/fde/">EN</a></span>
     </nav>
   </div>
@@ -418,11 +415,10 @@
     <div class="hero-copy" style="max-width:680px">
       <span class="lp-badge"><span class="dot"></span><span>AI現場実装（FDE） — <span class="nb">現場に入るエンジニア</span></span></span>
       <h1 class="hero-tagline" style="font-size:clamp(1.625rem,7.4vw,3.125rem);line-height:1.4"><span class="nb">AIを、</span><span class="nb">業務の<span class="hl">成果</span>に変える。</span></h1>
-      <p class="lead"><span class="nb">業務を理解したうえで</span><span class="nb">AIを組み込み、</span><span class="nb">現場で使われ続ける形にして</span><span class="nb">残します。</span></p>
+      <p class="lead"><span class="nb">業務にAIを組み込み、</span><span class="nb">使われ続ける形で残します。</span></p>
       <div class="hero-cta">
-        <a href="#contact" class="btn btn-primary">無料で相談する <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-4-4l4 4-4 4"/></svg></a>
+        <a href="#contact" class="btn btn-ghost">お問い合わせ</a>
       </div>
-      <p class="cta-micro">まずは資料を見たい方へ — <a href="#download" style="text-decoration:underline">AI導入チェックリスト（PDF）</a></p>
     </div>
     <div class="hero-visual" aria-hidden="true">
       <img src="/assets/brain/ill/fde-hero.webp" alt="" class="hero-enter" width="1000" height="750" fetchpriority="high">
@@ -441,7 +437,6 @@
     <div class="section-head reveal">
       <div class="section-label">HOW WE WORK</div>
       <h2 class="section-title" id="s03_fde-t"><span class="nb">現場に入り、</span><span class="nb">使われる形にして残す。</span></h2>
-      <p class="section-sub"><span class="nb">NGraphのエンジニアが御社の現場に入り、</span><span class="nb">AIを業務で使われる形にして残します。</span><span class="nb">進め方は、次の4つです。</span></p>
     </div>
     <!-- fig:fde -->
     <div class="fg fg-fde reveal">
@@ -450,30 +445,30 @@
           <div class="fg-ic fd-ill"><img src="/assets/brain/ill/fde-s1.webp" alt="" loading="lazy"></div>
           <span class="step">STEP 01</span>
           <strong>現場に入る</strong>
-          <p><span class="nb">業務・判断・例外・</span><span class="nb">使っているデータを見る</span></p>
-          <a class="fde-step-link" href="/cases/"><span class="nb">企業を構造で見る例：</span><span class="nb">アルケー →</span></a>
+          <p><span class="nb">業務と判断、</span><span class="nb">データを見る</span></p>
+          <a class="fde-step-link" href="/cases/"><span class="nb">例：アルケー →</span></a>
         </li>
         <li>
           <div class="fg-ic fd-ill"><img src="/assets/brain/ill/fde-s2.webp" alt="" loading="lazy"></div>
           <span class="step">STEP 02</span>
           <strong>記録を整える</strong>
-          <p><span class="nb">散らばった資料やメモを、</span><span class="nb">AIが読める形で1か所に</span></p>
+          <p><span class="nb">資料やメモを、</span><span class="nb">AIが読める形に</span></p>
         </li>
         <li>
           <div class="fg-ic fd-ill"><img src="/assets/brain/ill/fde-s3.webp" alt="" loading="lazy"></div>
           <span class="step">STEP 03</span>
           <strong>AIを現場に置く</strong>
-          <p><span class="nb">Claude Code / Codex を</span><span class="nb">業務のPCに入れ、記録につなぐ</span></p>
+          <p><span class="nb">Claude Code / Codex を</span><span class="nb">業務のPCに</span></p>
         </li>
         <li class="hi">
           <div class="fg-ic fd-ill"><img src="/assets/brain/ill/fde-s4.webp" alt="" loading="lazy"></div>
           <span class="step">STEP 04</span>
           <strong>1業務から動かす</strong>
-          <p><span class="nb">最初のユースケースを実装し、</span><span class="nb">使いながら直して定着させる</span></p>
+          <p><span class="nb">最初の1業務を</span><span class="nb">実装し、定着させる</span></p>
         </li>
       </ol>
 
-      <div class="fde-return"><span><span class="nb">決定・手順・教訓を記録に戻し、</span><span class="nb">次の業務へ広げる</span></span></div>
+      <div class="fde-return"><span><span class="nb">記録に戻し、</span><span class="nb">次の業務へ広げる</span></span></div>
     </div>
     <!-- /fig -->
   </div>
@@ -484,7 +479,6 @@
   <div class="container">
     <div class="section-head reveal">
       <h2 class="section-title"><span class="nb">最初に、</span><span class="nb">業務の流れを</span><span class="nb">1枚の図にする。</span></h2>
-      <p class="section-sub"><span class="nb">落ちるのは工程ではなく、</span><span class="nb">継ぎ目です。</span><span class="nb">担当が替わる場所を見つけ、</span><span class="nb">濃い区間からAIを入れる範囲を決めます。</span></p>
     </div>
     <div class="flw-box reveal">
       <p class="flw-k"><span>例｜受注から入金まで（架空の会社）</span><b><span class="nb">止まるのは、</span><span class="nb">担当が替わる6か所。</span></b></p>
@@ -500,7 +494,6 @@
     <div class="section-head reveal">
       <div class="section-label">Our Loop</div>
       <h2 class="section-title"><span class="nb">使うほど、</span><span class="nb">会社の資産が育つ。</span></h2>
-      <p class="section-sub"><span class="nb">使えば記録が残り、</span><span class="nb">AIはその記録を読んで、</span><span class="nb">もっと役に立つ。</span><span class="nb">その繰り返しで、</span><span class="nb">御社の資産が増えていきます。</span></p>
     </div>
     <div class="grow reveal">
       <div class="gr-fig">
@@ -509,7 +502,7 @@
         <svg class="gr-stack" viewBox="0 0 300 380" role="img" aria-label="使うたびに、決めたこと・手順・教訓の記録が積み上がっていく図"><path class="gr-axis" d="M28 352V40"/><path class="gr-axis-h" d="M22 48l6-10 6 10"/><text class="gr-ax" x="40" y="44">使うほど</text><rect class="gr-base" x="40" y="344" width="220" height="10" rx="5"/><rect class="gr-b" style="fill:var(--accent);--i:0" x="55" y="318" width="190" height="24" rx="4"/><rect class="gr-b" style="fill:var(--hot);--i:1" x="52" y="288" width="196" height="24" rx="4"/><rect class="gr-b" style="fill:#c0573e;--i:2" x="49" y="258" width="202" height="24" rx="4"/><rect class="gr-b" style="fill:var(--accent);--i:3" x="55" y="228" width="190" height="24" rx="4"/><rect class="gr-b" style="fill:var(--hot);--i:4" x="52" y="198" width="196" height="24" rx="4"/><rect class="gr-b" style="fill:#c0573e;--i:5" x="49" y="168" width="202" height="24" rx="4"/><rect class="gr-b" style="fill:var(--accent);--i:6" x="55" y="138" width="190" height="24" rx="4"/><rect class="gr-b" style="fill:var(--hot);--i:7" x="52" y="108" width="196" height="24" rx="4"/><rect class="gr-b" style="fill:#c0573e;--i:8" x="49" y="78" width="202" height="24" rx="4"/><text class="gr-ax" x="150" y="374" text-anchor="middle">御社の記録（資産）</text></svg>
       </div>
       <ul class="gr-legend"><li><i style="background:var(--accent)"></i>決めたこと</li><li><i style="background:var(--hot)"></i>手順</li><li><i style="background:#c0573e"></i>教訓</li></ul>
-      <p class="gr-facts"><span class="nb">手順は、日本語のテキスト1枚。</span><span class="nb">社員がAIとその場で直せる。</span><span class="gr-sep" aria-hidden="true">／</span><span class="nb">設計書もデータも、</span><span class="nb">御社のもの。</span></p>
+      <p class="gr-facts"><span class="nb">設計書もデータも、</span><span class="nb">御社のもの。</span></p>
       <button class="gr-pause" type="button" aria-pressed="false" data-pause="動きを止める" data-play="動かす">動きを止める</button>
     </div>
   </div>
@@ -522,14 +515,14 @@
       <h2 class="section-title"><span class="nb">まず相談、</span><span class="nb">小さく試してから本番へ。</span></h2>
     </div>
     <ol class="steps4 reveal">
-      <li class="step"><span class="n">01</span><img src="/assets/brain/ill/step-1.webp" alt=""><h3>相談・お見積り</h3><p><span class="nb">対象の業務を1つ決め、</span><span class="nb">範囲と費用を出します</span></p></li>
-      <li class="step"><span class="n">02</span><img src="/assets/brain/ill/step-3.webp" alt=""><h3>PoC（任意）</h3><p><span class="nb">最初の1業務を、</span><span class="nb">現場で小さく試します</span></p></li>
-      <li class="step"><span class="n">03</span><img src="/assets/brain/ill/fde-p3-honban.webp" alt=""><h3>本番</h3><p><span class="nb">業務に組み込み、</span><span class="nb">使われる形にして</span><span class="nb">残します。</span><span class="nb">範囲を決めて固定価格</span></p></li>
+      <li class="step"><span class="n">01</span><img src="/assets/brain/ill/step-1.webp" alt=""><h3>相談・お見積り</h3><p><span class="nb">範囲と費用を</span><span class="nb">お出しします</span></p></li>
+      <li class="step"><span class="n">02</span><img src="/assets/brain/ill/step-3.webp" alt=""><h3>PoC（任意）</h3><p><span class="nb">1業務で</span><span class="nb">小さく試します</span></p></li>
+      <li class="step"><span class="n">03</span><img src="/assets/brain/ill/fde-p3-honban.webp" alt=""><h3>本番</h3><p><span class="nb">範囲を決めて</span><span class="nb">固定価格</span></p></li>
       <li class="step"><span class="n">04</span><img src="/assets/brain/ill/fde-p4.webp" alt=""><h3>継続支援（任意）</h3><p><span class="nb">保守・更新・</span><span class="nb">改善・運用代行</span></p></li>
     </ol>
-    <p class="flow4-note reveal"><span class="nb">PoCの完了から1か月以内に本番へ進めば、</span><span class="nb">PoCの費用は本番に全額充当します。</span></p><p class="flow4-note flow4-note2 reveal"><span class="nb">期間は数週間〜数か月。</span><span class="nb">費用は、対象業務と接続範囲で決まります。</span></p>
+    <p class="flow4-note reveal"><span class="nb">PoCから1か月以内に本番へ進めば、</span><span class="nb">PoC費用は全額充当します。</span></p><p class="flow4-note flow4-note2 reveal"><span class="nb">期間は数週間〜数か月です。</span></p>
   <div class="fg-local reveal" style="max-width:720px;margin:36px auto 0;padding:28px 32px;border:1px solid rgba(0,0,0,.08);border-radius:12px;background:rgba(255,255,255,.6);text-align:center">
-      <p style="font-size:1.125rem;font-weight:700;margin:0;line-height:1.8"><span class="nb">本社は福井市。</span><span class="nb">福井・石川・富山は、</span><span class="nb">現場に伺います。</span><span class="nb">それ以外の地域は、</span><span class="nb">オンラインで対応します。</span></p>
+      <p style="font-size:1.125rem;font-weight:700;margin:0;line-height:1.8"><span class="nb">福井・石川・富山は現場へ。</span><span class="nb">ほかはオンラインで。</span></p>
     </div>
   </div>
 </section>
@@ -542,7 +535,6 @@
     <div class="section-head reveal">
       <div class="section-label">Free Download</div>
       <h2 class="section-title"><span class="nb">会議でそのまま使える、</span><span class="nb">AI導入</span><span class="nb">チェックリスト。</span></h2>
-      <p class="section-sub">導入前に確認する20項目（無料PDF）。</p>
     </div>
     <div class="dl-wrap reveal">
       <div class="dl-thumb">
@@ -550,12 +542,9 @@
         <img src="/assets/checklist-thumb-ja.png" alt="AI導入チェックリスト（PDF）の1ページ目" loading="lazy">
       </div>
       <div class="dl-body">
-        <h3>AI導入チェックリスト — 導入前に確認する20項目</h3>
-        <p>「うちはAIを入れられる状態か？」を、専門知識なしで確認できる1枚です。</p>
+        <h3>導入前に確認する20項目</h3>
         <ul class="dl-points">
-          <li>ツール・現場・業務・人・経営の5つの軸 × 各4項目</li>
-          <li>✓の数で現在地がわかる「結果の見方」つき</li>
-          <li>明日からできる「次の一手・3ステップ」つき（A4・2枚）</li>
+          <li>5つの軸 × 各4項目（A4・2枚）</li>
         </ul>
         <form class="dl-form" id="dlForm" action="https://script.google.com/macros/s/AKfycbwapQO_yL3jQ4CmxaaLsZwiXsI3GR-dbgDiGmYEs_HGsbWeuZ7okov9jxGSS5J9bfit/exec" method="POST">
           <div class="hp-field" aria-hidden="true"><label>こちらは記入しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
@@ -568,7 +557,7 @@
         </form>
         <div class="lead-done" id="dlDone" style="display:none">
           <h4>ダウンロードの準備ができました</h4>
-          <p style="margin-bottom:16px">下のボタンからPDFを開けます。ご活用ください。</p>
+          <p style="margin-bottom:16px">下のボタンから開けます。</p>
           <a href="/assets/ngraph-ai-checklist.pdf" target="_blank" rel="noopener" class="btn btn-primary" id="dlOpen">チェックリストPDFを開く</a>
         </div>
       </div>
@@ -584,12 +573,11 @@
       <h2 class="section-title">よくある質問</h2>
     </div>
     <div class="faq-list reveal">
-      <details><summary>パソコンやAIに詳しくなくても依頼できますか？</summary><p>はい。専門用語を使わずに説明し、資料の準備も不要です。現場で実際の業務を見ながら進めます。</p></details>
-      <details><summary>FDE（フォワード・デプロイド・エンジニア）とは何ですか？</summary><p>エンジニアが会社の中に入り、現場の業務に合わせてAIを組み込んでいく支援の形です。</p></details>
-      <details><summary>料金はいくらですか？</summary><p>対象業務と接続範囲で決まります。相談とお見積りは無料です。最初に小さく試すPoC（任意）から始めることもできます。</p></details>
-      <details><summary>どんな規模・業種の会社が対象ですか？</summary><p>中堅・中小企業が中心で、業種は問いません。部署単位の業務から始められます。</p></details>
-      <details><summary>既存の業務システムを入れ替える必要はありますか？</summary><p>ありません。いまお使いのシステム・Excel・チャットツールを前提に、そのあいだにAIを組み込みます。</p></details>
-      <details><summary>秘密保持はどうなりますか？</summary><p>ご希望に応じて着手前にNDA（秘密保持契約）を結び、扱う情報の範囲も事前に合意します。</p></details>
+      <details><summary>パソコンやAIに詳しくなくても依頼できますか？</summary><p>はい。専門用語を使わず、資料の準備も不要です。</p></details>
+      <details><summary>料金はいくらですか？</summary><p>対象業務と接続範囲で決まります。お見積りは無料です。</p></details>
+      <details><summary>どんな規模・業種の会社が対象ですか？</summary><p>中堅・中小企業が中心で、業種は問いません。</p></details>
+      <details><summary>既存の業務システムを入れ替える必要はありますか？</summary><p>ありません。いまのシステムやExcelのあいだにAIを組み込みます。</p></details>
+      <details><summary>秘密保持はどうなりますか？</summary><p>ご希望に応じて、着手前にNDAを結びます。</p></details>
     </div>
   </div>
 </section>
@@ -600,7 +588,7 @@
     <div class="section-head reveal">
       <div class="section-label">Contact</div>
       <h2 class="section-title">ご相談</h2>
-      <p class="section-sub"><span class="nb">「何から</span><span class="nb">聞けばいいか分からない」</span><span class="nb">状態で大丈夫です。</span><span class="nb">通常2〜3営業日以内に</span><span class="nb">ご返信します。</span></p>
+      <p class="section-sub"><span class="nb">通常2〜3営業日以内に</span><span class="nb">ご返信します。</span></p>
     </div>
     <div class="lp-form reveal">
       <form id="lpForm" action="https://script.google.com/macros/s/AKfycbwapQO_yL3jQ4CmxaaLsZwiXsI3GR-dbgDiGmYEs_HGsbWeuZ7okov9jxGSS5J9bfit/exec" method="POST">
@@ -619,7 +607,7 @@
       </form>
       <div class="lead-done" id="lpDone" style="display:none">
         <h4>送信完了しました</h4>
-        <p>お問い合わせありがとうございます。<br>内容を確認のうえ、担当者よりご連絡いたします。</p>
+        <p>担当者よりご連絡いたします。</p>
       </div>
     </div>
   </div>
@@ -643,7 +631,7 @@
       <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
       <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
       <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
-      <a href="/entry" class="footer-cta">無料で相談する →</a>
+      <a href="/entry" class="footer-cta">お問い合わせ →</a>
     </div>
     <nav class="footer-nav" aria-label="サイトマップ">
       <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>

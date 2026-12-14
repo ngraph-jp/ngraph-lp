@@ -98,14 +98,14 @@ NAVJS = ('<script data-chrome="navjs">(function(){var h=document.querySelector("
          'if(h&&!h.classList.contains("scrolled")){var f=function(){h.classList.toggle("scrolled",window.scrollY>20)};window.addEventListener("scroll",f,{passive:true});f()}})();</script>')
 # 申込フォームがページ内にあるLPは、ヘッダーのボタンをそのフォームへ
 CTA = {
-    "starter/index.html": ("#apply", "無料で相談する"),
-    "localai/index.html": ("#apply", "無料で相談する"),
-    "drill/index.html": ("#apply", "無料で相談する"),
-    "fde/index.html": ("#contact", "無料で相談する"),
-    "en/fde/index.html": ("#contact", "Free consultation"),
-    "en/starter/index.html": ("#apply", "Free consultation"),
-    "en/localai/index.html": ("#apply", "Free consultation"),
-    "en/drill/index.html": ("#apply", "Free consultation"),
+    "starter/index.html": ("#apply", "お問い合わせ"),
+    "localai/index.html": ("#apply", "お問い合わせ"),
+    "drill/index.html": ("#apply", "お問い合わせ"),
+    "fde/index.html": ("#contact", "お問い合わせ"),
+    "en/fde/index.html": ("#contact", "Contact"),
+    "en/starter/index.html": ("#apply", "Contact"),
+    "en/localai/index.html": ("#apply", "Contact"),
+    "en/drill/index.html": ("#apply", "Contact"),
 }
 # 日英の対になるページ（2026-10-18 英語版を主要10ページに広げた）。en_check.py もこれを使う
 EN_PAIRS = {"index.html": "en/index.html", "fde/index.html": "en/fde/index.html", "entry.html": "en/entry.html",
@@ -134,7 +134,7 @@ def header(path, cls):
     lang = lang_of(path)
     with open(os.path.join(CHROME, f"header_{lang}.html"), encoding="utf-8") as f:
         h = f.read().strip()
-    href, label = CTA.get(path, ("/en/entry", "Free consultation") if lang == "en" else ("/entry", "無料で相談する"))
+    href, label = CTA.get(path, ("/en/entry", "Contact") if lang == "en" else ("/entry", "お問い合わせ"))
     alt = ALT.get(path, "/" if lang == "en" else "/en/")
     # 企業分析は日英が同じ並び（2026-11-08 英語版を追加）：同じ会社の反対の言語へ
     if path.startswith("cases/"):

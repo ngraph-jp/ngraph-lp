@@ -169,11 +169,9 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/en/fde/">AI Adoption Support</a>
       <a href="/en/drill/">Security</a>
-      <a href="/en/localai/">Local AI</a>
       <a href="/blog/">Blog (JA)</a>
-      <a href="/en/cases/">Company Analysis</a>
       <a href="/en/company">Company</a>
-      <a href="/en/entry" class="nav-cta">Free consultation</a>
+      <a href="/en/entry" class="nav-cta">Contact</a>
       <span class="lang-switch"><a href="/film-kit/">JA</a><span class="sep">/</span><span class="on">EN</span></span>
     </nav>
   </div>
@@ -186,7 +184,7 @@
       <h1 class="hero-tagline" style="font-size:clamp(1.5rem,6vw,2.5rem);line-height:1.35;letter-spacing:.01em"><span class="nb">No camera.</span> <span class="nb">No editing software.</span><br><span class="nb">A PR film</span> <span class="nb">made with an agent.</span><br><span class="hl">So can you.</span></h1>
       <div class="hero-cta prompt-cta">
         <button type="button" class="btn-pill" id="copyPrompt" data-done="Copied">Copy prompt for your agent<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7"/></svg></button>
-        <p class="prompt-note">Paste it into Claude Code to start a film with the free plugin, NGraph FilmKit.</p>
+        <p class="prompt-note">Paste it into Claude Code to start.</p>
         <details class="prompt-text"><summary>See the prompt</summary><pre id="promptText">I want to use AI to make a short film, like the Fukui Prefecture PR film NGraph made. Please use the free, open-source plugin "NGraph FilmKit": https://github.com/ngraph-jp/ngraph-film-kit
 
 1. Read the repository's README and check that I have everything it needs (including the Google Cloud setup). If anything is missing, walk me through it one step at a time.
@@ -215,9 +213,8 @@ Go one step at a time and wait for my OK each time. Before anything that costs m
         <span><b>“To live is to make”</b>　Fukui PR film</span>
         <span>6 min 10 s · no narration · music by Suno · plays on YouTube</span>
       </div>
-      <p class="film-note">A film that introduces Fukui's industries to business leaders from outside the prefecture. Nothing was filmed: each shot is a single still, animated by AI.</p>
       <div class="hero-cta film-cta">
-        <a href="#apply" class="btn btn-primary">Talk to us about AI adoption <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-4-4l4 4-4 4"/></svg></a>
+        <a href="#apply" class="btn btn-ghost">Contact</a>
         <a href="#plugin" class="sub-link">Get the free plugin</a>
       </div>
     </div>
@@ -229,25 +226,19 @@ Go one step at a time and wait for my OK each time. Before anything that costs m
   <div class="container">
     <div class="section-head reveal">
       <h2 class="section-title">Instruct in words. Look. Correct.</h2>
-      <p class="section-sub">We repeated that until the film was done. Here are the steps, in order.</p>
     </div>
     <ol class="how reveal">
-      <li><span class="n">1</span><h3>Write the storyboard and script</h3><p>We decided what to say, then wrote each cut: what is shown, the on-screen text and its length. Numbers come from the prefecture's own material, and only figures we checked against their source made it into the film.</p></li>
-      <li><span class="n">2</span><h3>Turn one still into a few seconds of video<span class="tool">Gemini</span></h3><p>Every moving shot is a single still that AI turned into a 4–8 second clip. The instruction: change nothing in the picture, add no text, and only push in slowly. We checked the start, middle and end of every clip by eye, and cut anything that broke.</p></li>
-      <li><span class="n">3</span><h3>Draw numbers, maps and text in code</h3><p>AI video garbles text and numbers, so it never draws them. The ranking cards, the map of Japan and the titles are drawn in the browser. The map is built in 3D from the Geospatial Information Authority of Japan's elevation data.</p></li>
-      <li><span class="n">4</span><h3>Add music<span class="tool">Suno</span></h3><p>There is no narration: the on-screen text and the music carry the film. The music was made with Suno, an AI music service, and the cuts land on its beats.</p></li>
-      <li><span class="n">5</span><h3>Render frame by frame</h3><p>Footage, numbers and maps sit in one 3D scene, and the camera travels between them. We captured it one frame at a time and joined it with the sound.</p></li>
+      <li><span class="n">1</span><h3>Write the storyboard and script</h3><p>For each cut: what is shown, the text and its length.</p></li>
+      <li><span class="n">2</span><h3>Turn one still into a few seconds of video<span class="tool">Gemini</span></h3><p>Each still became a 4–8 second AI clip.</p></li>
+      <li><span class="n">3</span><h3>Draw numbers, maps and text in code</h3><p>AI garbles text, so the browser draws it.</p></li>
+      <li><span class="n">4</span><h3>Add music<span class="tool">Suno</span></h3><p>No narration; the cuts follow the beat.</p></li>
+      <li><span class="n">5</span><h3>Render frame by frame</h3><p>Each frame was captured and joined into a film.</p></li>
     </ol>
     <div class="facts reveal">
       <div class="fact">
         <h3>What it cost</h3>
-        <p>We generated 116 AI clips, including ones we didn't use and remakes. At the service's list prices, that comes to about ¥6,400 (an estimate).</p>
-        <p class="note">On top of that: image and music-service fees, and the people's time.</p>
-      </div>
-      <div class="fact">
-        <h3>Rules we kept</h3>
-        <p>AI never draws numbers or text. Only numbers checked against their source. A person checks every AI clip for glitches.</p>
-        <p class="note">What AI does and what people decide are kept apart.</p>
+        <p>116 AI clips, about ¥6,400 (estimate).</p>
+        <p class="note">Plus asset and music fees, and people's time.</p>
       </div>
     </div>
   </div>
@@ -258,26 +249,20 @@ Go one step at a time and wait for my OK each time. Before anything that costs m
   <div class="container">
     <div class="section-head reveal">
       <h2 class="section-title">The same approach, for your work.</h2>
-      <p class="section-sub">You can make a film yourself with the plugin. Bringing AI into your work, we do together.</p>
     </div>
     <div class="paths reveal">
       <div class="path main">
         <img class="path-pic" src="/assets/film/together.webp" alt="" width="816" height="618" loading="lazy">
         <div class="kind">Talk to NGraph</div>
         <h3>Put AI to work in your business</h3>
-        <p>Like this film, we split what AI does from what people decide, and bring AI into your day-to-day work. From choosing where to start until it is actually used on the floor.</p>
-        <ul>
-          <li>We decide together where to start</li>
-          <li>We work inside your operations until it sticks</li>
-          <li>On site in Fukui, Ishikawa and Toyama; online elsewhere</li>
-        </ul>
-        <div class="go"><a href="#apply" class="btn btn-primary">Free consultation <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-4-4l4 4-4 4"/></svg></a></div>
+        <p>From choosing where to start, we work with you.</p>
+        <div class="go"><a href="#apply" class="btn btn-ghost">Contact</a></div>
       </div>
       <div class="path">
         <img class="path-pic" src="/assets/film/plugin.webp" alt="" width="700" height="678" loading="lazy">
         <div class="kind">Use the free plugin</div>
         <h3>NGraph FilmKit</h3>
-        <p>An AI agent plugin that packages how this film was made. It goes from storyboard to key frames, animatic, narration, AI clips and the final edit, stopping for your approval at each step. Before anything that costs money, it shows the cost and waits.</p>
+        <p>An AI agent plugin that packages how this film was made.</p>
         <ul>
           <li>Runs in Claude Code</li>
           <li>You pay your own Google Cloud usage</li>
@@ -294,7 +279,7 @@ Go one step at a time and wait for my OK each time. Before anything that costs m
   <div class="container">
     <div class="section-head reveal">
       <h2 class="section-title">Talk to us about AI adoption</h2>
-      <p class="section-sub">Talk to us about bringing AI into your work, even if you don't know where to start. We usually reply by email within 2–3 business days.</p>
+      <p class="section-sub">We usually reply by email within 2–3 business days.</p>
     </div>
     <div class="lp-form reveal">
       <form id="lpForm" action="https://script.google.com/macros/s/AKfycbwapQO_yL3jQ4CmxaaLsZwiXsI3GR-dbgDiGmYEs_HGsbWeuZ7okov9jxGSS5J9bfit/exec" method="POST">
@@ -346,7 +331,7 @@ Go one step at a time and wait for my OK each time. Before anything that costs m
       <a href="/en/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
       <p class="footer-tag">Making the meaning of the real world readable by AI.</p>
       <p class="footer-addr"><span class="biz">NGraph Inc.</span>Laforet Kitano 201, 1-124 Toiyacho, Fukui City, Fukui 918-8231, Japan</p>
-      <a href="/en/entry" class="footer-cta">Free consultation →</a>
+      <a href="/en/entry" class="footer-cta">Contact →</a>
     </div>
     <nav class="footer-nav" aria-label="Sitemap">
       <div><h4>Services</h4><a href="/en/fde/">AI Adoption Support (FDE)</a><a href="/en/drill/">NGraph Cyber Drill</a><a href="/en/localai/">Local AI Pack</a><a href="/en/starter/">Generative AI Starter Set</a></div>

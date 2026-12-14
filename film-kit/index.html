@@ -169,11 +169,9 @@
     <nav class="nav" id="nav" aria-label="メイン">
       <a href="/fde/">AI現場実装</a>
       <a href="/drill/">セキュリティ</a>
-      <a href="/localai/">Local AI</a>
-      <a href="/cases/">企業分析</a>
       <a href="/blog/">ブログ</a>
       <a href="/company">会社概要</a>
-      <a href="/entry" class="nav-cta">無料で相談する</a>
+      <a href="/entry" class="nav-cta">お問い合わせ</a>
       <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/film-kit/">EN</a></span>
     </nav>
   </div>
@@ -186,8 +184,8 @@
       <h1 class="hero-tagline" style="font-size:clamp(1.125rem,6.2vw,2.5rem);line-height:1.45"><span class="nb">撮影も編集ソフトもなし。</span><br><span class="nb">エージェントと作るPR動画</span><br><span class="hl" lang="en">So can you.</span></h1>
       <div class="hero-cta prompt-cta">
         <button type="button" class="btn-pill" id="copyPrompt" data-done="コピーしました">エージェント用プロンプトをコピー<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7"/></svg></button>
-        <p class="prompt-note"><span class="nb">Claude Code に貼ると、</span><span class="nb">無料のプラグイン NGraph FilmKit で</span><span class="nb">動画づくりが始まります。</span></p>
-        <details class="prompt-text"><summary>コピーされる文を見る</summary><pre id="promptText">NGraphが作った福井県のPR動画のようなの短い動画をAIで作りたいです。無料・オープンソースのプラグイン「NGraph FilmKit」を使ってください：https://github.com/ngraph-jp/ngraph-film-kit
+        <p class="prompt-note"><span class="nb">Claude Code に貼るだけで</span><span class="nb">始まります。</span></p>
+        <details class="prompt-text"><summary>コピーされる文を見る</summary><pre id="promptText">NGraphが作った福井県のPR動画のような短い動画をAIで作りたいです。無料・オープンソースのプラグイン「NGraph FilmKit」を使ってください：https://github.com/ngraph-jp/ngraph-film-kit
 
 1. リポジトリのREADMEを読んで、必要なもの（Google Cloudの設定を含む）がそろっているか確認してください。足りないものがあれば、手順を一つずつ教えてください。
 2. プラグインを入れてください：`claude plugin marketplace add ngraph-jp/ngraph-film-kit` のあと `claude plugin install ngraph-film-kit@ngraph-film-kit`。読み込むために再起動が必要なら、教えてください。
@@ -215,9 +213,8 @@
         <span><b>「生きるとは、つくること。」</b>　福井県PR動画</span>
         <span>6分10秒・ナレーションなし・音楽 Suno・YouTubeで再生します</span>
       </div>
-      <p class="film-note">福井の産業を、県外の経営者に紹介する動画です。撮影はせず、写真1枚ずつをAIで動かしました。</p>
       <div class="hero-cta film-cta">
-        <a href="#apply" class="btn btn-primary">AI導入を相談する <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-4-4l4 4-4 4"/></svg></a>
+        <a href="#apply" class="btn btn-ghost">お問い合わせ</a>
         <a href="#plugin" class="sub-link">無料のプラグインを使う</a>
       </div>
     </div>
@@ -229,25 +226,19 @@
   <div class="container">
     <div class="section-head reveal">
       <h2 class="section-title"><span class="nb">言葉で指示して、</span><span class="nb">見て直す。</span></h2>
-      <p class="section-sub"><span class="nb">その繰り返しで、</span><span class="nb">6分の動画をつくりました。</span><span class="nb">順番どおりに書きます。</span></p>
     </div>
     <ol class="how reveal">
-      <li><span class="n">1</span><h3>絵コンテと台本を書く</h3><p>伝えたいことを決め、カットごとに「映すもの・画面の文字・秒数」を書きました。県の資料から使う数字を選び、出どころを確かめた物だけを表にしています。</p></li>
-      <li><span class="n">2</span><h3>写真1枚から、数秒の映像をつくる<span class="tool">Gemini</span></h3><p>動いている映像は、すべて1枚の止め絵をAIで4〜8秒の動画にした物です。指示は「写っている物を変えない・文字を足さない・カメラはゆっくり寄るだけ」。できた映像は始め・中・終わりを目で見て、崩れた所は使いません。</p></li>
-      <li><span class="n">3</span><h3>数字・地図・文字は、プログラムで描く</h3><p>AIの映像は文字や数字が崩れるので、任せません。順位のカード、日本地図、題字は、ブラウザの中で描いています。地図は国土地理院の標高データから立体にしました。</p></li>
-      <li><span class="n">4</span><h3>音楽をのせる<span class="tool">Suno</span></h3><p>ナレーションは入れず、画面の文字と音楽で見せます。音楽は、AIで曲をつくるサービス Suno でつくりました。カットの切り替えは、曲の拍に合わせています。</p></li>
-      <li><span class="n">5</span><h3>1コマずつ書き出す</h3><p>映像・数字・地図を1つの立体の場面に置き、カメラがその間を進みます。それを1コマずつ撮って、音と合わせて動画にしました。</p></li>
+      <li><span class="n">1</span><h3>絵コンテと台本を書く</h3><p><span class="nb">カットごとに、</span><span class="nb">映すもの・文字・秒数を決めました。</span></p></li>
+      <li><span class="n">2</span><h3>写真1枚から、数秒の映像をつくる<span class="tool">Gemini</span></h3><p><span class="nb">1枚の止め絵を、</span><span class="nb">AIで4〜8秒の動画にしました。</span></p></li>
+      <li><span class="n">3</span><h3>数字・地図・文字は、プログラムで描く</h3><p><span class="nb">AIは文字が崩れるので、</span><span class="nb">ブラウザで描きました。</span></p></li>
+      <li><span class="n">4</span><h3>音楽をのせる<span class="tool">Suno</span></h3><p><span class="nb">ナレーションは入れず、</span><span class="nb">曲の拍に合わせました。</span></p></li>
+      <li><span class="n">5</span><h3>1コマずつ書き出す</h3><p><span class="nb">場面を1コマずつ撮って、</span><span class="nb">動画にしました。</span></p></li>
     </ol>
     <div class="facts reveal">
       <div class="fact">
         <h3>かかった費用</h3>
-        <p>AIで映像をつくった回数は116本（使わなかった物・作り直しを含む）。生成サービスの単価で計算した見込みは、約6,400円です。</p>
-        <p class="note">ほかに、止め絵と音楽サービスの利用料と、つくる人の時間がかかります。</p>
-      </div>
-      <div class="fact">
-        <h3>守った決まり</h3>
-        <p>数字と文字はAIに描かせない。数字は出どころを確かめた物だけ。AIの映像は、崩れていないかを人が1本ずつ見る。</p>
-        <p class="note">AIに任せる所と、人が決める所を分けています。</p>
+        <p><span class="nb">AIの映像は116本、</span><span class="nb">約6,400円（見込み）。</span></p>
+        <p class="note"><span class="nb">ほかに素材と音楽の利用料、</span><span class="nb">人の時間がかかります。</span></p>
       </div>
     </div>
   </div>
@@ -258,26 +249,20 @@
   <div class="container">
     <div class="section-head reveal">
       <h2 class="section-title"><span class="nb">同じやり方を、</span><span class="nb">御社の仕事にも。</span></h2>
-      <p class="section-sub"><span class="nb">動画は、</span><span class="nb">プラグインで自分でつくれます。</span><span class="nb">仕事へのAIの導入は、</span><span class="nb">私たちが一緒に進めます。</span></p>
     </div>
     <div class="paths reveal">
       <div class="path main">
         <img class="path-pic" src="/assets/film/together.webp" alt="" width="816" height="618" loading="lazy">
         <div class="kind">NGraphに相談する</div>
         <h3>御社の仕事に、AIを入れる</h3>
-        <p>この動画と同じく、AIに任せる所と人が決める所を分けて、現場の仕事にAIを入れます。何から始めるかを決めるところから、現場で使われる形になるまで一緒に進めます。</p>
-        <ul>
-          <li>何から始めるかを一緒に決める</li>
-          <li>業務に入って、使われる形まで</li>
-          <li>福井・石川・富山は訪問、そのほかはオンライン</li>
-        </ul>
-        <div class="go"><a href="#apply" class="btn btn-primary">無料で相談する <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-4-4l4 4-4 4"/></svg></a></div>
+        <p><span class="nb">何から始めるかを決めるところから、</span><span class="nb">一緒に進めます。</span></p>
+        <div class="go"><a href="#apply" class="btn btn-ghost">お問い合わせ</a></div>
       </div>
       <div class="path">
         <img class="path-pic" src="/assets/film/plugin.webp" alt="" width="700" height="678" loading="lazy">
         <div class="kind">無料のプラグインを使う</div>
         <h3>NGraph FilmKit</h3>
-        <p>この動画づくりの手順をまとめた、AIエージェント用のプラグインです。絵コンテから、止め絵・下書きの動画・ナレーション・AIの映像・仕上げまで、1段ずつ確認しながら進みます。お金がかかる段の前には、費用を見せて止まります。</p>
+        <p><span class="nb">この動画の作り方をまとめた、</span><span class="nb">AIエージェント用のプラグインです。</span></p>
         <ul>
           <li>Claude Code で動きます</li>
           <li>Google Cloud の利用料は、使う方のご負担です</li>
@@ -294,7 +279,7 @@
   <div class="container">
     <div class="section-head reveal">
       <h2 class="section-title">AI導入を相談する</h2>
-      <p class="section-sub"><span class="nb">社内の仕事へのAIの導入を、</span><span class="nb">何から始めるかの段階から</span><span class="nb">ご相談ください。</span><span class="nb">通常2〜3営業日以内に</span><span class="nb">メールでご返信します。</span></p>
+      <p class="section-sub"><span class="nb">通常2〜3営業日以内に、</span><span class="nb">メールでご返信します。</span></p>
     </div>
     <div class="lp-form reveal">
       <form id="lpForm" action="https://script.google.com/macros/s/AKfycbwapQO_yL3jQ4CmxaaLsZwiXsI3GR-dbgDiGmYEs_HGsbWeuZ7okov9jxGSS5J9bfit/exec" method="POST">
@@ -346,7 +331,7 @@
       <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
       <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
       <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
-      <a href="/entry" class="footer-cta">無料で相談する →</a>
+      <a href="/entry" class="footer-cta">お問い合わせ →</a>
     </div>
     <nav class="footer-nav" aria-label="サイトマップ">
       <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>
