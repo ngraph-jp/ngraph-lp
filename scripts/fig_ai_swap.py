@@ -136,7 +136,7 @@ def anim_css(knob_deg, moves):
     half = CYCLE / 2
     for n, (dx, dy) in enumerate(moves):
         s0, s1 = 8 + 18 * n, 16 + 18 * n  # 出始めと出終わり（%）
-        css.append(f"@keyframes as-out{n}-{MODE}{{0%,{s0}%{{opacity:0;transform:translate({dx * 0.92:.0f}px,{dy:.0f}px) scale(.3)}}"
+        css.append(f"@keyframes as-out{n}-{MODE}{{0%,{s0}%{{opacity:0;transform:translate({dx:.0f}px,{dy:.0f}px) scale(.25)}}"
                    f"{s0 + 2}%{{opacity:1}}{s1}%,86%{{opacity:1;transform:none}}94%,100%{{opacity:0;transform:none}}}}")
         run.append(f".as-pp{n}-{MODE}{{animation:as-out{n}-{MODE} {half:g}s cubic-bezier(.2,.7,.3,1) infinite}}")
     run.append("}")
