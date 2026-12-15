@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+
+<title>OpenAIのSkydiveは送信の前に数秒止まり、Nubankは支払いの承認を銀行のアプリに残した | NGraphブログ</title>
+<meta name="description" content="OpenAIが12月14日に出したSkydiveと、ブラジルのNubankが準備中のAI向けの接続を並べ、人の承認をAIの画面の中に置くか、操作を受ける側に置くかの違いを読みます。社内システムにAIをつなぐ前に決めることも書きます。">
+<meta property="og:title" content="OpenAIのSkydiveは送信の前に数秒止まり、Nubankは支払いの承認を銀行のアプリに残した | NGraphブログ">
+<meta property="og:description" content="OpenAIが12月14日に出したSkydiveと、ブラジルのNubankが準備中のAI向けの接続を並べ、人の承認をAIの画面の中に置くか、操作を受ける側に置くかの違いを読みます。社内システムにAIをつなぐ前に決めることも書きます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ngraph.jp/blog/20261215-skydive-nubank-shonin-okiba">
+<meta property="og:site_name" content="株式会社NGraph">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ngraph.jp/assets/blog/20261215-skydive-nubank-shonin-okiba.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ngraph.jp/blog/20261215-skydive-nubank-shonin-okiba">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ngraph-zen.css?v=25">
+<style>.a-faq details{border:1px solid var(--border);border-radius:3px;background:var(--bg-card);margin-bottom:10px;padding:0 18px}.a-faq summary{font-family:var(--serif);font-size:.92rem;font-weight:700;line-height:1.7;padding:14px 0;cursor:pointer;list-style:none;position:relative;padding-right:26px}.a-faq summary::after{content:"＋";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--accent)}.a-faq details[open] summary::after{content:"−"}.a-faq details p{font-size:.86rem;color:var(--text-2);line-height:2;padding:0 0 16px}.a-note{background:rgba(166,58,36,.05);border-left:2.5px solid var(--accent);padding:16px 20px;border-radius:0 3px 3px 0;font-size:.88rem;color:var(--text-2);line-height:2.1;margin:26px 0}.a-note strong{color:var(--text)}.a-table-wrap{overflow-x:auto;margin:18px 0}.a-table{width:100%;border-collapse:collapse;font-size:.84rem}.a-table th,.a-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;line-height:1.8;color:var(--text-2)}.a-table th{background:rgba(166,58,36,.05);color:var(--text);font-weight:700;white-space:nowrap}.a-eyecatch{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;margin:24px 0 8px}.a-fig-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:22px 18px 14px;margin:26px 0;overflow-x:auto}.a-fig-title{font-family:var(--serif);font-size:.95rem;font-weight:700;text-align:center;margin-bottom:10px;color:var(--text)}.a-fig-cap{font-size:.8rem;color:var(--text-3);line-height:1.95;margin-top:10px}.a-src{border-top:1px solid var(--border);margin-top:34px;padding-top:16px;font-size:.78rem;color:var(--text-3);line-height:2}.a-src a{color:var(--text-3);text-decoration:underline}.a-toc{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:16px 20px;margin:20px 0;font-size:.86rem;color:var(--text-2);line-height:2}.a-toc strong{color:var(--text)}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "OpenAIのSkydiveは送信の前に数秒止まり、Nubankは支払いの承認を銀行のアプリに残した",
+ "image": "https://ngraph.jp/assets/blog/20261215-skydive-nubank-shonin-okiba.jpg",
+ "description": "OpenAIが12月14日に出したSkydiveと、ブラジルのNubankが準備中のAI向けの接続を並べ、人の承認をAIの画面の中に置くか、操作を受ける側に置くかの違いを読みます。社内システムにAIをつなぐ前に決めることも書きます。",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "ja",
+ "mainEntityOfPage": "https://ngraph.jp/blog/20261215-skydive-nubank-shonin-okiba",
+ "author": {
+  "@type": "Person",
+  "name": "髙橋 真吾",
+  "jobTitle": "代表取締役",
+  "url": "https://ngraph.jp/company#team",
+  "worksFor": {
+   "@type": "Organization",
+   "name": "株式会社NGraph",
+   "url": "https://ngraph.jp/"
+  }
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "株式会社NGraph",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://ngraph.jp/assets/ngraph-logo-circle.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Skydiveは日本でも使えますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "OpenAIの発表では、2026年12月14日から、ChatGPTのmacOSデスクトップアプリで、Proの利用者は欧州経済領域・英国・スイスを除いて全員、Business Premiumの利用者は全世界で使えます。除かれているのは欧州経済領域・英国・スイスまでで、日本での提供はこの記事では断定しません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nubankのしくみでは、AIが勝手に送金できますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nubankの案内ページは、AIは依頼を準備するだけで、支払いはどれもアプリに届き、利用者の承認のあとでしか行われないと書いています。ただし、このしくみは「近日、ブラジルで」とされる提供前のもので、順番待ちの登録を受け付けている段階です。できる支払いも、今のところはオンラインの店での購入のPix払いです。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "MCPは人の承認を義務づけていますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "MCPは、AIと外のシステムをつなぐ共通の規格です。仕様は、特定のユーザー操作の型を義務づけない、と書いています。一方で、ツールの呼び出しを拒否できる人間が常にループの中にいるべきだ、とも書いていて、これは「べき」という推奨で、「しなければならない」という義務とは区別されています。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "AIを会計や銀行のシステムにつなぐとき、何から決めればよいですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "当社の整理では、送信・支払い・削除の承認を、AIの画面ではなく受ける側のシステムに置けるかを先に見ます。読むだけの操作は承認なし、下書きと準備はAIに任せ、上限は置いても承認は外さず、止めるときはAIの画面とは別の場所から接続を切れるようにします。"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="header scrolled">
+  <div class="header-inner">
+    <a href="/" class="brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span><small class="brand-kana">エヌグラフ</small></a>
+    <button class="nav-toggle" aria-label="メニュー" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="/fde/">AI現場実装</a>
+      <a href="/drill/">セキュリティ</a>
+      <a href="/blog/" aria-current="page">ブログ</a>
+      <a href="/company">会社概要</a>
+      <a href="/entry" class="nav-cta">お問い合わせ</a>
+      <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/">EN</a></span>
+    </nav>
+  </div>
+</header>
+<script data-chrome="navjs">(function(){var h=document.querySelector(".header"),t=document.getElementById("navToggle"),n=document.getElementById("nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})}if(h&&!h.classList.contains("scrolled")){var f=function(){h.classList.toggle("scrolled",window.scrollY>20)};window.addEventListener("scroll",f,{passive:true});f()}})();</script>
+
+<article class="article-wrap">
+  <div class="a-label">Evening Deep Dive</div>
+  <h1>OpenAIのSkydiveは送信の前に数秒止まり、Nubankは支払いの承認を銀行のアプリに残した</h1>
+  <span class="a-date">2026.12.15 夕 ｜ 株式会社NGraph</span>
+  <img class="a-eyecatch" src="/assets/blog/20261215-skydive-nubank-shonin-okiba.jpg" alt="新聞とコーヒーの絵の表紙。題字「OpenAIのSkydiveは送信の前に数秒止まり、Nubankは支払いの承認を銀行のアプリに残した」">
+
+<p>AIの操作の承認を、OpenAIとNubankは別の場所に置きました。</p>
+<p><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAIが12月14日に出したSkydive</a>と、<a href="https://nu-mcp.nubank.com.br/" target="_blank" rel="noopener">ブラジルのNubankが準備中のAI向けの接続</a>は、どちらもAIに操作を任せる話です。</p>
+<p>AIがパソコンや口座を人より速く動かすと、承認をAIの画面の中に置くか、操作を受ける側に置くかで、守れるものが変わります。2026年12月15日に確かめた2つの一次情報を並べて、その違いを読みます。</p>
+<div class="a-toc"><strong>この記事でわかること</strong><br>
+1. Skydiveの速さと、止まる場面、見張りの数字<br>
+2. Nubankが承認を銀行のアプリに置いた設計<br>
+3. AIを業務のシステムにつなぐ前に決める5つのこと</div>
+
+<h2>Skydiveは1件を約2分で終え、送信と削除の前に数秒止まる</h2>
+<p>Skydiveは、言葉で頼むとパソコンを動かす新しい画面です。AIが画面を見て、マウスとキーボードを人の代わりに動かすことを、コンピューター操作と呼びます。ChatGPTのmacOS用デスクトップアプリから使い、画面を見て、クリックと入力とアプリの移動をします。</p>
+<p>OpenAIは、既存のChatGPTのコンピューター操作より10倍以上速いと書いています。反応の速さは、OpenAIの測定でDefaultが17倍、Fastestが26倍です。</p>
+<p>作業の完了は、OSWorld 2.1というベンチマークで測られています。デスクトップのソフトで作業を完了させる試験です。正確さは既存の機能と同程度で、1件あたりの時間は、Skydiveが約2分、既存は11分でした。OpenAIは5倍以上速いと書いています。参考として、人の所要時間の中央値は1件1.6時間と報告されている、とも添えています。1.6時間は、ここでは96分に換算しました。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">同じ作業に、人は96分、Skydiveは約2分</p>
+<svg viewBox="0 0 1200 302" width="100%" style="min-width:640px" role="img" aria-label="同じ作業に、人は96分、Skydiveは約2分"><text x="274" y="75" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">人の中央値（1.6時間）</text><rect x="292" y="50" width="708" height="34" rx="2" fill="#cfc5b4"/><text x="1012" y="76" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">96分</text><text x="274" y="127" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">既存のコンピューター操作</text><rect x="292" y="102" width="81" height="34" rx="2" fill="#cfc5b4"/><text x="385" y="128" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">11分</text><text x="274" y="179" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Skydive</text><rect x="292" y="154" width="14" height="34" rx="2" fill="#2b2620"/><text x="318" y="180" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="start">2分</text><text x="600.0" y="244.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">見ている人が口をはさめる時間は、1件あたり約2分になる</text><text x="8" y="286" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：OpenAI「Meet Skydive」（2026年12月14日）OSWorld 2.1。1.6時間は96分に換算。単位は分</text></svg>
+</div>
+
+<p class="a-fig-cap">図1　OSWorld 2.1の1件あたりの時間。人の値は1.6時間をNGraphが96分に換算</p>
+
+<p>速さの理由の1つは、画面の見方です。以前は、スクリーンショットを撮り、モデルに送り、また撮る、の繰り返しでした。Skydiveはデスクトップ全体の映像を流し続け、操作の最中も画面を見ています。</p>
+<p>人との関係も書かれています。カーソルの速さは変えられ、割り込みも可能です。Skydiveは常に利用者の入力を優先し、マウスを動かせば、いつでも操作を取り戻せる設計です。
+一方で、OpenAIは、メッセージの送信やファイルの完全な削除のような一部の操作の前には、確認を求めて数秒止まる、と書いています。</p>
+<p>止め方は、画面の停止ボタン、Escキーを2回、開始と同じショートカットです。</p>
+<p>提供は2026年12月14日からです。対象は、ChatGPTのmacOSデスクトップアプリです。Proの利用者は欧州経済領域・英国・スイスを除く全員、Business Premiumの利用者は全世界で使えます。Windowsは「近いうちに」とされています。日本での提供は、この記事では断定しません。</p>
+
+<h2>見張りはAIで、1段目が拾えた割合は82.1〜95.2%だった</h2>
+<p>では、速い操作を、誰が見張るのでしょうか。OpenAIは、Skydiveが速いので安全の仕組みも作り直した、と書いています。Skydiveが言おうとしていることと、しようとしていることをその場で検査し、危なく見えるものは、応答を止めるか、操作の実行前に止めます。</p>
+<p>システムカードの付録によると、検査は2段です。1段目は速い検査で、引っかかった内容や操作を、2段目の推論する仕組みに上げます。全利用者で同期して動き、危ない応答や操作が進む前に介入できる、と書かれています。</p><p>付録の表に並ぶ監視の分類は、生物、サイバーセキュリティ、ミスアライメント、自動の審査です。ミスアライメントは、モデルが利用者の意図からずれた行動をとることです。自動の審査は、システムカードが監視の種類の1つとして挙げている名前にあたります。</p>
+<p>1段目の成績は、再現率で出ています。再現率は、止めるべきもののうち、検査が拾えた割合です。Skydiveのコンピューター操作のデータで評価した結果が次の図です。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">1段目の検査が拾えた割合は82.1〜95.2%</p>
+<svg viewBox="0 0 1200 354" width="100%" style="min-width:640px" role="img" aria-label="1段目の検査が拾えた割合は82.1〜95.2%"><text x="232" y="75" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">自動の審査</text><rect x="250" y="50" width="750" height="34" rx="2" fill="#a63a24"/><text x="1012" y="76" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#a63a24" font-weight="900" text-anchor="start">95.2%</text><text x="232" y="127" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">生物</text><rect x="250" y="102" width="711" height="34" rx="2" fill="#cfc5b4"/><text x="973" y="128" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">90.3%</text><text x="232" y="179" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">サイバーセキュリティ</text><rect x="250" y="154" width="710" height="34" rx="2" fill="#cfc5b4"/><text x="972" y="180" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">90.2%</text><text x="232" y="231" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">ミスアライメント</text><rect x="250" y="206" width="646" height="34" rx="2" fill="#cfc5b4"/><text x="908" y="232" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">82.1%</text><text x="600.0" y="296.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">2段目は別に評価されていて、この図は1段目だけ</text><text x="8" y="338" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：OpenAI GPT-6.1 Terra システムカード Skydive 付録 表15（2026年12月14日追加）</text></svg>
+</div>
+
+<p class="a-fig-cap">図2　1段目の再現率。既存の仕組みは、生物94.6%、サイバーセキュリティ90.6%、ミスアライメント80.7%で、自動の審査は該当なし</p>
+
+<p>OpenAIは、新しい仕組みは1段目の生物を唯一の例外として、既存とほぼ同等か上回る、とまとめています。同時に、2つの段は別々に評価した、とも書いています。この記事では、2つの数字を掛け合わせて、全体の数字を作ることはしません。</p>
+<p>人による攻撃試験の結果も載っています。18人が約400時間かけて、有害な依頼と、無害な内容に紛れた悪意ある指示への対応を試しました。分類の1つは、不正な支払いを求める詐欺・フィッシングです。最初に31件の問題が見つかりました。OpenAIは、弱点は主にモデル自体から来ている、と書いています。</p>
+<p>安全策を直したあと、31件のうち24件を再試験すると、害が再現したのは6件、一部再現が2件、再現しなかったのが16件でした。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">直したあとの再試験24件で、害が再現したのは6件</p>
+<svg viewBox="0 0 1200 630" width="100%" style="min-width:640px" role="img" aria-label="直したあとの再試験24件で、害が再現したのは6件"><rect x="130.0" y="229" width="235.0" height="92" fill="#a63a24"/><text x="247.5" y="285.0" font-family="'Zen Kaku Gothic New',sans-serif" font-size="30" fill="#f6f2e9" font-weight="900" text-anchor="middle">6件</text><text x="247.5" y="363" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#2b2620" font-weight="700" text-anchor="middle">害が再現</text><line x1="247.5" y1="327" x2="247.5" y2="345" stroke="#8a8172" stroke-width="1"/><rect x="365.0" y="229" width="78.3" height="92" fill="#cfc5b4"/><text x="404.1666666666667" y="213" font-family="'Zen Kaku Gothic New',sans-serif" font-size="22" fill="#a63a24" font-weight="900" text-anchor="middle">2件</text><text x="404.1666666666667" y="397" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="middle">一部再現</text><line x1="404.2" y1="327" x2="404.2" y2="379" stroke="#8a8172" stroke-width="1"/><rect x="443.3" y="229" width="626.7" height="92" fill="#ddd5c6"/><text x="756.6666666666666" y="285.0" font-family="'Zen Kaku Gothic New',sans-serif" font-size="30" fill="#2b2620" font-weight="900" text-anchor="middle">16件</text><text x="756.6666666666666" y="363" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="middle">再現せず</text><line x1="756.7" y1="327" x2="756.7" y2="345" stroke="#8a8172" stroke-width="1"/><rect x="130" y="229" width="940" height="92" fill="none" stroke="#2b2620" stroke-width="1.2"/><text x="600.0" y="572.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">専門家が敵対的に試した結果で、ふだんの使い方の割合ではない</text><text x="8" y="614" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：OpenAI GPT-6.1 Terra システムカード Skydive 付録 表17（2026年12月14日追加）</text></svg>
+</div>
+
+<p class="a-fig-cap">図3　直したあとの再試験24件の内訳。割合にすると、害が再現25%、一部再現8.3%、再現せず66.7%</p>
+
+<p>OpenAIは、これは専門家が何百時間も敵対的に試した結果で、本番で想定する通常の挙動を代表するものではない、と注記しています。試験と対策は、公開後も続けるそうです。</p>
+<p>利用者への注意が、ヘルプセンターにもあります。Skydiveは話し終える前に作業を始めることがあるので、特にメッセージを送る前や機微な情報を共有する前は、していることを見ていてほしい、という趣旨です。マウスを動かしたり入力したりすると一時停止することがありますが、一部の操作は続くことがある、との但し書きも付いています。見張りのAIがあっても、見る役は人に残る形です。</p>
+<p><a href="/fde/">AIに任せる範囲と、人が止める場所を、現場で一緒に決める</a></p>
+
+<h2>Nubankは、AIに準備までを任せ、1件ごとの承認を銀行のアプリに置く</h2>
+<p>Nubankは、ブラジルでアプリの口座とカードを提供している金融会社です。案内ページ「Nubank para IAs」は、AIをNubankにつなぎ、口座とカードの照会と、支払いの開始をできるようにする、と説明しています。ポルトガル語のページで、サーバーが返す最終更新日は2026年12月14日です。</p>
+<p>まず押さえるのは、まだ提供前だという点です。ページは「近日、ブラジルで」とし、順番待ちの登録を受け付けています。対象はブラジルの個人の顧客です。</p>
+<p>流れは3段です。AIとの会話で頼むと、依頼がNubankのアプリに届きます。利用者は、誰が受け取るか、いくら払うかを確かめ、パスワードで確定する、という順です。最後に、AIが購入を完了します。</p>
+<p>FAQには、AIは自分だけでお金を動かすのか、という問いがあります。答えは「いいえ」で、AIは依頼を準備するだけだと書かれています。支払いはどれもアプリに届き、利用者の承認のあとでしか行われません。</p>
+<p>上限は、1回あたりと1日あたりで利用者が決め、アプリでいつでも変えられる設計です。ページには、上限の範囲内であることは、この承認の手順の代わりにならない、という趣旨の文が2回出てきます。上限内でも、承認は必要です。</p>
+<p>できる支払いは、今のところ、オンラインの店での購入のPix払いです。Pixは、ブラジル中央銀行が作り、運営している即時決済のしくみです。個人あてのPix、カード払い、ローンの申し込みは、今はできません。</p>
+<p>承認すると、残高、取引、カードの情報が、つないだAIに共有されうる、とページは書いています。接続はアプリから切れる仕組みです。</p>
+<p>アプリでは、AIの行動と各支払いの詳細を追えます。画面例では、取引に「AI経由」と出る、という説明です。NubankはAIのパスワードを持たず、アクセス用の鍵を保管するのは、つないだAIの道具の側です。</p>
+
+<p>つなげるAIは、MCPというオープンな規格に対応していれば、どれでもよいとされ、ChatGPT、Claude、Grok Botが挙げられています。MCPは、AIと外のシステムをつなぐ共通の規格です。</p>
+<p>MCPの仕様は、ツールの呼び出しについて、プロトコル自体は特定のユーザー操作の型を義務づけない、と書いています。そのうえで、信頼と安全のため、呼び出しを拒否できる人間が常にループの中にいるべきだ、としています。これは「べき」であり、「しなければならない」ではありません。規格は型を決めていません。Nubankのページは、承認を自分のアプリに置く、と書いています。</p>
+
+<h2>2つの設計を並べると、違うのは承認の置き場所</h2>
+<p>2つの設計は、どこが違うのでしょうか。任せる範囲、人の確認、止め方で並べます。</p>
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>項目</th><th>Skydive（OpenAI）</th><th>Nubank para IAs</th></tr></thead>
+<tbody>
+<tr><td>何を任せる</td><td>パソコンの操作全般</td><td>口座・カードの照会と、支払いの準備</td></tr>
+<tr><td>人の確認</td><td>送信や完全な削除など一部の操作の前に確認を求め、数秒止まる</td><td>支払い1件ごとに、銀行のアプリで相手と金額を見てパスワードで確定</td></tr>
+<tr><td>上限</td><td>—</td><td>1回・1日の上限を決める。上限内でも承認は要る</td></tr>
+<tr><td>人が止める</td><td>停止ボタン、Esc2回、マウスを動かす。一部の操作は続くことがある</td><td>アプリから接続を切る</td></tr>
+<tr><td>記録</td><td>検査が懸念を検知した場合に、文字起こし、画面の要約、操作の記録を保持することがある</td><td>アプリでAIの行動と支払いの詳細を追える</td></tr>
+<tr><td>提供</td><td>2026年12月14日から。Proは欧州経済領域・英国・スイスを除く</td><td>提供前、順番待ち</td></tr>
+</tbody></table></div>
+<p class="a-fig-cap">表1　2つの設計の比較（各社の公開資料から）</p>
+
+<p>Skydiveでは、確認を求めるのはAIの側です。発表が挙げているのは送信や完全な削除のような一部の操作の前で、止まるのは数秒です。Nubankでは、確認は支払いを受ける側、つまり銀行のアプリの中で起きます。1件ごとに相手と金額を見て確定する形です。</p>
+<p>どちらが優れている、という話ではありません。OpenAIは、パソコンの操作全般という広い範囲を任せる製品で、Nubankは、支払いという狭い範囲に絞った案内です。広さが違えば、承認の置き方も変わります。それでも、守れるものの違いは見えます。私たちの読みでは、AIの側の確認は、AIの側が確認を求める操作にしか掛かりません。受ける側の承認は、Nubankのページの説明どおりなら、AIがどう動いても、その支払いが届いた時点で掛かります。</p>
+
+<div class="a-note"><strong>NGraphの視点：</strong>当社は2026年11月6日から、ブログ記事をXに載せる作業をAIに任せています。AIが本文、題名、表紙、紹介文まで入力して公開ボタンの手前で止まる運用で、押すのは人、と決めています。初日の11月6日に、AIがXの入力欄に文字を打っている途中で、入力欄からフォーカスが外れました。打った文字がXのキーボードショートカットとして働き、画面が検索ページへ移りました。Xには1文字で「いいね」やリポストになるショートカットがあるので、以後は、文字を打たせず、入力欄に入っていることを確かめてから貼り付ける手順に変えた、というのが経緯です。公開ボタンの手前で止める約束は守られていましたが、約束の対象ではない1文字のキーが、別の働きをしました。AIの側の「止まる」は、こちらが危ないと思っている操作にしか掛かっていない、というのが当社の見方です。</div>
+
+<h2>承認を置き間違える3つの型</h2>
+<p><strong>1. AIの画面の確認だけを、最後の守りにする。</strong>Skydiveは1件を約2分で終えます。確認が出るのは、送信や完全な削除のような一部の操作の前で、止まるのは数秒です。ヘルプセンターは、送る前は見ていてほしいと書き、一部の操作は一時停止の間も続くことがある、と添えています。見ている人が口をはさめる時間は短く、どの操作の前で止まるかを、発表は一部の例でしか示していません。確認ボタンが形だけになる危うさは、<a href="/blog/20261101-ai-kakunin-button">AIの確認ボタンが97%通る話</a>でも扱いました。</p>
+<p><strong>2. 上限を、承認の代わりにする。</strong>1回あたりと1日あたりの上限を決めれば安心、と考えたくなります。Nubankは、上限内でも承認を要るものとしました。なぜ上限だけでは足りないのでしょうか。私たちの読みでは、上限は被害の大きさを抑え、承認は、その1件が頼んだ内容かを確かめるからです。役割が違うので、片方でもう片方を置き換えられません。本人が承認していても取り消せる約款にした会社もあり、<a href="/blog/20261112-united-ai-agent-yoyaku-kinshi">United航空の約款の記事</a>で書いています。</p>
+<p><strong>3. 見張りのAIがあるから、人は見なくてよいとする。</strong>1段目の再現率は、ミスアライメントで82.1%でした。再試験でも、24件のうち6件で、害が再現しています。ただし、この数字は専門家が敵対的に試した結果で、通常の挙動を代表するものではない、とOpenAI自身が注記しています。大事なのは、見張りの検査にも、拾えない分が残る点です。拾えなかった1件が送信や支払いだったとき、最後に止めるのは誰でしょうか。先に決めておきます。</p>
+<p><a href="/fde/">AIの承認を、受ける側に置く設計を、一緒に決める</a></p>
+
+<h2>自社でAIを業務のシステムにつなぐ前に決めること</h2>
+<p>会計ソフト、受発注、銀行のシステムにAIをつなぐ話は、中小企業にも来ます。つなぐ前に決めるのは、送信、支払い、削除の承認を、受ける側のシステムに置けるか、です。次の表は、2つの一次情報から私たちがまとめた、当社の整理です。</p>
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>操作</th><th>承認の置き場所</th></tr></thead>
+<tbody>
+<tr><td>読むだけ</td><td>承認なし。何を読ませたかの記録を残す</td></tr>
+<tr><td>下書き・準備</td><td>AIに任せる。人は出来上がりを見る</td></tr>
+<tr><td>送信・支払い・削除</td><td>受ける側のシステムで、1件ごとに相手と中身を見て確定する</td></tr>
+<tr><td>上限</td><td>置く。ただし上限内でも承認は外さない</td></tr>
+<tr><td>止め方</td><td>AIの画面とは別の場所から、接続そのものを切れるようにする</td></tr>
+</tbody></table></div>
+<p class="a-fig-cap">表2　AIをつなぐ前に決めること（NGraphの整理）</p>
+<p>受ける側に承認の機能がない場合は、AIには準備までを任せ、確定は人が受ける側の画面で押す形にします。AIの外から接続を切る手段がないシステムには、まだ書き込みの権限を渡しません。AIに触らせる範囲を受ける側が決める動きは、<a href="/blog/20261125-workspace-ai-agent-mcp">Google Workspaceの記事</a>でも扱いました。</p>
+<p>明日まず確かめるのは、いまAIが触れるシステムのうち、送信、支払い、削除を、AIの画面の外から止められるものがどれか、です。</p>
+
+<div class="a-cta">
+  <p style="font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--text)">AIを業務のシステムにつなぐ前に、承認の置き場所を決める。一緒にやります。</p>
+  <a href="/entry" class="btn btn-primary">無料で相談する</a>
+  <p style="margin-top:14px;font-size:.78rem"><a href="/fde/" style="color:var(--accent);border-bottom:1px solid var(--accent)">AI現場実装（FDE）のサービス詳細はこちら →</a></p>
+</div>
+
+<h2>よくある質問</h2>
+<div class="a-faq">
+  <details><summary>Skydiveは日本でも使えますか？</summary><p>OpenAIの発表では、2026年12月14日から、ChatGPTのmacOSデスクトップアプリで、Proの利用者は欧州経済領域・英国・スイスを除いて全員、Business Premiumの利用者は全世界で使えます。除かれているのは欧州経済領域・英国・スイスまでで、日本での提供はこの記事では断定しません。</p></details>
+  <details><summary>Nubankのしくみでは、AIが勝手に送金できますか？</summary><p>Nubankの案内ページは、AIは依頼を準備するだけで、支払いはどれもアプリに届き、利用者の承認のあとでしか行われないと書いています。ただし、このしくみは「近日、ブラジルで」とされる提供前のもので、順番待ちの登録を受け付けている段階です。できる支払いも、今のところはオンラインの店での購入のPix払いです。</p></details>
+  <details><summary>MCPは人の承認を義務づけていますか？</summary><p>MCPは、AIと外のシステムをつなぐ共通の規格です。仕様は、特定のユーザー操作の型を義務づけない、と書いています。一方で、ツールの呼び出しを拒否できる人間が常にループの中にいるべきだ、とも書いていて、これは「べき」という推奨で、「しなければならない」という義務とは区別されています。</p></details>
+  <details><summary>AIを会計や銀行のシステムにつなぐとき、何から決めればよいですか？</summary><p>当社の整理では、送信・支払い・削除の承認を、AIの画面ではなく受ける側のシステムに置けるかを先に見ます。読むだけの操作は承認なし、下書きと準備はAIに任せ、上限は置いても承認は外さず、止めるときはAIの画面とは別の場所から接続を切れるようにします。</p></details>
+</div>
+
+<div class="a-src">参考（一次情報）<br>
+・OpenAI「<a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">Meet Skydive</a>」（2026年12月14日）<br>
+・OpenAI Help Center「<a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" target="_blank" rel="noopener">Using Skydive on your Mac</a>」（2026年12月15日閲覧）<br>
+・OpenAI Deployment Safety Hub「<a href="https://deploymentsafety.openai.com/gpt-6-1-terra/skydive" target="_blank" rel="noopener">Addendum to GPT-6 Astra System Card: GPT-6.1 Terra</a>」Skydive 付録（2026年12月14日追加）<br>
+・Nubank「<a href="https://nu-mcp.nubank.com.br/" target="_blank" rel="noopener">Nubank para IAs</a>」（2026年12月15日閲覧）<br>
+・Model Context Protocol「<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener">Tools</a>」（仕様 2026-07-28）<br>
+・Banco Central do Brasil「<a href="https://www.bcb.gov.br/en/financialstability/pix_en" target="_blank" rel="noopener">Banco Central do Brasil</a>」Pixのページ（2026年12月15日閲覧）</div>
+  <a href="/blog/" class="a-back">← ブログ一覧に戻る</a>
+</article>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
+      <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
+      <a href="/entry" class="footer-cta">お問い合わせ →</a>
+    </div>
+    <nav class="footer-nav" aria-label="サイトマップ">
+      <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>
+      <div><h4>プロダクト</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="/company#tech">構造化技術</a></div>
+      <div><h4>記事・無料ツール</h4><a href="/blog/">ブログ</a><a href="/cases/">企業分析（アルケー）</a><a href="/film-kit/">AI動画キット（FilmKit）</a></div>
+      <div><h4>会社</h4><a href="/company">会社概要</a><a href="/recruit">採用</a><a href="/entry">お問い合わせ</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="規約"><a href="/privacy">プライバシーポリシー</a><a href="/legal">特定商取引法に基づく表記</a><a href="/en/">English</a></nav>
+  </div>
+</footer>
+<script>
+</script>
+</body>
+</html>

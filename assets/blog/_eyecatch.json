@@ -747,6 +747,14 @@
   "sub": "金沢市・包括外部監査（2025年3月）",
   "title": "AIチャットボットの回答2,045件のうち465件が「使用しない」"
  },
+ "20261215-skydive-nubank-shonin-okiba": {
+  "article_h1": "OpenAIのSkydiveは送信の前に数秒止まり、Nubankは支払いの承認を銀行のアプリに残した",
+  "fs": 41,
+  "pattern": "c7-chara",
+  "scene": "o08_newspaper_coffee",
+  "sub": "人の承認をどこに置くか",
+  "title": "OpenAIのSkydiveは送信の前に数秒止まり、Nubankは支払いの承認を銀行のアプリに残した"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,
