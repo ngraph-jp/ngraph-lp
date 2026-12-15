@@ -250,7 +250,7 @@ def apt(a, v, h=0.0):
     return (AX_OX + (a + v) * C30, AX_OY + (a - v) * 0.5 - h - YB)
 
 
-FP, INSET, TH = (30, 5, 6) if SP else (24, 6, 4)  # 積む紙の大きさ 箱の奥の角からの距離 1枚の厚み
+FP, INSET, TH = (38, 3, 8) if SP else (24, 6, 4)  # 積む紙の大きさ 箱の奥の角からの距離 1枚の厚み
 SUPER = 3 * PCYC
 order = [3, 2, 1, 0]  # 受け皿の上の紙から飛ぶ
 t_off = {n: FLY0 + FLYGAP * k for k, n in enumerate(order)}

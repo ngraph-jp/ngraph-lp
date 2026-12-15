@@ -78,7 +78,7 @@ for i, j in boxes:
     cx, cy = pt((a0 + a1) / 2, (v0 + v1) / 2, h)
     code = f"{ROWS[j][0]}×{COLS[i][0]}"
     if SP:
-        out.append(text(cx, cy + 11, code, "ax-code", "middle", ink))
+        out.append(text(cx, cy + 20, code, "ax-code", "middle", ink))  # 少し下げて 奥の角に積む紙の場所をあける（12-15）
     else:
         out.append(text(cx, cy - 5, code, "ax-code", "middle", ink))
         out.append(text(cx, cy + 15, ITEMS[(j, i)], "ax-item", "middle", ink))
