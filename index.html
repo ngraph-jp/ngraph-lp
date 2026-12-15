@@ -437,7 +437,7 @@
 .pd-more a{color:var(--accent)}
 @media(max-width:640px){.pds{grid-template-columns:1fr;gap:12px}.pd{display:grid;grid-template-columns:42% 1fr;align-items:center}.pd-shot{border-bottom:0;border-right:1px solid var(--border);height:100%;aspect-ratio:auto;min-height:104px}.pd-body{padding:10px 12px}.pd-h{flex-wrap:wrap;gap:4px 8px}.pd-h b{font-size:1rem}.pd-st{font-size:.75rem;padding:1px 8px}.pd-d{font-size:.8125rem;line-height:1.6;margin-top:4px}}
 #products{padding:64px 0}#products .section-head{margin-bottom:28px}#products .pd-shot{aspect-ratio:2/1}#products .pd-body{padding:12px 16px 14px}#products .pd-d{font-size:.875rem;line-height:1.6;margin-top:6px}#products .pd-more{margin-top:20px}@media(max-width:640px){#products{padding:48px 0}#products .pds{gap:10px}#products .pd{grid-template-columns:34% 1fr}#products .pd-shot{min-height:0;aspect-ratio:auto}#products .pd-body{padding:8px 12px}#products .pd-d{font-size:.75rem;line-height:1.55}#products .pd-d .nb{white-space:normal;display:inline}}
-/* 2つの軸で整理する（2026-12-15）：立体図＋2人の一言。スマホは図の文字を減らし 図の下に2行の文 */
+/* 2つの軸で整理する（2026-12-15）：立体図と2人の小人（吹き出しは外した 本人 12-15）。スマホは図の文字を減らし 図の下に2行の文 */
 .axes{max-width:1040px;margin:72px auto 0}
 .ax-h{margin-bottom:8px}
 .ax-lead{text-align:center;font-size:.9375rem;line-height:1.8;color:var(--text-2);margin:0 0 8px}
@@ -452,10 +452,6 @@
 .ax-cap2{font-size:13px;fill:var(--text-3)}
 .ax-grid{stroke:rgba(22,32,44,.12);stroke-width:1}
 .ax-axis{stroke:var(--text-2);stroke-width:1.5;fill:none}
-.ax-bub rect,.ax-bub polygon{fill:#fff;stroke:#d5d9df;stroke-width:1.2}
-.ax-bub-gap{stroke:#fff;stroke-width:2.4}
-.ax-say-b{font-size:15px;font-weight:700;fill:var(--text)}
-.ax-say-s{font-size:13px;fill:var(--text-2)}
 .ax-name{font-size:13px;fill:var(--text-3)}
 .ax-sp-svg{display:none}
 .ax-tick{font-size:13px;fill:var(--text-3)}
@@ -463,15 +459,6 @@
 .ax-note{margin:20px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
 .ax-note b{font-size:1.125rem;line-height:1.6;color:var(--text)}
 .ax-note span{font-size:.9375rem;line-height:1.7;color:var(--text-2)}
-.ax-talk{display:none}
-.ax-say{margin:0;display:flex;align-items:flex-start;gap:14px}
-.ax-face{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}
-.ax-face img{width:64px;height:64px;border-radius:50%;border:1px solid var(--border);background:#fff;display:block}
-.ax-face small{font-size:.75rem;color:var(--text-3);line-height:1}
-.ax-say p{position:relative;margin:6px 0 0;background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
-.ax-say p::before{content:"";position:absolute;left:-7px;top:20px;width:12px;height:12px;background:#fff;border-left:1px solid var(--border);border-bottom:1px solid var(--border);transform:rotate(45deg)}
-.ax-say b{font-size:1rem;line-height:1.6;color:var(--text)}
-.ax-say span{font-size:.875rem;line-height:1.7;color:var(--text-2)}
 @media(max-width:640px){
   .axes{margin-top:48px}
   .ax-lead{font-size:.875rem}
@@ -479,11 +466,6 @@
   .ax-pc-svg{display:none}.ax-sp-svg{display:block}
   .ax-sp-svg .ax-code{font-size:34px}.ax-sp-svg .ax-lab{font-size:36px}.ax-sp-svg .ax-cap{font-size:34px}.ax-sp-svg .ax-tick{font-size:30px}
   .ax-note b{font-size:1rem}.ax-note span{font-size:.875rem}
-  .ax-talk{display:grid;grid-template-columns:1fr;gap:12px;margin:20px auto 0}
-  .ax-face{width:44px;padding-top:14px}
-  .ax-say p{padding:12px 14px}
-  .ax-say b{font-size:.9375rem}
-  .ax-say span{font-size:.8125rem}
 }
 /* 知識の置き場所：見出し→絵→2行 */
 .own2{max-width:1040px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:stretch}
@@ -804,7 +786,7 @@
       <h3 class="as-h ax-h">会社の記録は2つの軸で整理する</h3>
       <p class="ax-lead"><span class="nb">だれが見るか × 何の情報か</span> <span class="nb">1つの情報は9つの箱のどれか1つに入る</span></p>
       <figure class="ax-fig">
-<svg class="ax-svg ax-pc-svg" viewBox="0 60 1170 600" role="img" aria-label="だれが見るか（Z 個人・Y 部署・X 全社）と何の情報か（A 自社・B 相手・C 一般）の2つの軸で9つの箱に分けた図。箱の高さは見る人の広さ">
+<svg class="ax-svg ax-pc-svg" viewBox="0 60 1170 600" role="img" aria-label="だれが見るか（Z 個人・Y 部署・X 全社）と何の情報か（A 自社・B 相手・C 一般）の2つの軸で9つの箱に分けた図。箱の高さは閲覧の権限で 高いほど見られる人が広い">
 <polygon points="151.9,440.0 507.0,645.0 862.0,440.0 507.0,235.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
 <line x1="274.0" y1="510.5" x2="629.1" y2="305.5" class="ax-grid"/>
 <line x1="274.0" y1="369.5" x2="629.1" y2="574.5" class="ax-grid"/>
@@ -901,30 +883,16 @@
 <line x1="887.9" y1="392.0" x2="899.9" y2="392.0" class="ax-axis"/>
 <line x1="887.9" y1="336.0" x2="899.9" y2="336.0" class="ax-axis"/>
 <line x1="887.9" y1="280.0" x2="899.9" y2="280.0" class="ax-axis"/>
-<text x="907.9" y="446.0" class="ax-tick" text-anchor="start">少ない</text>
-<text x="907.9" y="285.0" class="ax-tick" text-anchor="start">多い</text>
+<text x="907.9" y="446.0" class="ax-tick" text-anchor="start">狭い</text>
+<text x="907.9" y="285.0" class="ax-tick" text-anchor="start">広い</text>
 <text x="881.9" y="228.0" class="ax-cap" text-anchor="end">箱の高さ</text>
-<text x="881.9" y="248.0" class="ax-cap2" text-anchor="end">見る人の広さ</text>
+<text x="881.9" y="248.0" class="ax-cap2" text-anchor="end">閲覧の権限</text>
 <image href="/assets/brain/ill/mini-shingo.webp" x="52.0" y="280.0" width="54.7" height="172.0"/>
 <text x="79.4" y="474.0" class="ax-name" text-anchor="middle">髙橋</text>
-<g class="ax-bub"><rect x="18" y="140" width="236" height="84" rx="12"/>
-<polygon points="89,223 107,223 104,270"/>
-<line x1="90" y1="223.5" x2="106" y2="223.5" class="ax-bub-gap"/>
-</g>
-<text x="34.0" y="166.0" class="ax-say-b" text-anchor="start">迷ったら見る人が少ない方へ</text>
-<text x="34.0" y="189.0" class="ax-say-s" text-anchor="start">低い箱に入れておけば</text>
-<text x="34.0" y="210.0" class="ax-say-s" text-anchor="start">あとから広げられる</text>
 <image href="/assets/brain/ill/mini-matt.webp" x="990.0" y="274.0" width="59.9" height="178.0"/>
 <text x="1019.9" y="474.0" class="ax-name" text-anchor="middle">Matt</text>
-<g class="ax-bub"><rect x="896" y="120" width="252" height="84" rx="12"/>
-<polygon points="1031,203 1049,203 1034,262"/>
-<line x1="1032" y1="203.5" x2="1048" y2="203.5" class="ax-bub-gap"/>
-</g>
-<text x="912.0" y="146.0" class="ax-say-b" text-anchor="start">見る人はフォルダの共有で守る</text>
-<text x="912.0" y="169.0" class="ax-say-s" text-anchor="start">印を付け間違えても</text>
-<text x="912.0" y="190.0" class="ax-say-s" text-anchor="start">見える人は変わらない</text>
 </svg>
-<svg class="ax-svg ax-sp-svg" viewBox="0 30 980 760" role="img" aria-label="だれが見るか（Z 個人・Y 部署・X 全社）と何の情報か（A 自社・B 相手・C 一般）の2つの軸で9つの箱に分けた図。箱の高さは見る人の広さ">
+<svg class="ax-svg ax-sp-svg" viewBox="0 30 980 760" role="img" aria-label="だれが見るか（Z 個人・Y 部署・X 全社）と何の情報か（A 自社・B 相手・C 一般）の2つの軸で9つの箱に分けた図。箱の高さは閲覧の権限で 高いほど見られる人が広い">
 <polygon points="151.9,440.0 507.0,645.0 862.0,440.0 507.0,235.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
 <line x1="274.0" y1="510.5" x2="629.1" y2="305.5" class="ax-grid"/>
 <line x1="274.0" y1="369.5" x2="629.1" y2="574.5" class="ax-grid"/>
@@ -1007,18 +975,14 @@
 <line x1="887.9" y1="392.0" x2="899.9" y2="392.0" class="ax-axis"/>
 <line x1="887.9" y1="336.0" x2="899.9" y2="336.0" class="ax-axis"/>
 <line x1="887.9" y1="280.0" x2="899.9" y2="280.0" class="ax-axis"/>
-<text x="909.9" y="444.0" class="ax-tick" text-anchor="start">少</text>
-<text x="909.9" y="292.0" class="ax-tick" text-anchor="start">多</text>
-<text x="480.0" y="768.0" class="ax-cap" text-anchor="middle">箱の高さ＝見る人の広さ</text>
+<text x="909.9" y="444.0" class="ax-tick" text-anchor="start">狭</text>
+<text x="909.9" y="292.0" class="ax-tick" text-anchor="start">広</text>
+<text x="480.0" y="768.0" class="ax-cap" text-anchor="middle">箱の高さ＝閲覧の権限</text>
 <image href="/assets/brain/ill/mini-shingo.webp" x="40.0" y="130.0" width="54.1" height="170.0"/>
 <image href="/assets/brain/ill/mini-matt.webp" x="790.0" y="30.0" width="53.8" height="160.0"/>
 </svg>
       </figure>
       <p class="ax-note"><b class="nb">箱に入れた記録は会社に残る資産</b><span class="nb">AIは替えても記録はそのまま使える</span></p>
-      <div class="ax-talk">
-        <figure class="ax-say"><span class="ax-face"><small>髙橋</small></span><p><b>迷ったら見る人が少ない方へ</b><span>低い箱に入れておけば あとから広げられる</span></p></figure>
-        <figure class="ax-say"><span class="ax-face"><small>Matt</small></span><p><b>見る人はフォルダの共有で守る</b><span>印を付け間違えても 見える人は変わらない</span></p></figure>
-      </div>
     </div>
     <!-- /fig:axes -->
   </div>
