@@ -120,7 +120,11 @@ for t in tops:
 if SP:
     out.append(text(rx + 16, ry - 4, "狭", "ax-tick"))
     out.append(text(rx + 16, tops[2] + 12, "広", "ax-tick"))
-    out.append(text(480, 768, "箱の高さ＝閲覧の権限", "ax-cap", "middle"))
+    out.append(text(488, 768, "箱の高さ＝閲覧の権限", "ax-cap", "end"))
+    # 下の印刷機へつなぐ線（本人 12-15「図は一つにして上の図から線で引っ張ってきて印刷機に繋がってる構成」）
+    # 床の手前の角から下へ。続きは fig_ai_swap.py の図の上の端から
+    out.append(f'<path d="M507,664 V 790" class="as-cable"/>')
+    out.append(f'<path d="M507,664 V 790" class="as-flow"/>')
 else:
     out.append(text(rx + 14, ry - 2, "狭い", "ax-tick"))
     out.append(text(rx + 14, tops[2] + 5, "広い", "ax-tick"))
