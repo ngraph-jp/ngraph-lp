@@ -90,7 +90,7 @@ def machine(x, y, w, h, slot):
     o = [rrect(x, y, w, h, 14, "as-mc"), rrect(x + 12, y + 12, w - 24, h * 0.34, 7, "as-mc-win")]
     for k in range(3):
         o.append(f'<rect x="{x + 16 + k * (w - 32) / 3 + 4:.1f}" y="{y + 12 + h * 0.34 / 2 - 3:.1f}" width="{(w - 32) / 3 - 8:.1f}" height="6" rx="3" class="as-mc-led as-led{k}"/>')
-    hx, hy, arm = x, y + h * 0.66, (26 if not SP else 30)
+    hx, hy, arm = x, y + h * (0.74 if not SP else 0.66), (24 if not SP else 30)
     o.append('<g class="as-crank">')
     o.append(f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="{arm + 10:.1f}" fill="none"/>')
     o.append(f'<rect x="{hx - 4:.1f}" y="{hy - arm:.1f}" width="8" height="{arm:.1f}" rx="4" class="as-arm"/>')
@@ -150,16 +150,16 @@ if not SP:
     g, rc, _ = grid(14, mid, 32, 5, 7, 16)
     out += g
     gx = 14 + 106 * C30
-    dcx, RB, RK = 368, 62, 44
-    POS = [("ChatGPT", -66, "end"), ("Claude", -22, "middle"), ("Gemini", 22, "middle"), ("次のAI", 66, "start")]
+    dcx, RB, RK = 402, 60, 43
+    POS = [("ChatGPT", -60, "end"), ("Claude", -25, "middle"), ("Gemini", 25, "middle"), ("次のAI", 60, "start")]
     out += wire(f"M{rc[0] + 6:.1f},{mid} H {dcx - RB - 2}")
-    out += dial(dcx, mid, RB, RK, 112, 7, POS, (-80, 80))
-    mx, mw, mh = 528, 112, 104
-    out += wire(f"M{dcx + RB + 2},{mid} H 448 V {mid - 78} H {mx + mw / 2} V {mid - mh / 2}")
+    out += dial(dcx, mid, RB, RK, 110, 7, POS, (-74, 74))
+    mx, mw, mh = 556, 106, 104
+    out += wire(f"M{dcx + RB + 2},{mid} H {mx}")
     m_o, slot = machine(mx, mid - mh / 2, mw, mh, "right")
-    out.append(matt(452, mid + 112, 160))
+    out.append(matt(500, mid + 132, 128))
     out += m_o
-    pw, ph, pg, px = 184, 44, 9, 668
+    pw, ph, pg, px = 176, 44, 9, 682
     ys = [mid - 2 * ph - 1.5 * pg + k * (ph + pg) for k in range(4)]
     moves = []
     for n, (y, name) in enumerate(zip(ys, JOBS)):
@@ -171,8 +171,8 @@ if not SP:
                     (mx + mw / 2 - 20, "ハンドル", "マットが回す"), (px + pw / 2, "出てくる書類", "どのAIでも同じ正本から")]:
         out.append(text(x, cap_y, a, "as-cap"))
         out.append(text(x, cap_y + 24, b, "as-cap2"))
-    knob = (-66, -22, 22, 66)
-    vb = "0 10 860 330"
+    knob = (-60, -25, 25, 60)
+    vb = "0 10 860 336"
 else:
     # 縦に並べる：正本 → ダイヤル → ハンドルの機械 → 書類（2列×2段）
     out.append(text(300, 40, "会社の正本", "as-cap"))
@@ -181,20 +181,20 @@ else:
     g, _, bc = grid(300 - 144 * C30, oy, 44, 6, 8, 22)
     out += g
     dcx, dcy, RB, RK = 232, 466, 66, 46
-    POS = [("ChatGPT", 34, "start"), ("Claude", 72, "start"), ("Gemini", 108, "start"), ("次のAI", 146, "start")]
+    POS = [("ChatGPT", 36, "start"), ("Claude", 72, "start"), ("Gemini", 108, "start"), ("次のAI", 142, "start")]
     out += wire(f"M{bc[0]:.1f},{bc[1] + 4:.1f} V 344 H {dcx} V {dcy - RB - 2}")
     out += dial(dcx, dcy, RB, RK, 102, 9, POS, (24, 156))
     out.append(text(76, dcy - 22, "AI", "as-cap"))
     out.append(text(76, dcy + 14, "つまみで", "as-cap2"))
     out.append(text(76, dcy + 44, "選ぶ", "as-cap2"))
-    mx, my, mw, mh = 224, 590, 152, 112
-    out += wire(f"M{dcx},{dcy + RB + 2} V 560 H 300 V {my}")
+    mx, my, mw, mh = 224, 600, 152, 112
+    out += wire(f"M{dcx},{dcy + RB + 2} V 580 H 300 V {my}")
     m_o, slot = machine(mx, my, mw, mh, "bottom")
     out.append(matt(136, my + mh + 26, 176))
     out += m_o
     out.append(text(mx + mw + 22, my + mh / 2 - 6, "ハンドル", "as-cap", "start"))
     out.append(text(mx + mw + 22, my + mh / 2 + 28, "マットが回す", "as-cap2", "start"))
-    pw, ph, top = 270, 68, 760
+    pw, ph, top = 270, 68, 770
     xs, rows = [20, 310], [top, top + ph + 16]
     moves = []
     n = 0
@@ -206,8 +206,8 @@ else:
             n += 1
     out.append(text(300, rows[1] + ph + 48, "出てくる書類", "as-cap"))
     out.append(text(300, rows[1] + ph + 80, "どのAIでも同じ正本から", "as-cap2"))
-    knob = (34, 72, 108, 146)
-    vb = "0 0 600 1022"
+    knob = (36, 72, 108, 142)
+    vb = "0 0 600 1032"
 
 label = ("左に会社の正本として記録の9つの箱 つぎにAIを選ぶダイヤル つぎにマットの小人がハンドルを回す機械 そこから書類（見積書 設計図 議事録 お客さまへの返事）が1枚ずつ出てくる図。"
          "つまみはいまClaudeを指していて ChatGPTやGeminiや次のAIに回して切り替えても 同じ正本から同じ書類が出続ける")
