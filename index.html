@@ -472,24 +472,36 @@
 .aw-fig{max-width:860px}
 .as-svg{display:block;width:100%;height:auto}
 .as-sp-svg{display:none}
-.as-cable{stroke:var(--text-2);stroke-width:3;fill:none}
+.as-cable{stroke:var(--text-2);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.as-flow{stroke:#c8a24a;stroke-width:3;fill:none;stroke-dasharray:3 15;stroke-linecap:round;stroke-linejoin:round}
 .as-bezel{fill:#fff;stroke:#c9ced6;stroke-width:2}.as-arc{fill:none;stroke:#dfe3e8;stroke-width:3}
 .as-knob-body{fill:#1a2e52}.as-knob-cap{fill:#2a4170}.as-pointer,.as-tip{fill:#c8a24a}
-.as-knob{transform-box:fill-box;transform-origin:center;transform:rotate(70deg)}
+.as-knob,.as-crank{transform-box:fill-box;transform-origin:center}
 .as-dot{fill:#c9ced6}.as-dot.as-p2{fill:#c8a24a}
 .as-lab{font-size:19px;font-weight:700;fill:#6b7480}.as-lab.as-p2{fill:#1a2e52}
+.as-mc{fill:#1a2e52}.as-mc-win{fill:#0e1a30}.as-mc-led{fill:#c8a24a}.as-slot{fill:#0e1a30}
+.as-arm{fill:#c8a24a}.as-grip{fill:#f3e9cf;stroke:#a8862f;stroke-width:2}.as-hub{fill:#46505c;stroke:#fff;stroke-width:2}
+.as-sheet{fill:#fff;stroke:#c9ced6;stroke-width:1.5;stroke-linejoin:round}.as-sheet-fold{fill:#eef0f3;stroke:#c9ced6;stroke-width:1.5;stroke-linejoin:round}
+.as-sheet-mark{fill:#c8a24a}.as-job-name{font-size:17px;font-weight:700;fill:#1a2e52}
+.as-matt{transform-box:fill-box;transform-origin:50% 100%}
 .as-cap{font-size:17px;font-weight:700;fill:var(--text)}
 .as-cap2{font-size:14px;fill:var(--text-3)}
-.as-sp-svg .as-cap{font-size:30px}.as-sp-svg .as-cap2{font-size:23px}.as-sp-svg .as-lab{font-size:25px}
-/* つまみが ゆっくり回って つながるAIが替わる（Claude→Gemini→次のAI→ChatGPT→Claude）。動きを減らす設定では止めた絵（Claude） */
+.as-sp-svg .as-cap{font-size:30px}.as-sp-svg .as-cap2{font-size:23px}.as-sp-svg .as-lab{font-size:25px}.as-sp-svg .as-job-name{font-size:24px}
+/* つまみが ゆっくり回って AIが替わる（角度と書類の出方は図の中の style）。ハンドルは回り続け 書類は出続ける。動きを減らす設定では止めた絵 */
 @media (prefers-reduced-motion:no-preference){
-  .as-knob{animation:as-turn 16s ease-in-out infinite}
+  .as-crank{animation:as-crank 1.6s linear infinite}
+  .as-flow{animation:as-flow .9s linear infinite}
+  .as-matt{animation:as-bob .8s ease-in-out infinite alternate}
+  .as-led1{animation:as-led 1.6s ease-in-out .5s infinite}.as-led0{animation:as-led 1.6s ease-in-out infinite}.as-led2{animation:as-led 1.6s ease-in-out 1s infinite}
   .as-lab.as-p1{animation:as-l1 16s linear infinite}.as-lab.as-p2{animation:as-l2 16s linear infinite}
   .as-lab.as-p3{animation:as-l3 16s linear infinite}.as-lab.as-p4{animation:as-l4 16s linear infinite}
   .as-dot.as-p1{animation:as-d1 16s linear infinite}.as-dot.as-p2{animation:as-d2 16s linear infinite}
   .as-dot.as-p3{animation:as-d3 16s linear infinite}.as-dot.as-p4{animation:as-d4 16s linear infinite}
 }
-@keyframes as-turn{0%,20%{transform:rotate(70deg)}25%,45%{transform:rotate(110deg)}50%,70%{transform:rotate(150deg)}75%,95%{transform:rotate(30deg)}100%{transform:rotate(70deg)}}
+@keyframes as-crank{to{transform:rotate(-360deg)}}
+@keyframes as-flow{to{stroke-dashoffset:-18}}
+@keyframes as-bob{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-3px) rotate(1deg)}}
+@keyframes as-led{0%,100%{opacity:.35}50%{opacity:1}}
 @keyframes as-l1{0%,73%{fill:#6b7480}75%,96%{fill:#1a2e52}98%,100%{fill:#6b7480}}
 @keyframes as-d1{0%,73%{fill:#c9ced6}75%,96%{fill:#c8a24a}98%,100%{fill:#c9ced6}}
 @keyframes as-l2{0%,21%{fill:#1a2e52}23%,96%{fill:#6b7480}98%,100%{fill:#1a2e52}}
@@ -1024,109 +1036,200 @@
            図は scripts/fig_ai_swap.py で作る。760px以下は文字の大きい版に替える。左の箱は2回目の登場なので小さく記号なし（本人 12-15「同じ図が繰り返してる」）。他社AIはロゴを使わず名前の文字だけ -->
       <h3 class="as-h ax-h aw-h">AIは切り替えられる部品</h3>
       <figure class="ax-fig aw-fig">
-<svg class="as-svg as-pc-svg" viewBox="0 -14 860 366" role="img" aria-label="左に会社の正本として記録の9つの箱 右にAIを選ぶダイヤル。つまみはいまClaudeを指していて ChatGPTやGeminiや次のAIに回して切り替えても 記録の箱はそのまま残る">
-<polygon points="26.1,210.0 154.3,284.0 282.5,210.0 154.3,136.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
-<polygon points="119.7,164.0 154.3,184.0 154.3,124.0 119.7,104.0" fill="#2a4170"/>
-<polygon points="154.3,184.0 189.0,164.0 189.0,104.0 154.3,124.0" fill="#1a2e52"/>
-<polygon points="119.7,104.0 154.3,124.0 189.0,104.0 154.3,84.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="79.8,187.0 114.5,207.0 114.5,167.0 79.8,147.0" fill="#2a4170"/>
-<polygon points="114.5,207.0 149.1,187.0 149.1,147.0 114.5,167.0" fill="#1a2e52"/>
-<polygon points="79.8,147.0 114.5,167.0 149.1,147.0 114.5,127.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="159.5,187.0 194.2,207.0 194.2,147.0 159.5,127.0" fill="#5b6675"/>
-<polygon points="194.2,207.0 228.8,187.0 228.8,127.0 194.2,147.0" fill="#46505c"/>
-<polygon points="159.5,127.0 194.2,147.0 228.8,127.0 194.2,107.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="40.0,210.0 74.6,230.0 74.6,210.0 40.0,190.0" fill="#2a4170"/>
-<polygon points="74.6,230.0 109.3,210.0 109.3,190.0 74.6,210.0" fill="#1a2e52"/>
-<polygon points="40.0,190.0 74.6,210.0 109.3,190.0 74.6,170.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="119.7,210.0 154.3,230.0 154.3,190.0 119.7,170.0" fill="#5b6675"/>
-<polygon points="154.3,230.0 189.0,210.0 189.0,170.0 154.3,190.0" fill="#46505c"/>
-<polygon points="119.7,170.0 154.3,190.0 189.0,170.0 154.3,150.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="199.3,210.0 234.0,230.0 234.0,170.0 199.3,150.0" fill="#c8a24a"/>
-<polygon points="234.0,230.0 268.6,210.0 268.6,150.0 234.0,170.0" fill="#a8862f"/>
-<polygon points="199.3,150.0 234.0,170.0 268.6,150.0 234.0,130.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="79.8,233.0 114.5,253.0 114.5,233.0 79.8,213.0" fill="#5b6675"/>
-<polygon points="114.5,253.0 149.1,233.0 149.1,213.0 114.5,233.0" fill="#46505c"/>
-<polygon points="79.8,213.0 114.5,233.0 149.1,213.0 114.5,193.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="159.5,233.0 194.2,253.0 194.2,213.0 159.5,193.0" fill="#c8a24a"/>
-<polygon points="194.2,253.0 228.8,233.0 228.8,193.0 194.2,213.0" fill="#a8862f"/>
-<polygon points="159.5,193.0 194.2,213.0 228.8,193.0 194.2,173.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="119.7,256.0 154.3,276.0 154.3,256.0 119.7,236.0" fill="#c8a24a"/>
-<polygon points="154.3,276.0 189.0,256.0 189.0,236.0 154.3,256.0" fill="#a8862f"/>
-<polygon points="119.7,236.0 154.3,256.0 189.0,236.0 154.3,216.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="161.0" y="18.0" class="as-cap" text-anchor="middle">会社の正本</text>
-<text x="161.0" y="42.0" class="as-cap2" text-anchor="middle">箱はそのまま残る</text>
-<path d="M288.5,210.0 H 460" class="as-cable"/>
-<circle cx="540" cy="210.0" r="82" class="as-bezel"/>
-<path d="M568.4,122.5 A 92 92 0 0 1 568.4,297.5" class="as-arc"/>
-<circle cx="588.0" cy="126.9" r="5" class="as-dot as-p1"/>
-<text x="604.0" y="106.1" class="as-lab as-p1" text-anchor="start">ChatGPT</text>
-<circle cx="630.2" cy="177.2" r="5" class="as-dot as-p2"/>
-<text x="660.3" y="173.2" class="as-lab as-p2" text-anchor="start">Claude</text>
-<circle cx="630.2" cy="242.8" r="5" class="as-dot as-p3"/>
-<text x="660.3" y="260.8" class="as-lab as-p3" text-anchor="start">Gemini</text>
-<circle cx="588.0" cy="293.1" r="5" class="as-dot as-p4"/>
-<text x="604.0" y="327.9" class="as-lab as-p4" text-anchor="start">次のAI</text>
-<g class="as-knob">
-<circle cx="540" cy="210.0" r="82" fill="none"/>
-<circle cx="540" cy="210.0" r="60" class="as-knob-body"/>
-<rect x="536.5" y="158.0" width="7" height="52.0" rx="3.5" class="as-pointer"/>
-<polygon points="540.0,131.0 531.0,149.0 549.0,149.0" class="as-tip"/>
-<circle cx="540" cy="210.0" r="13.2" class="as-knob-cap"/>
+<svg class="as-svg as-pc-svg" viewBox="0 10 860 330" role="img" aria-label="左に会社の正本として記録の9つの箱 つぎにAIを選ぶダイヤル つぎにマットの小人がハンドルを回す機械 そこから書類（見積書 設計図 議事録 お客さまへの返事）が1枚ずつ出てくる図。つまみはいまClaudeを指していて ChatGPTやGeminiや次のAIに回して切り替えても 同じ正本から同じ書類が出続ける">
+<style>.as-knob-pc{transform:rotate(-22deg)}@keyframes as-turn-pc{0%,20%{transform:rotate(-22deg)}25%,45%{transform:rotate(22deg)}50%,70%{transform:rotate(66deg)}75%,95%{transform:rotate(-66deg)}100%{transform:rotate(-22deg)}}@keyframes as-out0-pc{0%,8%{opacity:0;transform:translate(-26px,80px) scale(.3)}10%{opacity:1}16%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}@keyframes as-out1-pc{0%,26%{opacity:0;transform:translate(-26px,26px) scale(.3)}28%{opacity:1}34%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}@keyframes as-out2-pc{0%,44%{opacity:0;transform:translate(-26px,-26px) scale(.3)}46%{opacity:1}52%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}@keyframes as-out3-pc{0%,62%{opacity:0;transform:translate(-26px,-80px) scale(.3)}64%{opacity:1}70%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}@media (prefers-reduced-motion:no-preference){.as-knob-pc{animation:as-turn-pc 16s ease-in-out infinite}.as-pp0-pc{animation:as-out0-pc 8s cubic-bezier(.2,.7,.3,1) infinite}.as-pp1-pc{animation:as-out1-pc 8s cubic-bezier(.2,.7,.3,1) infinite}.as-pp2-pc{animation:as-out2-pc 8s cubic-bezier(.2,.7,.3,1) infinite}.as-pp3-pc{animation:as-out3-pc 8s cubic-bezier(.2,.7,.3,1) infinite}}</style>
+<polygon points="1.9,210.0 105.8,270.0 209.7,210.0 105.8,150.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
+<polygon points="78.1,173.0 105.8,189.0 105.8,141.0 78.1,125.0" fill="#2a4170"/>
+<polygon points="105.8,189.0 133.5,173.0 133.5,125.0 105.8,141.0" fill="#1a2e52"/>
+<polygon points="78.1,125.0 105.8,141.0 133.5,125.0 105.8,109.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="46.0,191.5 73.8,207.5 73.8,175.5 46.0,159.5" fill="#2a4170"/>
+<polygon points="73.8,207.5 101.5,191.5 101.5,159.5 73.8,175.5" fill="#1a2e52"/>
+<polygon points="46.0,159.5 73.8,175.5 101.5,159.5 73.8,143.5" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110.1,191.5 137.8,207.5 137.8,159.5 110.1,143.5" fill="#5b6675"/>
+<polygon points="137.8,207.5 165.6,191.5 165.6,143.5 137.8,159.5" fill="#46505c"/>
+<polygon points="110.1,143.5 137.8,159.5 165.6,143.5 137.8,127.5" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="14.0,210.0 41.7,226.0 41.7,210.0 14.0,194.0" fill="#2a4170"/>
+<polygon points="41.7,226.0 69.4,210.0 69.4,194.0 41.7,210.0" fill="#1a2e52"/>
+<polygon points="14.0,194.0 41.7,210.0 69.4,194.0 41.7,178.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="78.1,210.0 105.8,226.0 105.8,194.0 78.1,178.0" fill="#5b6675"/>
+<polygon points="105.8,226.0 133.5,210.0 133.5,178.0 105.8,194.0" fill="#46505c"/>
+<polygon points="78.1,178.0 105.8,194.0 133.5,178.0 105.8,162.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="142.2,210.0 169.9,226.0 169.9,178.0 142.2,162.0" fill="#c8a24a"/>
+<polygon points="169.9,226.0 197.6,210.0 197.6,162.0 169.9,178.0" fill="#a8862f"/>
+<polygon points="142.2,162.0 169.9,178.0 197.6,162.0 169.9,146.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="46.0,228.5 73.8,244.5 73.8,228.5 46.0,212.5" fill="#5b6675"/>
+<polygon points="73.8,244.5 101.5,228.5 101.5,212.5 73.8,228.5" fill="#46505c"/>
+<polygon points="46.0,212.5 73.8,228.5 101.5,212.5 73.8,196.5" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110.1,228.5 137.8,244.5 137.8,212.5 110.1,196.5" fill="#c8a24a"/>
+<polygon points="137.8,244.5 165.6,228.5 165.6,196.5 137.8,212.5" fill="#a8862f"/>
+<polygon points="110.1,196.5 137.8,212.5 165.6,196.5 137.8,180.5" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="78.1,247.0 105.8,263.0 105.8,247.0 78.1,231.0" fill="#c8a24a"/>
+<polygon points="105.8,263.0 133.5,247.0 133.5,231.0 105.8,247.0" fill="#a8862f"/>
+<polygon points="78.1,231.0 105.8,247.0 133.5,231.0 105.8,215.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M215.7,210 H 304" class="as-cable"/>
+<path d="M215.7,210 H 304" class="as-flow"/>
+<circle cx="368" cy="210" r="62" class="as-bezel"/>
+<path d="M299.1,197.8 A 70 70 0 0 1 436.9,197.8" class="as-arc"/>
+<circle cx="300.4" cy="179.9" r="5" class="as-dot as-p1"/>
+<text x="265.7" y="171.4" class="as-lab as-p1" text-anchor="end">ChatGPT</text>
+<circle cx="340.3" cy="141.4" r="5" class="as-dot as-p2"/>
+<text x="326.0" y="113.2" class="as-lab as-p2" text-anchor="middle">Claude</text>
+<circle cx="395.7" cy="141.4" r="5" class="as-dot as-p3"/>
+<text x="410.0" y="113.2" class="as-lab as-p3" text-anchor="middle">Gemini</text>
+<circle cx="435.6" cy="179.9" r="5" class="as-dot as-p4"/>
+<text x="470.3" y="171.4" class="as-lab as-p4" text-anchor="start">次のAI</text>
+<g class="as-knob as-knob-pc">
+<circle cx="368" cy="210" r="62" fill="none"/>
+<circle cx="368" cy="210" r="44" class="as-knob-body"/>
+<rect x="364.5" y="174.0" width="7" height="36.0" rx="3.5" class="as-pointer"/>
+<polygon points="368.0,151.0 359.0,165.0 377.0,165.0" class="as-tip"/>
+<circle cx="368" cy="210" r="9.7" class="as-knob-cap"/>
 </g>
-<text x="610.0" y="18.0" class="as-cap" text-anchor="middle">AI</text>
-<text x="610.0" y="42.0" class="as-cap2" text-anchor="middle">つまみを回して切り替える</text>
+<path d="M432,210 H 448 V 132 H 584.0 V 158.0" class="as-cable"/>
+<path d="M432,210 H 448 V 132 H 584.0 V 158.0" class="as-flow"/>
+<image class="as-matt" href="/assets/brain/ill/mini-matt.webp" x="452.0" y="162.0" width="53.8" height="160.0"/>
+<rect x="528.0" y="158.0" width="112.0" height="104.0" rx="14" class="as-mc"/>
+<rect x="540.0" y="170.0" width="88.0" height="35.4" rx="7" class="as-mc-win"/>
+<rect x="548.0" y="184.7" width="18.7" height="6" rx="3" class="as-mc-led as-led0"/>
+<rect x="574.7" y="184.7" width="18.7" height="6" rx="3" class="as-mc-led as-led1"/>
+<rect x="601.3" y="184.7" width="18.7" height="6" rx="3" class="as-mc-led as-led2"/>
+<g class="as-crank">
+<circle cx="528.0" cy="226.6" r="36.0" fill="none"/>
+<rect x="524.0" y="200.6" width="8" height="26.0" rx="4" class="as-arm"/>
+<circle cx="528.0" cy="200.6" r="8" class="as-grip"/>
+</g>
+<circle cx="528.0" cy="226.6" r="8" class="as-hub"/>
+<rect x="634.0" y="172.0" width="8.0" height="76.0" rx="3" class="as-slot"/>
+<g class="as-paper as-pp0-pc">
+<path d="M668.0,108.5 H 838.0 L 852.0,122.5 V 152.5 H 668.0 Z" class="as-sheet"/>
+<path d="M838.0,108.5 V 122.5 H 852.0" class="as-sheet-fold"/>
+<rect x="684.0" y="120.5" width="4" height="20" rx="2" class="as-sheet-mark"/>
+<text x="698.0" y="136.6" class="as-job-name" text-anchor="start">見積書</text>
+</g>
+<g class="as-paper as-pp1-pc">
+<path d="M668.0,161.5 H 838.0 L 852.0,175.5 V 205.5 H 668.0 Z" class="as-sheet"/>
+<path d="M838.0,161.5 V 175.5 H 852.0" class="as-sheet-fold"/>
+<rect x="684.0" y="173.5" width="4" height="20" rx="2" class="as-sheet-mark"/>
+<text x="698.0" y="189.6" class="as-job-name" text-anchor="start">設計図</text>
+</g>
+<g class="as-paper as-pp2-pc">
+<path d="M668.0,214.5 H 838.0 L 852.0,228.5 V 258.5 H 668.0 Z" class="as-sheet"/>
+<path d="M838.0,214.5 V 228.5 H 852.0" class="as-sheet-fold"/>
+<rect x="684.0" y="226.5" width="4" height="20" rx="2" class="as-sheet-mark"/>
+<text x="698.0" y="242.6" class="as-job-name" text-anchor="start">議事録</text>
+</g>
+<g class="as-paper as-pp3-pc">
+<path d="M668.0,267.5 H 838.0 L 852.0,281.5 V 311.5 H 668.0 Z" class="as-sheet"/>
+<path d="M838.0,267.5 V 281.5 H 852.0" class="as-sheet-fold"/>
+<rect x="684.0" y="279.5" width="4" height="20" rx="2" class="as-sheet-mark"/>
+<text x="698.0" y="295.6" class="as-job-name" text-anchor="start">お客さまへの返事</text>
+</g>
+<text x="105.8" y="36.0" class="as-cap" text-anchor="middle">会社の正本</text>
+<text x="105.8" y="60.0" class="as-cap2" text-anchor="middle">箱はそのまま残る</text>
+<text x="368.0" y="36.0" class="as-cap" text-anchor="middle">AI</text>
+<text x="368.0" y="60.0" class="as-cap2" text-anchor="middle">つまみで選ぶ</text>
+<text x="564.0" y="36.0" class="as-cap" text-anchor="middle">ハンドル</text>
+<text x="564.0" y="60.0" class="as-cap2" text-anchor="middle">マットが回す</text>
+<text x="760.0" y="36.0" class="as-cap" text-anchor="middle">出てくる書類</text>
+<text x="760.0" y="60.0" class="as-cap2" text-anchor="middle">どのAIでも同じ正本から</text>
 </svg>
-<svg class="as-svg as-sp-svg" viewBox="0 2 600 342" role="img" aria-label="左に会社の正本として記録の9つの箱 右にAIを選ぶダイヤル。つまみはいまClaudeを指していて ChatGPTやGeminiや次のAIに回して切り替えても 記録の箱はそのまま残る">
-<polygon points="0.1,220.0 128.3,294.0 256.5,220.0 128.3,146.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
-<polygon points="93.7,174.0 128.3,194.0 128.3,134.0 93.7,114.0" fill="#2a4170"/>
-<polygon points="128.3,194.0 163.0,174.0 163.0,114.0 128.3,134.0" fill="#1a2e52"/>
-<polygon points="93.7,114.0 128.3,134.0 163.0,114.0 128.3,94.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="53.8,197.0 88.5,217.0 88.5,177.0 53.8,157.0" fill="#2a4170"/>
-<polygon points="88.5,217.0 123.1,197.0 123.1,157.0 88.5,177.0" fill="#1a2e52"/>
-<polygon points="53.8,157.0 88.5,177.0 123.1,157.0 88.5,137.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="133.5,197.0 168.2,217.0 168.2,157.0 133.5,137.0" fill="#5b6675"/>
-<polygon points="168.2,217.0 202.8,197.0 202.8,137.0 168.2,157.0" fill="#46505c"/>
-<polygon points="133.5,137.0 168.2,157.0 202.8,137.0 168.2,117.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="14.0,220.0 48.6,240.0 48.6,220.0 14.0,200.0" fill="#2a4170"/>
-<polygon points="48.6,240.0 83.3,220.0 83.3,200.0 48.6,220.0" fill="#1a2e52"/>
-<polygon points="14.0,200.0 48.6,220.0 83.3,200.0 48.6,180.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="93.7,220.0 128.3,240.0 128.3,200.0 93.7,180.0" fill="#5b6675"/>
-<polygon points="128.3,240.0 163.0,220.0 163.0,180.0 128.3,200.0" fill="#46505c"/>
-<polygon points="93.7,180.0 128.3,200.0 163.0,180.0 128.3,160.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="173.3,220.0 208.0,240.0 208.0,180.0 173.3,160.0" fill="#c8a24a"/>
-<polygon points="208.0,240.0 242.6,220.0 242.6,160.0 208.0,180.0" fill="#a8862f"/>
-<polygon points="173.3,160.0 208.0,180.0 242.6,160.0 208.0,140.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="53.8,243.0 88.5,263.0 88.5,243.0 53.8,223.0" fill="#5b6675"/>
-<polygon points="88.5,263.0 123.1,243.0 123.1,223.0 88.5,243.0" fill="#46505c"/>
-<polygon points="53.8,223.0 88.5,243.0 123.1,223.0 88.5,203.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="133.5,243.0 168.2,263.0 168.2,223.0 133.5,203.0" fill="#c8a24a"/>
-<polygon points="168.2,263.0 202.8,243.0 202.8,203.0 168.2,223.0" fill="#a8862f"/>
-<polygon points="133.5,203.0 168.2,223.0 202.8,203.0 168.2,183.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="93.7,266.0 128.3,286.0 128.3,266.0 93.7,246.0" fill="#c8a24a"/>
-<polygon points="128.3,286.0 163.0,266.0 163.0,246.0 128.3,266.0" fill="#a8862f"/>
-<polygon points="93.7,246.0 128.3,266.0 163.0,246.0 128.3,226.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="135.0" y="40.0" class="as-cap" text-anchor="middle">会社の正本</text>
-<text x="135.0" y="72.0" class="as-cap2" text-anchor="middle">箱はそのまま残る</text>
-<path d="M262.5,220.0 H 304" class="as-cable"/>
-<circle cx="372" cy="220.0" r="70" class="as-bezel"/>
-<path d="M396.1,145.8 A 78 78 0 0 1 396.1,294.2" class="as-arc"/>
-<circle cx="413.0" cy="149.0" r="6" class="as-dot as-p1"/>
-<text x="424.0" y="138.9" class="as-lab as-p1" text-anchor="start">ChatGPT</text>
-<circle cx="449.1" cy="192.0" r="6" class="as-dot as-p2"/>
-<text x="469.7" y="193.4" class="as-lab as-p2" text-anchor="start">Claude</text>
-<circle cx="449.1" cy="248.0" r="6" class="as-dot as-p3"/>
-<text x="469.7" y="264.6" class="as-lab as-p3" text-anchor="start">Gemini</text>
-<circle cx="413.0" cy="291.0" r="6" class="as-dot as-p4"/>
-<text x="424.0" y="319.1" class="as-lab as-p4" text-anchor="start">次のAI</text>
-<g class="as-knob">
-<circle cx="372" cy="220.0" r="70" fill="none"/>
-<circle cx="372" cy="220.0" r="50" class="as-knob-body"/>
-<rect x="368.5" y="178.0" width="7" height="42.0" rx="3.5" class="as-pointer"/>
-<polygon points="372.0,153.0 363.0,169.0 381.0,169.0" class="as-tip"/>
-<circle cx="372" cy="220.0" r="11.0" class="as-knob-cap"/>
+<svg class="as-svg as-sp-svg" viewBox="0 0 600 1022" role="img" aria-label="左に会社の正本として記録の9つの箱 つぎにAIを選ぶダイヤル つぎにマットの小人がハンドルを回す機械 そこから書類（見積書 設計図 議事録 お客さまへの返事）が1枚ずつ出てくる図。つまみはいまClaudeを指していて ChatGPTやGeminiや次のAIに回して切り替えても 同じ正本から同じ書類が出続ける">
+<style>.as-knob-sp{transform:rotate(72deg)}@keyframes as-turn-sp{0%,20%{transform:rotate(72deg)}25%,45%{transform:rotate(108deg)}50%,70%{transform:rotate(146deg)}75%,95%{transform:rotate(34deg)}100%{transform:rotate(72deg)}}@keyframes as-out0-sp{0%,8%{opacity:0;transform:translate(258px,-92px) scale(.3)}10%{opacity:1}16%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}@keyframes as-out1-sp{0%,26%{opacity:0;transform:translate(-9px,-92px) scale(.3)}28%{opacity:1}34%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}@keyframes as-out2-sp{0%,44%{opacity:0;transform:translate(258px,-176px) scale(.3)}46%{opacity:1}52%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}@keyframes as-out3-sp{0%,62%{opacity:0;transform:translate(-9px,-176px) scale(.3)}64%{opacity:1}70%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}@media (prefers-reduced-motion:no-preference){.as-knob-sp{animation:as-turn-sp 16s ease-in-out infinite}.as-pp0-sp{animation:as-out0-sp 8s cubic-bezier(.2,.7,.3,1) infinite}.as-pp1-sp{animation:as-out1-sp 8s cubic-bezier(.2,.7,.3,1) infinite}.as-pp2-sp{animation:as-out2-sp 8s cubic-bezier(.2,.7,.3,1) infinite}.as-pp3-sp{animation:as-out3-sp 8s cubic-bezier(.2,.7,.3,1) infinite}}</style>
+<text x="300.0" y="40.0" class="as-cap" text-anchor="middle">会社の正本</text>
+<text x="300.0" y="72.0" class="as-cap2" text-anchor="middle">箱はそのまま残る</text>
+<polygon points="161.4,238.0 300.0,318.0 438.6,238.0 300.0,158.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
+<polygon points="261.9,188.0 300.0,210.0 300.0,144.0 261.9,122.0" fill="#2a4170"/>
+<polygon points="300.0,210.0 338.1,188.0 338.1,122.0 300.0,144.0" fill="#1a2e52"/>
+<polygon points="261.9,122.0 300.0,144.0 338.1,122.0 300.0,100.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="218.6,213.0 256.7,235.0 256.7,191.0 218.6,169.0" fill="#2a4170"/>
+<polygon points="256.7,235.0 294.8,213.0 294.8,169.0 256.7,191.0" fill="#1a2e52"/>
+<polygon points="218.6,169.0 256.7,191.0 294.8,169.0 256.7,147.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="305.2,213.0 343.3,235.0 343.3,169.0 305.2,147.0" fill="#5b6675"/>
+<polygon points="343.3,235.0 381.4,213.0 381.4,147.0 343.3,169.0" fill="#46505c"/>
+<polygon points="305.2,147.0 343.3,169.0 381.4,147.0 343.3,125.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="175.3,238.0 213.4,260.0 213.4,238.0 175.3,216.0" fill="#2a4170"/>
+<polygon points="213.4,260.0 251.5,238.0 251.5,216.0 213.4,238.0" fill="#1a2e52"/>
+<polygon points="175.3,216.0 213.4,238.0 251.5,216.0 213.4,194.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="261.9,238.0 300.0,260.0 300.0,216.0 261.9,194.0" fill="#5b6675"/>
+<polygon points="300.0,260.0 338.1,238.0 338.1,194.0 300.0,216.0" fill="#46505c"/>
+<polygon points="261.9,194.0 300.0,216.0 338.1,194.0 300.0,172.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="348.5,238.0 386.6,260.0 386.6,194.0 348.5,172.0" fill="#c8a24a"/>
+<polygon points="386.6,260.0 424.7,238.0 424.7,172.0 386.6,194.0" fill="#a8862f"/>
+<polygon points="348.5,172.0 386.6,194.0 424.7,172.0 386.6,150.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="218.6,263.0 256.7,285.0 256.7,263.0 218.6,241.0" fill="#5b6675"/>
+<polygon points="256.7,285.0 294.8,263.0 294.8,241.0 256.7,263.0" fill="#46505c"/>
+<polygon points="218.6,241.0 256.7,263.0 294.8,241.0 256.7,219.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="305.2,263.0 343.3,285.0 343.3,241.0 305.2,219.0" fill="#c8a24a"/>
+<polygon points="343.3,285.0 381.4,263.0 381.4,219.0 343.3,241.0" fill="#a8862f"/>
+<polygon points="305.2,219.0 343.3,241.0 381.4,219.0 343.3,197.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="261.9,288.0 300.0,310.0 300.0,288.0 261.9,266.0" fill="#c8a24a"/>
+<polygon points="300.0,310.0 338.1,288.0 338.1,266.0 300.0,288.0" fill="#a8862f"/>
+<polygon points="261.9,266.0 300.0,288.0 338.1,266.0 300.0,244.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M300.0,322.0 V 344 H 232 V 398" class="as-cable"/>
+<path d="M300.0,322.0 V 344 H 232 V 398" class="as-flow"/>
+<circle cx="232" cy="466" r="66" class="as-bezel"/>
+<path d="M262.1,398.4 A 74 74 0 0 1 262.1,533.6" class="as-arc"/>
+<circle cx="275.6" cy="401.3" r="6" class="as-dot as-p1"/>
+<text x="289.0" y="390.4" class="as-lab as-p1" text-anchor="start">ChatGPT</text>
+<circle cx="306.2" cy="441.9" r="6" class="as-dot as-p2"/>
+<text x="329.0" y="443.5" class="as-lab as-p2" text-anchor="start">Claude</text>
+<circle cx="306.2" cy="490.1" r="6" class="as-dot as-p3"/>
+<text x="329.0" y="506.5" class="as-lab as-p3" text-anchor="start">Gemini</text>
+<circle cx="275.6" cy="530.7" r="6" class="as-dot as-p4"/>
+<text x="289.0" y="559.6" class="as-lab as-p4" text-anchor="start">次のAI</text>
+<g class="as-knob as-knob-sp">
+<circle cx="232" cy="466" r="66" fill="none"/>
+<circle cx="232" cy="466" r="46" class="as-knob-body"/>
+<rect x="228.5" y="428.0" width="7" height="38.0" rx="3.5" class="as-pointer"/>
+<polygon points="232.0,403.0 223.0,419.0 241.0,419.0" class="as-tip"/>
+<circle cx="232" cy="466" r="10.1" class="as-knob-cap"/>
 </g>
-<text x="432.0" y="40.0" class="as-cap" text-anchor="middle">AI</text>
-<text x="432.0" y="72.0" class="as-cap2" text-anchor="middle">つまみを回して切り替える</text>
+<text x="76.0" y="444.0" class="as-cap" text-anchor="middle">AI</text>
+<text x="76.0" y="480.0" class="as-cap2" text-anchor="middle">つまみで</text>
+<text x="76.0" y="510.0" class="as-cap2" text-anchor="middle">選ぶ</text>
+<path d="M232,534 V 560 H 300 V 590" class="as-cable"/>
+<path d="M232,534 V 560 H 300 V 590" class="as-flow"/>
+<image class="as-matt" href="/assets/brain/ill/mini-matt.webp" x="136.0" y="552.0" width="59.2" height="176.0"/>
+<rect x="224.0" y="590.0" width="152.0" height="112.0" rx="14" class="as-mc"/>
+<rect x="236.0" y="602.0" width="128.0" height="38.1" rx="7" class="as-mc-win"/>
+<rect x="244.0" y="618.0" width="32.0" height="6" rx="3" class="as-mc-led as-led0"/>
+<rect x="284.0" y="618.0" width="32.0" height="6" rx="3" class="as-mc-led as-led1"/>
+<rect x="324.0" y="618.0" width="32.0" height="6" rx="3" class="as-mc-led as-led2"/>
+<g class="as-crank">
+<circle cx="224.0" cy="663.9" r="40.0" fill="none"/>
+<rect x="220.0" y="633.9" width="8" height="30.0" rx="4" class="as-arm"/>
+<circle cx="224.0" cy="633.9" r="9" class="as-grip"/>
+</g>
+<circle cx="224.0" cy="663.9" r="8" class="as-hub"/>
+<rect x="240.0" y="696.0" width="120.0" height="8.0" rx="3" class="as-slot"/>
+<text x="398.0" y="640.0" class="as-cap" text-anchor="start">ハンドル</text>
+<text x="398.0" y="674.0" class="as-cap2" text-anchor="start">マットが回す</text>
+<g class="as-paper as-pp0-sp">
+<path d="M20.0,760.0 H 272.0 L 290.0,778.0 V 828.0 H 20.0 Z" class="as-sheet"/>
+<path d="M272.0,760.0 V 778.0 H 290.0" class="as-sheet-fold"/>
+<rect x="42.0" y="781.0" width="5" height="26" rx="2" class="as-sheet-mark"/>
+<text x="60.0" y="802.6" class="as-job-name" text-anchor="start">見積書</text>
+</g>
+<g class="as-paper as-pp1-sp">
+<path d="M310.0,760.0 H 562.0 L 580.0,778.0 V 828.0 H 310.0 Z" class="as-sheet"/>
+<path d="M562.0,760.0 V 778.0 H 580.0" class="as-sheet-fold"/>
+<rect x="332.0" y="781.0" width="5" height="26" rx="2" class="as-sheet-mark"/>
+<text x="350.0" y="802.6" class="as-job-name" text-anchor="start">設計図</text>
+</g>
+<g class="as-paper as-pp2-sp">
+<path d="M20.0,844.0 H 272.0 L 290.0,862.0 V 912.0 H 20.0 Z" class="as-sheet"/>
+<path d="M272.0,844.0 V 862.0 H 290.0" class="as-sheet-fold"/>
+<rect x="42.0" y="865.0" width="5" height="26" rx="2" class="as-sheet-mark"/>
+<text x="60.0" y="886.6" class="as-job-name" text-anchor="start">議事録</text>
+</g>
+<g class="as-paper as-pp3-sp">
+<path d="M310.0,844.0 H 562.0 L 580.0,862.0 V 912.0 H 310.0 Z" class="as-sheet"/>
+<path d="M562.0,844.0 V 862.0 H 580.0" class="as-sheet-fold"/>
+<rect x="332.0" y="865.0" width="5" height="26" rx="2" class="as-sheet-mark"/>
+<text x="350.0" y="886.6" class="as-job-name" text-anchor="start">お客さまへの返事</text>
+</g>
+<text x="300.0" y="960.0" class="as-cap" text-anchor="middle">出てくる書類</text>
+<text x="300.0" y="992.0" class="as-cap2" text-anchor="middle">どのAIでも同じ正本から</text>
 </svg>
       </figure>
       <!-- /fig:aiswap -->
