@@ -437,6 +437,59 @@
 .pd-more a{color:var(--accent)}
 @media(max-width:640px){.pds{grid-template-columns:1fr;gap:12px}.pd{display:grid;grid-template-columns:42% 1fr;align-items:center}.pd-shot{border-bottom:0;border-right:1px solid var(--border);height:100%;aspect-ratio:auto;min-height:104px}.pd-body{padding:10px 12px}.pd-h{flex-wrap:wrap;gap:4px 8px}.pd-h b{font-size:1rem}.pd-st{font-size:.75rem;padding:1px 8px}.pd-d{font-size:.8125rem;line-height:1.6;margin-top:4px}}
 #products{padding:64px 0}#products .section-head{margin-bottom:28px}#products .pd-shot{aspect-ratio:2/1}#products .pd-body{padding:12px 16px 14px}#products .pd-d{font-size:.875rem;line-height:1.6;margin-top:6px}#products .pd-more{margin-top:20px}@media(max-width:640px){#products{padding:48px 0}#products .pds{gap:10px}#products .pd{grid-template-columns:34% 1fr}#products .pd-shot{min-height:0;aspect-ratio:auto}#products .pd-body{padding:8px 12px}#products .pd-d{font-size:.75rem;line-height:1.55}#products .pd-d .nb{white-space:normal;display:inline}}
+/* 2つの軸で整理する（2026-12-15）：立体図＋2人の一言。スマホは図の文字を消して9つの箱の一覧で読む */
+.axes{max-width:1040px;margin:72px auto 0}
+.ax-h{margin-bottom:8px}
+.ax-lead{text-align:center;font-size:.9375rem;line-height:1.8;color:var(--text-2);margin:0 0 8px}
+.ax-lead .nb+.nb{margin-left:.75em}
+.ax-fig{margin:0 auto;max-width:960px}
+.ax-svg{display:block;width:100%;height:auto}
+.ax-code{font-size:14px;font-weight:700;text-anchor:middle}
+.ax-item{font-size:13px;text-anchor:middle}
+.ax-lab{font-size:17px;font-weight:700;fill:var(--text)}
+.ax-sub{font-size:13px;fill:var(--text-3)}
+.ax-cap{font-size:14px;font-weight:700;fill:var(--text-2)}
+.ax-cap2{font-size:13px;fill:var(--text-3)}
+.ax-grid{stroke:rgba(22,32,44,.12);stroke-width:1}
+.ax-arrow{stroke:var(--text-2);stroke-width:1.5}
+.ax-sp{display:none;list-style:none;margin:0;padding:0}
+.ax-talk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;max-width:880px;margin:16px auto 0}
+.ax-say{margin:0;display:flex;align-items:flex-start;gap:14px}
+.ax-face{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ax-face img{width:64px;height:64px;border-radius:50%;border:1px solid var(--border);background:#fff;display:block}
+.ax-face small{font-size:.75rem;color:var(--text-3);line-height:1}
+.ax-say p{position:relative;margin:6px 0 0;background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ax-say p::before{content:"";position:absolute;left:-7px;top:20px;width:12px;height:12px;background:#fff;border-left:1px solid var(--border);border-bottom:1px solid var(--border);transform:rotate(45deg)}
+.ax-say b{font-size:1rem;line-height:1.6;color:var(--text)}
+.ax-say span{font-size:.875rem;line-height:1.7;color:var(--text-2)}
+@media(max-width:640px){
+  .axes{margin-top:48px}
+  .ax-lead{font-size:.875rem}
+  .ax-fig{max-width:420px;margin:4px auto 0}
+  .ax-svg text,.ax-svg image,.ax-svg .ax-arrow,.ax-svg polygon.ax-tip{display:none}
+  .ax-svg{margin:0 0 -4%}
+  .ax-sp{display:grid;gap:8px;margin-top:8px}
+  .ax-sp li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:stretch}
+  .ax-r{margin:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+  .ax-r b{font-size:.9375rem;line-height:1.3;color:var(--text)}
+  .ax-r span{font-size:.75rem;line-height:1.4;color:var(--text-3)}
+  .ax-lv{display:block;width:10px;margin-top:4px;background:var(--text-3);border-radius:1px}
+  .ax-lv.l1{height:6px}.ax-lv.l2{height:12px}.ax-lv.l3{height:18px}
+  .ax-cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .ax-c{background:#fff;border:1px solid var(--border);border-top:4px solid;border-radius:6px;padding:6px 6px 8px;font-size:.75rem;line-height:1.5;color:var(--text);word-break:auto-phrase}
+  .ax-c i{display:block;font-style:normal;font-weight:700;font-size:.75rem}
+  .ax-c.a{border-top-color:#1a2e52}.ax-c.a i{color:#1a2e52}
+  .ax-c.b{border-top-color:#46505c}.ax-c.b i{color:#46505c}
+  .ax-c.c{border-top-color:#c8a24a}.ax-c.c i{color:#8a6a1e}
+  .ax-hd .ax-c{background:transparent;border:0;border-top:4px solid;border-radius:0;padding:4px 0 0;font-weight:700;font-size:.875rem}
+  .ax-hd .ax-c.a{border-top-color:#1a2e52}.ax-hd .ax-c.b{border-top-color:#46505c}.ax-hd .ax-c.c{border-top-color:#c8a24a}
+  .ax-hd .ax-c i{display:inline;margin-right:4px;font-size:.875rem}
+  .ax-talk{grid-template-columns:1fr;gap:12px;margin-top:20px}
+  .ax-face img{width:52px;height:52px}
+  .ax-say p{padding:12px 14px}
+  .ax-say b{font-size:.9375rem}
+  .ax-say span{font-size:.8125rem}
+}
 /* 知識の置き場所：見出し→絵→2行 */
 .own2{max-width:1040px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:stretch}
 .o2{margin:0;background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px 26px;display:flex;flex-direction:column}
@@ -750,6 +803,116 @@
     </div>
     <p class="fg-statement reveal"><span class="nb">記憶は、人とAIのもの。</span><span class="nb">記録は、<em>会社の資産</em>。</span></p>
     <!-- /fig -->
+    <!-- fig:axes（2026-12-15 本人「2つの軸で整理するのをデザインテイスト整えて マットと俺のアイコンを使ってウェブサイトに載せる」「トップページに入れる」）
+         図は scripts/fig_two_axes.py で作る。スマホは図の文字を消し、下の9つの箱の一覧で読む -->
+    <div class="axes reveal" id="axes">
+      <h3 class="as-h ax-h">会社の記録は2つの軸で整理する</h3>
+      <p class="ax-lead"><span class="nb">だれが見るか × 何の情報か</span> <span class="nb">1つの情報は9つの箱のどれか1つに入る</span></p>
+      <figure class="ax-fig">
+<svg class="ax-svg" viewBox="0 0 1000 680" role="img" aria-label="だれが見るか（全社・部署・個人）と何の情報か（自社・相手・一般）の9つの箱。箱の高さは見る人の広さ">
+<polygon points="205.0,400.0 599.9,628.0 994.8,400.0 599.9,172.0" fill="#ffffff" stroke="rgba(22,32,44,.22)" stroke-width="1"/>
+<line x1="340.9" y1="478.5" x2="735.8" y2="250.5" class="ax-grid"/>
+<line x1="340.9" y1="321.5" x2="735.8" y2="549.5" class="ax-grid"/>
+<line x1="463.9" y1="549.5" x2="858.8" y2="321.5" class="ax-grid"/>
+<line x1="463.9" y1="250.5" x2="858.8" y2="478.5" class="ax-grid"/>
+<g class="ax-box">
+<polygon points="496.0,258.0 599.9,318.0 599.9,132.0 496.0,72.0" fill="#2a4170"/>
+<polygon points="599.9,318.0 703.8,258.0 703.8,72.0 599.9,132.0" fill="#1a2e52"/>
+<polygon points="496.0,72.0 599.9,132.0 703.8,72.0 599.9,12.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="599.9" y="66.0" class="ax-code" fill="#1a2e52">X×A</text>
+<text x="599.9" y="87.0" class="ax-item" fill="#1a2e52">会社案内・就業規則</text>
+</g>
+<g class="ax-box">
+<polygon points="373.0,329.0 476.9,389.0 476.9,265.0 373.0,205.0" fill="#2a4170"/>
+<polygon points="476.9,389.0 580.8,329.0 580.8,205.0 476.9,265.0" fill="#1a2e52"/>
+<polygon points="373.0,205.0 476.9,265.0 580.8,205.0 476.9,145.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="476.9" y="199.0" class="ax-code" fill="#1a2e52">Y×A</text>
+<text x="476.9" y="220.0" class="ax-item" fill="#1a2e52">売上・決まったこと</text>
+</g>
+<g class="ax-box">
+<polygon points="618.9,329.0 722.8,389.0 722.8,203.0 618.9,143.0" fill="#5b6675"/>
+<polygon points="722.8,389.0 826.8,329.0 826.8,143.0 722.8,203.0" fill="#46505c"/>
+<polygon points="618.9,143.0 722.8,203.0 826.8,143.0 722.8,83.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="722.8" y="137.0" class="ax-code" fill="#2c343e">X×B</text>
+<text x="722.8" y="158.0" class="ax-item" fill="#2c343e">取引先の住所・業種</text>
+</g>
+<g class="ax-box">
+<polygon points="250.0,400.0 353.9,460.0 353.9,398.0 250.0,338.0" fill="#2a4170"/>
+<polygon points="353.9,460.0 457.8,400.0 457.8,338.0 353.9,398.0" fill="#1a2e52"/>
+<polygon points="250.0,338.0 353.9,398.0 457.8,338.0 353.9,278.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="353.9" y="332.0" class="ax-code" fill="#1a2e52">Z×A</text>
+<text x="353.9" y="353.0" class="ax-item" fill="#1a2e52">働き方・頼み方の好み</text>
+</g>
+<g class="ax-box">
+<polygon points="496.0,400.0 599.9,460.0 599.9,336.0 496.0,276.0" fill="#5b6675"/>
+<polygon points="599.9,460.0 703.8,400.0 703.8,276.0 599.9,336.0" fill="#46505c"/>
+<polygon points="496.0,276.0 599.9,336.0 703.8,276.0 599.9,216.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="599.9" y="270.0" class="ax-code" fill="#2c343e">Y×B</text>
+<text x="599.9" y="291.0" class="ax-item" fill="#2c343e">単価・取引の状態</text>
+</g>
+<g class="ax-box">
+<polygon points="741.9,400.0 845.8,460.0 845.8,274.0 741.9,214.0" fill="#c8a24a"/>
+<polygon points="845.8,460.0 949.7,400.0 949.7,214.0 845.8,274.0" fill="#a8862f"/>
+<polygon points="741.9,214.0 845.8,274.0 949.7,214.0 845.8,154.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="845.8" y="208.0" class="ax-code" fill="#6f5412">X×C</text>
+<text x="845.8" y="229.0" class="ax-item" fill="#6f5412">業界の動き・補助金</text>
+</g>
+<g class="ax-box">
+<polygon points="373.0,471.0 476.9,531.0 476.9,469.0 373.0,409.0" fill="#5b6675"/>
+<polygon points="476.9,531.0 580.8,471.0 580.8,409.0 476.9,469.0" fill="#46505c"/>
+<polygon points="373.0,409.0 476.9,469.0 580.8,409.0 476.9,349.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="476.9" y="403.0" class="ax-code" fill="#2c343e">Z×B</text>
+<text x="476.9" y="424.0" class="ax-item" fill="#2c343e">担当先のメモ</text>
+</g>
+<g class="ax-box">
+<polygon points="618.9,471.0 722.8,531.0 722.8,407.0 618.9,347.0" fill="#c8a24a"/>
+<polygon points="722.8,531.0 826.8,471.0 826.8,347.0 722.8,407.0" fill="#a8862f"/>
+<polygon points="618.9,347.0 722.8,407.0 826.8,347.0 722.8,287.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="722.8" y="341.0" class="ax-code" fill="#6f5412">Y×C</text>
+<text x="722.8" y="362.0" class="ax-item" fill="#6f5412">部署で集めた資料</text>
+</g>
+<g class="ax-box">
+<polygon points="496.0,542.0 599.9,602.0 599.9,540.0 496.0,480.0" fill="#c8a24a"/>
+<polygon points="599.9,602.0 703.8,542.0 703.8,480.0 599.9,540.0" fill="#a8862f"/>
+<polygon points="496.0,480.0 599.9,540.0 703.8,480.0 599.9,420.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="599.9" y="474.0" class="ax-code" fill="#6f5412">Z×C</text>
+<text x="599.9" y="495.0" class="ax-item" fill="#6f5412">自分で集めた情報</text>
+</g>
+<text x="154.7" y="281.0" class="ax-lab" text-anchor="end">Z 個人</text>
+<text x="154.7" y="301.0" class="ax-sub" text-anchor="end">本人だけ</text>
+<text x="277.7" y="210.0" class="ax-lab" text-anchor="end">Y 部署</text>
+<text x="277.7" y="230.0" class="ax-sub" text-anchor="end">その部署の人</text>
+<text x="400.7" y="139.0" class="ax-lab" text-anchor="end">X 全社</text>
+<text x="400.7" y="159.0" class="ax-sub" text-anchor="end">全員が見る</text>
+<text x="154.7" y="337.0" class="ax-cap" text-anchor="end">だれが見るか</text>
+<text x="154.7" y="357.0" class="ax-cap2" text-anchor="end">フォルダで分ける</text>
+<image href="/assets/brain/ill/icons/icon07_jisha.png" x="196.4" y="438.0" width="30" height="30"/>
+<text x="232.4" y="461.0" class="ax-lab">A 自社</text>
+<image href="/assets/brain/ill/icons/icon07_aite.png" x="319.4" y="509.0" width="30" height="30"/>
+<text x="355.4" y="532.0" class="ax-lab">B 相手</text>
+<image href="/assets/brain/ill/icons/icon07_gaibu.png" x="442.3" y="580.0" width="30" height="30"/>
+<text x="478.3" y="603.0" class="ax-lab">C 一般</text>
+<text x="478.3" y="640.0" class="ax-cap">何の情報か</text>
+<text x="478.3" y="660.0" class="ax-cap2">ファイルの頭の印</text>
+<line x1="40" y1="200" x2="40" y2="48" class="ax-arrow"/>
+<polygon class="ax-tip" points="40,40 34,52 46,52" fill="#46505c"/>
+<text x="54" y="50" class="ax-cap">箱の高さ</text>
+<text x="54" y="70" class="ax-cap2">見る人の広さ</text>
+<text x="54" y="196" class="ax-sub">低いほど少ない</text>
+</svg>
+      </figure>
+      <ul class="ax-sp" aria-label="9つの箱の一覧">
+        <li class="ax-hd" aria-hidden="true"><p class="ax-r"></p><div class="ax-cs"><span class="ax-c a"><i>A</i>自社</span><span class="ax-c b"><i>B</i>相手</span><span class="ax-c c"><i>C</i>一般</span></div></li>
+        <li><p class="ax-r"><b>X 全社</b><span>全員が見る</span><em class="ax-lv l3" aria-hidden="true"></em></p><div class="ax-cs"><span class="ax-c a"><i>X×A</i>会社案内・就業規則</span><span class="ax-c b"><i>X×B</i>取引先の住所・業種</span><span class="ax-c c"><i>X×C</i>業界の動き・補助金</span></div></li>
+        <li><p class="ax-r"><b>Y 部署</b><span>その部署の人</span><em class="ax-lv l2" aria-hidden="true"></em></p><div class="ax-cs"><span class="ax-c a"><i>Y×A</i>売上・決まったこと</span><span class="ax-c b"><i>Y×B</i>単価・取引の状態</span><span class="ax-c c"><i>Y×C</i>部署で集めた資料</span></div></li>
+        <li><p class="ax-r"><b>Z 個人</b><span>本人だけ</span><em class="ax-lv l1" aria-hidden="true"></em></p><div class="ax-cs"><span class="ax-c a"><i>Z×A</i>働き方・頼み方の好み</span><span class="ax-c b"><i>Z×B</i>担当先のメモ</span><span class="ax-c c"><i>Z×C</i>自分で集めた情報</span></div></li>
+      </ul>
+      <div class="ax-talk">
+        <figure class="ax-say"><span class="ax-face"><img src="/assets/brain/ill/face-shingo.webp" alt="" width="64" height="64" loading="lazy"><small>髙橋</small></span><p><b>迷ったら見る人が少ない方へ</b><span>低い箱に入れておけば あとから広げられる</span></p></figure>
+        <figure class="ax-say"><span class="ax-face"><img src="/assets/brain/ill/face-matt.webp" alt="" width="64" height="64" loading="lazy"><small>Matt</small></span><p><b>見る人はフォルダの共有で守る</b><span>印を付け間違えても 見える人は変わらない</span></p></figure>
+      </div>
+    </div>
+    <!-- /fig:axes -->
   </div>
 </section>
 <!-- ── こんなご相談から（2026-11-07） ── -->
