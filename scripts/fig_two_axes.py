@@ -3,7 +3,7 @@
 # 使い方: python3 -I scripts/fig_two_axes.py pc  /  python3 -I scripts/fig_two_axes.py sp
 #   pc はPC用（吹き出しも図の中）、sp はスマホ用（文字を大きく・箱の中は記号だけ・吹き出しはHTML）。index.html の fig:axes に貼る。
 # 軸は手前の2辺に置く。左手前の辺＝何の情報か（A 自社・B 相手・C 一般）、右手前の辺＝だれが見るか（Z 個人・Y 部署・X 全社）。2つの軸は手前の角で出会う。
-# 箱の高さ＝見る人の広さ。色は列（A 濃紺／B 墨グレー／C 金茶）。文字は SVG の座標の中に置く（画像に焼かない）。
+# 箱の高さ＝見る人の広さ（右の角に縦の軸を描く）。色は列（A 濃紺／B 墨グレー／C 金茶）。文字は SVG の座標の中に置く（画像に焼かない）。
 import math
 import sys
 
@@ -107,7 +107,25 @@ else:
     out.append(text(160, 626, "ファイルの頭の印", "ax-cap2", "middle"))
     out.append(text(950, 586, "だれが見るか", "ax-cap", "middle"))
     out.append(text(950, 606, "フォルダで分ける", "ax-cap2", "middle"))
-    out.append(text(950, 626, "箱が高いほど見る人が多い", "ax-cap2", "middle"))
+
+
+# 箱の高さの軸（右の角から上へ）。高さ＝見る人の広さ
+rx, ry = pt(L + M + D, L + M)
+rx += 18
+tops = [ry - H[0], ry - H[1], ry - H[2]]
+out.append(line((rx, ry), (rx, tops[2] - 34), "ax-axis"))
+out.append(f'<polygon class="ax-tipv" points="{rx:.1f},{tops[2] - 46:.1f} {rx - 6:.1f},{tops[2] - 32:.1f} {rx + 6:.1f},{tops[2] - 32:.1f}"/>')
+for t in tops:
+    out.append(line((rx - 6, t), (rx + 6, t), "ax-axis"))
+if SP:
+    out.append(text(rx + 16, ry - 4, "少", "ax-tick"))
+    out.append(text(rx + 16, tops[2] + 12, "多", "ax-tick"))
+    out.append(text(480, 768, "箱の高さ＝見る人の広さ", "ax-cap", "middle"))
+else:
+    out.append(text(rx + 14, ry - 2, "少ない", "ax-tick"))
+    out.append(text(rx + 14, tops[2] + 5, "多い", "ax-tick"))
+    out.append(text(rx - 12, tops[2] - 52, "箱の高さ", "ax-cap", "end"))
+    out.append(text(rx - 12, tops[2] - 32, "見る人の広さ", "ax-cap2", "end"))
 
 
 # 小人の2人（グラフの周り）と吹き出し
@@ -131,16 +149,16 @@ def bubble(x, y, w, lines, tail):
 SH_R, MT_R = 105 / 330, 111 / 330
 if SP:
     out.append(person("shingo", 40, 300, 170, SH_R))
-    out.append(person("matt", 860, 330, 180, MT_R))
+    out.append(person("matt", 790, 190, 160, MT_R))
 else:
     out.append(person("shingo", 52, 452, 172, SH_R))
     out.append(text(52 + 172 * SH_R / 2, 474, "髙橋", "ax-name", "middle"))
     out.append(bubble(18, 140, 236, ["迷ったら見る人が少ない方へ", "低い箱に入れておけば", "あとから広げられる"], (98, 270)))
-    out.append(person("matt", 900, 452, 178, MT_R))
-    out.append(text(900 + 178 * MT_R / 2, 474, "Matt", "ax-name", "middle"))
-    out.append(bubble(806, 130, 252, ["見る人はフォルダの共有で守る", "印を付け間違えても", "見える人は変わらない"], (950, 262)))
+    out.append(person("matt", 990, 452, 178, MT_R))
+    out.append(text(990 + 178 * MT_R / 2, 474, "Matt", "ax-name", "middle"))
+    out.append(bubble(896, 120, 252, ["見る人はフォルダの共有で守る", "印を付け間違えても", "見える人は変わらない"], (1040, 262)))
 
-vb = "0 30 960 700" if SP else "0 60 1080 600"
+vb = "0 30 980 760" if SP else "0 60 1170 600"
 label = "だれが見るか（Z 個人・Y 部署・X 全社）と何の情報か（A 自社・B 相手・C 一般）の2つの軸で9つの箱に分けた図。箱の高さは見る人の広さ"
 cls = "ax-svg ax-sp-svg" if SP else "ax-svg ax-pc-svg"
 print(f'<svg class="{cls}" viewBox="{vb}" role="img" aria-label="{label}">\n' + "\n".join(out) + "\n</svg>")
