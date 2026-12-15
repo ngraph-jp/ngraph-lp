@@ -169,9 +169,9 @@ def paper(n, x, y, w, h, name, fs):
     o = [f'<g class="as-paper as-pp{n}-{MODE}">']
     o.append(f'<path d="{d}" class="as-sheet"/>')
     o.append(f'<path d="M{x + w - f:.1f},{y:.1f} V {y + f:.1f} H {x + w:.1f}" class="as-sheet-fold"/>')
-    lx = x + (16 if not SP else 22)
+    lx = x + (12 if not SP else 20)
     o.append(f'<rect x="{lx:.1f}" y="{y + h / 2 - (13 if SP else 10):.1f}" width="{4 if not SP else 5}" height="{26 if SP else 20}" rx="2" class="as-sheet-mark"/>')
-    o.append(text(lx + (14 if not SP else 18), y + h / 2 + fs * 0.36, name, "as-job-name", "start"))
+    o.append(text(lx + (12 if not SP else 16), y + h / 2 + fs * 0.36, name, "as-job-name", "start"))
     o.append("</g>")
     return o
 
@@ -234,8 +234,8 @@ if not SP:
     dcx, RB, RK = 402, 60, 43
     POS = [("ChatGPT", -60, "end"), ("Claude", -25, "middle"), ("Gemini", 25, "middle"), ("次のAI", 60, "start")]
     out += wire(f"M{rc[0] + 6:.1f},{mid} H {dcx - RB - 2}")
-    out += dial(dcx, mid, RB, RK, 110, 7, POS, (-74, 74))
-    px_, py_, pw_, ph_ = 548, 110, 130, 190
+    out += dial(dcx, mid, RB, RK, 104, 7, POS, (-74, 74))
+    px_, py_, pw_, ph_ = 562, 110, 124, 190
     slot_cy = py_ + 46 + 14
     out += wire(f"M{dcx + RB + 2},{mid} H 478 V 132 H {px_}")
     out += printer(px_, py_, pw_, ph_, slot_cy)
@@ -245,7 +245,7 @@ if not SP:
     m_o, H, S0, P, r = matt(mx0, 340 - HM, HM)
     out += wheel(P, r)
     out += m_o
-    sw, sh, sx = 172, 44, px_ + pw_ + 10
+    sw, sh, sx = 166, 44, px_ + pw_ + 8
     floor = py_ + ph_
     out += tray(px_ + pw_, 858, floor)
     ys = [floor - 2 - sh - 38 * n for n in range(4)]
