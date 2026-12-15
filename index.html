@@ -473,19 +473,31 @@
 .as-svg{display:block;width:100%;height:auto}
 .as-sp-svg{display:none}
 .as-cable{stroke:var(--text-2);stroke-width:3;fill:none}
-.as-sock{fill:#1a2e52}.as-slot{fill:#0e1a30}.as-tab{fill:#46505c}
-.as-ai{fill:#fff;stroke:#1a2e52;stroke-width:2}.as-ai-mark{fill:#c8a24a}
-.as-spare{fill:#fff;stroke:#9aa1ab;stroke-width:1.5;stroke-dasharray:6 5}
-.as-brk{stroke:#9aa1ab;stroke-width:1.5;fill:none}
-.as-swap{stroke:#8a6a1e;stroke-width:2;fill:none}.as-swap-tip{fill:#8a6a1e}
-.as-code{font-size:14px;font-weight:700;text-anchor:middle}
+.as-bezel{fill:#fff;stroke:#c9ced6;stroke-width:2}.as-arc{fill:none;stroke:#dfe3e8;stroke-width:3}
+.as-knob-body{fill:#1a2e52}.as-knob-cap{fill:#2a4170}.as-pointer,.as-tip{fill:#c8a24a}
+.as-knob{transform-box:fill-box;transform-origin:center;transform:rotate(70deg)}
+.as-dot{fill:#c9ced6}.as-dot.as-p2{fill:#c8a24a}
+.as-lab{font-size:19px;font-weight:700;fill:#6b7480}.as-lab.as-p2{fill:#1a2e52}
 .as-cap{font-size:17px;font-weight:700;fill:var(--text)}
 .as-cap2{font-size:14px;fill:var(--text-3)}
-.as-ai-name{font-size:24px;font-weight:700;fill:#1a2e52}
-.as-ai-sub{font-size:14px;fill:var(--text-2)}
-.as-spare-name{font-size:17px;font-weight:700;fill:var(--text-3)}
-.as-sp-svg .as-code{font-size:22px}.as-sp-svg .as-cap{font-size:30px}.as-sp-svg .as-cap2{font-size:23px}
-.as-sp-svg .as-ai-name{font-size:40px}.as-sp-svg .as-ai-sub{font-size:23px}.as-sp-svg .as-spare-name{font-size:26px}
+.as-sp-svg .as-cap{font-size:30px}.as-sp-svg .as-cap2{font-size:23px}.as-sp-svg .as-lab{font-size:25px}
+/* つまみが ゆっくり回って つながるAIが替わる（Claude→Gemini→次のAI→ChatGPT→Claude）。動きを減らす設定では止めた絵（Claude） */
+@media (prefers-reduced-motion:no-preference){
+  .as-knob{animation:as-turn 16s ease-in-out infinite}
+  .as-lab.as-p1{animation:as-l1 16s linear infinite}.as-lab.as-p2{animation:as-l2 16s linear infinite}
+  .as-lab.as-p3{animation:as-l3 16s linear infinite}.as-lab.as-p4{animation:as-l4 16s linear infinite}
+  .as-dot.as-p1{animation:as-d1 16s linear infinite}.as-dot.as-p2{animation:as-d2 16s linear infinite}
+  .as-dot.as-p3{animation:as-d3 16s linear infinite}.as-dot.as-p4{animation:as-d4 16s linear infinite}
+}
+@keyframes as-turn{0%,20%{transform:rotate(70deg)}25%,45%{transform:rotate(110deg)}50%,70%{transform:rotate(150deg)}75%,95%{transform:rotate(30deg)}100%{transform:rotate(70deg)}}
+@keyframes as-l1{0%,73%{fill:#6b7480}75%,96%{fill:#1a2e52}98%,100%{fill:#6b7480}}
+@keyframes as-d1{0%,73%{fill:#c9ced6}75%,96%{fill:#c8a24a}98%,100%{fill:#c9ced6}}
+@keyframes as-l2{0%,21%{fill:#1a2e52}23%,96%{fill:#6b7480}98%,100%{fill:#1a2e52}}
+@keyframes as-d2{0%,21%{fill:#c8a24a}23%,96%{fill:#c9ced6}98%,100%{fill:#c8a24a}}
+@keyframes as-l3{0%,23%{fill:#6b7480}25%,46%{fill:#1a2e52}48%,100%{fill:#6b7480}}
+@keyframes as-d3{0%,23%{fill:#c9ced6}25%,46%{fill:#c8a24a}48%,100%{fill:#c9ced6}}
+@keyframes as-l4{0%,48%{fill:#6b7480}50%,71%{fill:#1a2e52}73%,100%{fill:#6b7480}}
+@keyframes as-d4{0%,48%{fill:#c9ced6}50%,71%{fill:#c8a24a}73%,100%{fill:#c9ced6}}
 @media(max-width:760px){
   .aw-fig{max-width:460px}
   .as-pc-svg{display:none}.as-sp-svg{display:block}
@@ -1010,9 +1022,9 @@
       </figure>
       <!-- fig:aiswap（2026-12-15 本人「この整理の図にAIをつないでAIは切り替える部品みたいな図できる？」）
            図は scripts/fig_ai_swap.py で作る。760px以下は文字の大きい版に替える。左の箱は2回目の登場なので小さく記号なし（本人 12-15「同じ図が繰り返してる」）。他社AIはロゴを使わず名前の文字だけ -->
-      <h3 class="as-h ax-h aw-h">AIは差し替えられる部品</h3>
+      <h3 class="as-h ax-h aw-h">AIは切り替えられる部品</h3>
       <figure class="ax-fig aw-fig">
-<svg class="as-svg as-pc-svg" viewBox="0 40 860 370" role="img" aria-label="左に会社の記録の9つの箱 右にAIの部品が縦に3つ並んだ図。真ん中のClaudeがつなぎ口に差さっていて 上のChatGPTや下のGeminiに切り替えても 記録の箱はそのまま残る">
+<svg class="as-svg as-pc-svg" viewBox="0 -14 860 366" role="img" aria-label="左に会社の正本として記録の9つの箱 右にAIを選ぶダイヤル。つまみはいまClaudeを指していて ChatGPTやGeminiや次のAIに回して切り替えても 記録の箱はそのまま残る">
 <polygon points="26.1,210.0 154.3,284.0 282.5,210.0 154.3,136.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
 <polygon points="119.7,164.0 154.3,184.0 154.3,124.0 119.7,104.0" fill="#2a4170"/>
 <polygon points="154.3,184.0 189.0,164.0 189.0,104.0 154.3,124.0" fill="#1a2e52"/>
@@ -1041,30 +1053,30 @@
 <polygon points="119.7,256.0 154.3,276.0 154.3,256.0 119.7,236.0" fill="#c8a24a"/>
 <polygon points="154.3,276.0 189.0,256.0 189.0,236.0 154.3,256.0" fill="#a8862f"/>
 <polygon points="119.7,236.0 154.3,256.0 189.0,236.0 154.3,216.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="161.0" y="380.0" class="as-cap" text-anchor="middle">会社の記録</text>
-<text x="161.0" y="404.0" class="as-cap2" text-anchor="middle">箱はそのまま残る</text>
-<path d="M288.5,210.0 H 392" class="as-cable"/>
-<rect x="392.0" y="168.0" width="28.0" height="84.0" rx="8" class="as-sock"/>
-<rect x="406.0" y="188.0" width="8.0" height="44.0" rx="3" class="as-slot"/>
-<rect x="414.0" y="196.0" width="26.0" height="28.0" rx="4" class="as-tab"/>
-<rect x="436.0" y="82.0" width="240.0" height="76.0" rx="14" class="as-spare"/>
-<text x="556.0" y="126.0" class="as-spare-name" text-anchor="middle">ChatGPT</text>
-<clipPath id="as-clip-pc"><rect x="436" y="172.0" width="240" height="76" rx="14"/></clipPath>
-<rect x="436.0" y="172.0" width="240.0" height="76.0" rx="14" class="as-ai"/>
-<rect x="436" y="172.0" width="10" height="76" class="as-ai-mark" clip-path="url(#as-clip-pc)"/>
-<text x="561.0" y="206.0" class="as-ai-name" text-anchor="middle">Claude</text>
-<text x="561.0" y="230.0" class="as-ai-sub" text-anchor="middle">いま使っているAI</text>
-<rect x="436.0" y="262.0" width="240.0" height="76.0" rx="14" class="as-spare"/>
-<text x="556.0" y="306.0" class="as-spare-name" text-anchor="middle">Gemini</text>
-<path d="M706,104.0 V 316.0" class="as-swap"/>
-<polygon class="as-swap-tip" points="706,92.0 698,106.0 714,106.0"/>
-<polygon class="as-swap-tip" points="706,328.0 698,314.0 714,314.0"/>
-<text x="722.0" y="206.0" class="as-cap" text-anchor="start">切り替え</text>
-<text x="722.0" y="228.0" class="as-cap2" text-anchor="start">上下に差し替える</text>
-<text x="556.0" y="380.0" class="as-cap" text-anchor="middle">AI</text>
-<text x="556.0" y="404.0" class="as-cap2" text-anchor="middle">差し替えられる部品</text>
+<text x="161.0" y="18.0" class="as-cap" text-anchor="middle">会社の正本</text>
+<text x="161.0" y="42.0" class="as-cap2" text-anchor="middle">箱はそのまま残る</text>
+<path d="M288.5,210.0 H 460" class="as-cable"/>
+<circle cx="540" cy="210.0" r="82" class="as-bezel"/>
+<path d="M568.4,122.5 A 92 92 0 0 1 568.4,297.5" class="as-arc"/>
+<circle cx="588.0" cy="126.9" r="5" class="as-dot as-p1"/>
+<text x="604.0" y="106.1" class="as-lab as-p1" text-anchor="start">ChatGPT</text>
+<circle cx="630.2" cy="177.2" r="5" class="as-dot as-p2"/>
+<text x="660.3" y="173.2" class="as-lab as-p2" text-anchor="start">Claude</text>
+<circle cx="630.2" cy="242.8" r="5" class="as-dot as-p3"/>
+<text x="660.3" y="260.8" class="as-lab as-p3" text-anchor="start">Gemini</text>
+<circle cx="588.0" cy="293.1" r="5" class="as-dot as-p4"/>
+<text x="604.0" y="327.9" class="as-lab as-p4" text-anchor="start">次のAI</text>
+<g class="as-knob">
+<circle cx="540" cy="210.0" r="82" fill="none"/>
+<circle cx="540" cy="210.0" r="60" class="as-knob-body"/>
+<rect x="536.5" y="158.0" width="7" height="52.0" rx="3.5" class="as-pointer"/>
+<polygon points="540.0,131.0 531.0,149.0 549.0,149.0" class="as-tip"/>
+<circle cx="540" cy="210.0" r="13.2" class="as-knob-cap"/>
+</g>
+<text x="610.0" y="18.0" class="as-cap" text-anchor="middle">AI</text>
+<text x="610.0" y="42.0" class="as-cap2" text-anchor="middle">つまみを回して切り替える</text>
 </svg>
-<svg class="as-svg as-sp-svg" viewBox="0 50 600 420" role="img" aria-label="左に会社の記録の9つの箱 右にAIの部品が縦に3つ並んだ図。真ん中のClaudeがつなぎ口に差さっていて 上のChatGPTや下のGeminiに切り替えても 記録の箱はそのまま残る">
+<svg class="as-svg as-sp-svg" viewBox="0 2 600 342" role="img" aria-label="左に会社の正本として記録の9つの箱 右にAIを選ぶダイヤル。つまみはいまClaudeを指していて ChatGPTやGeminiや次のAIに回して切り替えても 記録の箱はそのまま残る">
 <polygon points="0.1,220.0 128.3,294.0 256.5,220.0 128.3,146.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
 <polygon points="93.7,174.0 128.3,194.0 128.3,134.0 93.7,114.0" fill="#2a4170"/>
 <polygon points="128.3,194.0 163.0,174.0 163.0,114.0 128.3,134.0" fill="#1a2e52"/>
@@ -1093,26 +1105,28 @@
 <polygon points="93.7,266.0 128.3,286.0 128.3,266.0 93.7,246.0" fill="#c8a24a"/>
 <polygon points="128.3,286.0 163.0,266.0 163.0,246.0 128.3,266.0" fill="#a8862f"/>
 <polygon points="93.7,246.0 128.3,266.0 163.0,246.0 128.3,226.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="135.0" y="424.0" class="as-cap" text-anchor="middle">会社の記録</text>
-<text x="135.0" y="456.0" class="as-cap2" text-anchor="middle">箱はそのまま残る</text>
-<path d="M262.5,220.0 H 282" class="as-cable"/>
-<rect x="282.0" y="178.0" width="28.0" height="84.0" rx="8" class="as-sock"/>
-<rect x="296.0" y="198.0" width="8.0" height="44.0" rx="3" class="as-slot"/>
-<rect x="304.0" y="206.0" width="14.0" height="28.0" rx="4" class="as-tab"/>
-<rect x="314.0" y="64.0" width="240.0" height="96.0" rx="14" class="as-spare"/>
-<text x="434.0" y="122.0" class="as-spare-name" text-anchor="middle">ChatGPT</text>
-<clipPath id="as-clip-sp"><rect x="314" y="172.0" width="240" height="96" rx="14"/></clipPath>
-<rect x="314.0" y="172.0" width="240.0" height="96.0" rx="14" class="as-ai"/>
-<rect x="314" y="172.0" width="10" height="96" class="as-ai-mark" clip-path="url(#as-clip-sp)"/>
-<text x="439.0" y="218.0" class="as-ai-name" text-anchor="middle">Claude</text>
-<text x="439.0" y="250.0" class="as-ai-sub" text-anchor="middle">いま使っているAI</text>
-<rect x="314.0" y="280.0" width="240.0" height="96.0" rx="14" class="as-spare"/>
-<text x="434.0" y="338.0" class="as-spare-name" text-anchor="middle">Gemini</text>
-<path d="M576,86.0 V 354.0" class="as-swap"/>
-<polygon class="as-swap-tip" points="576,74.0 568,88.0 584,88.0"/>
-<polygon class="as-swap-tip" points="576,366.0 568,352.0 584,352.0"/>
-<text x="434.0" y="424.0" class="as-cap" text-anchor="middle">AI</text>
-<text x="434.0" y="456.0" class="as-cap2" text-anchor="middle">差し替えられる部品</text>
+<text x="135.0" y="40.0" class="as-cap" text-anchor="middle">会社の正本</text>
+<text x="135.0" y="72.0" class="as-cap2" text-anchor="middle">箱はそのまま残る</text>
+<path d="M262.5,220.0 H 304" class="as-cable"/>
+<circle cx="372" cy="220.0" r="70" class="as-bezel"/>
+<path d="M396.1,145.8 A 78 78 0 0 1 396.1,294.2" class="as-arc"/>
+<circle cx="413.0" cy="149.0" r="6" class="as-dot as-p1"/>
+<text x="424.0" y="138.9" class="as-lab as-p1" text-anchor="start">ChatGPT</text>
+<circle cx="449.1" cy="192.0" r="6" class="as-dot as-p2"/>
+<text x="469.7" y="193.4" class="as-lab as-p2" text-anchor="start">Claude</text>
+<circle cx="449.1" cy="248.0" r="6" class="as-dot as-p3"/>
+<text x="469.7" y="264.6" class="as-lab as-p3" text-anchor="start">Gemini</text>
+<circle cx="413.0" cy="291.0" r="6" class="as-dot as-p4"/>
+<text x="424.0" y="319.1" class="as-lab as-p4" text-anchor="start">次のAI</text>
+<g class="as-knob">
+<circle cx="372" cy="220.0" r="70" fill="none"/>
+<circle cx="372" cy="220.0" r="50" class="as-knob-body"/>
+<rect x="368.5" y="178.0" width="7" height="42.0" rx="3.5" class="as-pointer"/>
+<polygon points="372.0,153.0 363.0,169.0 381.0,169.0" class="as-tip"/>
+<circle cx="372" cy="220.0" r="11.0" class="as-knob-cap"/>
+</g>
+<text x="432.0" y="40.0" class="as-cap" text-anchor="middle">AI</text>
+<text x="432.0" y="72.0" class="as-cap2" text-anchor="middle">つまみを回して切り替える</text>
 </svg>
       </figure>
       <!-- /fig:aiswap -->
