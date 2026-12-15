@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+<title>AIに確認の質問を作らせると、聞かなくていいことまで聞いてしまう | NGraphブログ</title>
+<meta name="description" content="確認の質問をAIに作らせると、誰に聞いても同じ答えになることまで質問に並びます。既定を置いて違うところだけ直してもらう設計の5つの原則と、4段階の実践パスをまとめました。">
+<meta property="og:title" content="AIに確認の質問を作らせると、聞かなくていいことまで聞いてしまう | NGraphブログ">
+<meta property="og:description" content="確認の質問をAIに作らせると、誰に聞いても同じ答えになることまで質問に並びます。既定を置いて違うところだけ直してもらう設計の5つの原則と、4段階の実践パスをまとめました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ngraph.jp/blog/k-default-not-ask">
+<meta property="og:site_name" content="株式会社NGraph">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ngraph.jp/assets/blog/k-default-not-ask.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ngraph.jp/blog/k-default-not-ask">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ngraph-zen.css?v=25">
+<style>.a-faq details{border:1px solid var(--border);border-radius:3px;background:var(--bg-card);margin-bottom:10px;padding:0 18px}.a-faq summary{font-family:var(--serif);font-size:.92rem;font-weight:700;line-height:1.7;padding:14px 0;cursor:pointer;list-style:none;position:relative;padding-right:26px}.a-faq summary::after{content:"＋";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--accent)}.a-faq details[open] summary::after{content:"−"}.a-faq details p{font-size:.86rem;color:var(--text-2);line-height:2;padding:0 0 16px}.a-note{background:rgba(166,58,36,.05);border-left:2.5px solid var(--accent);padding:16px 20px;border-radius:0 3px 3px 0;font-size:.88rem;color:var(--text-2);line-height:2.1;margin:26px 0}.a-note strong{color:var(--text)}.a-table-wrap{overflow-x:auto;margin:18px 0}.a-table{width:100%;border-collapse:collapse;font-size:.84rem}.a-table th,.a-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;line-height:1.8;color:var(--text-2)}.a-table th{background:rgba(166,58,36,.05);color:var(--text);font-weight:700;white-space:nowrap}.a-eyecatch{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;margin:24px 0 8px}.a-fig-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:22px 18px 14px;margin:26px 0;overflow-x:auto}.a-fig-title{font-family:var(--serif);font-size:.95rem;font-weight:700;text-align:center;margin-bottom:10px;color:var(--text)}.a-fig-cap{font-size:.8rem;color:var(--text-3);line-height:1.95;margin-top:10px}.a-src{border-top:1px solid var(--border);margin-top:34px;padding-top:16px;font-size:.78rem;color:var(--text-3);line-height:2}.a-src a{color:var(--text-3);text-decoration:underline}.a-toc{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:16px 20px;margin:20px 0;font-size:.86rem;color:var(--text-2);line-height:2}.a-toc strong{color:var(--text)}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AIに確認の質問を作らせると、聞かなくていいことまで聞いてしまう",
+  "image": "https://ngraph.jp/assets/blog/k-default-not-ask.jpg",
+  "description": "確認の質問をAIに作らせると、誰に聞いても同じ答えになることまで質問に並びます。既定を置いて違うところだけ直してもらう設計の5つの原則と、4段階の実践パスをまとめました。",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "inLanguage": "ja",
+  "mainEntityOfPage": "https://ngraph.jp/blog/k-default-not-ask",
+  "author": { "@type": "Person", "name": "髙橋 真吾", "jobTitle": "代表取締役", "url": "https://ngraph.jp/company#team", "worksFor": { "@type": "Organization", "name": "株式会社NGraph", "url": "https://ngraph.jp/" } },
+  "publisher": { "@type": "Organization", "name": "株式会社NGraph", "logo": { "@type": "ImageObject", "url": "https://ngraph.jp/assets/ngraph-logo-circle.png" } }
+}
+</script>
+</head>
+<body>
+
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="header scrolled">
+  <div class="header-inner">
+    <a href="/" class="brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span><small class="brand-kana">エヌグラフ</small></a>
+    <button class="nav-toggle" aria-label="メニュー" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="/fde/">AI現場実装</a>
+      <a href="/drill/">セキュリティ</a>
+      <a href="/blog/" aria-current="page">ブログ</a>
+      <a href="/company">会社概要</a>
+      <a href="/entry" class="nav-cta">お問い合わせ</a>
+      <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/">EN</a></span>
+    </nav>
+  </div>
+</header>
+<script data-chrome="navjs">(function(){var h=document.querySelector(".header"),t=document.getElementById("navToggle"),n=document.getElementById("nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})}if(h&&!h.classList.contains("scrolled")){var f=function(){h.classList.toggle("scrolled",window.scrollY>20)};window.addEventListener("scroll",f,{passive:true});f()}})();</script>
+
+<article class="article-wrap">
+  <div class="a-label">N-KNOWLEDGE</div>
+  <h1>AIに確認の質問を作らせると、聞かなくていいことまで聞いてしまう</h1>
+  <span class="a-date">2026.12.16 ナレッジ ｜ 株式会社NGraph</span>
+  <img class="a-eyecatch" src="/assets/blog/k-default-not-ask.jpg" alt="AIに確認の質問を作らせると、聞かなくていいことまで聞いてしまう">
+<p>確認の質問をAIに作らせている方に向けて書きます。対象は、お客さまへのヒアリングシートや社内への確認依頼、申込みフォーム、初期設定の聞き取りです。営業や導入の担当者、経営者の方を想定しました。AIに「必要な確認事項を挙げて」と頼むと、誰に聞いても同じ答えになることまで質問に並ぶことがあります。私たちも、自社プロダクトの質問を足す案で、同じ形に当たりました。そこで、質問を足す前に既定を置き、違うところだけ直してもらう設計をまとめました。</p>
+<div class="a-toc"><strong>この記事でわかること</strong><br>
+・確認の質問が増えると、相手の手間がどこで増えるのか<br>
+・設計「既定を置いて、違うところだけ直してもらう」の5つの原則<br>
+・質問にするものと既定にするものを、2つの軸で分ける方法<br>
+・既定を隠さず、出どころを付けて見せる方法<br>
+・AIへの頼み方の1文と、明日から始める4段階の実践パス</div>
+
+<h2>確認の質問が増えると、相手の手間が増える</h2>
+<p>確認票の質問が1つ増えると、答える側は、読んで、考えて、書く手間が1つ分増えます。では、その質問の答えが誰でも同じなら、どうなるでしょうか。相手は毎回同じ答えを書くだけです。聞く側には新しい情報が入りません。</p>
+<p>私たちの例では、質問を足す案は、抜けを補う案の形で出てきました。足す理由が書いてあるので、案はもっともらしく読めました。一方、足した質問の費用は、相手の手間として後から現れます。この費用は、案の中に書かれません。</p>
+<p>ここで書く原因は、私たちの例で見えた形に限ります。AIがなぜ質問を増やすのかは、私たちには分かりません。分かるのは、案が出たときに、どこを見れば足さずに済むかです。</p>
+
+<h2>設計「既定を置いて、違うところだけ直してもらう」の全体像</h2>
+<p>では、質問を足す案が出たとき、何を見ればよいのでしょうか。足す前に、次の3つを順に見ます。</p>
+<ol>
+<li>その質問の答えは、相手ごとに割れるか。割れるなら、質問の候補に残す</li>
+<li>割れないなら、質問にしない。AIが置いた既定の案を、一覧に載せる</li>
+<li>相手は一覧を見て、違うところだけ直す。合っていれば何もしない</li>
+</ol>
+<p>これが、設計の名前にした「既定を置いて、違うところだけ直してもらう」です。分け方は、答えが相手ごとに割れるかと、間違えたときの重さの2軸です。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">質問にするのは、答えが割れて、間違いが重いものだけ</p>
+<svg viewBox="0 0 1200 630" width="100%" style="min-width:640px" role="img" aria-label="質問にするのは、答えが割れて、間違いが重いものだけ"><text x="600.0" y="44" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#5c544a" font-weight="500" text-anchor="middle">答えが相手ごとに割れるかと、間違えたときの重さで分ける</text><rect x="300" y="76" width="620" height="398" fill="none" stroke="#8a8172" stroke-width="1"/><rect x="300" y="76" width="310.0" height="199.0" fill="rgba(166,58,36,.08)"/><text x="455.0" y="167.41500000000002" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#a63a24" font-weight="700" text-anchor="middle">既定にして</text><text x="455.0" y="197.865" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#a63a24" font-weight="700" text-anchor="middle">目立つ場所に見せる</text><rect x="610.0" y="76" width="310.0" height="199.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="182.64" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">質問する</text><rect x="300" y="275.0" width="310.0" height="199.0" fill="rgba(92,84,74,.05)"/><text x="455.0" y="366.41499999999996" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">既定で</text><text x="455.0" y="396.86499999999995" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">入れておく</text><rect x="610.0" y="275.0" width="310.0" height="199.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="381.64" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">後で選んでもらう</text><line x1="610.0" y1="76" x2="610.0" y2="474" stroke="#2b2620" stroke-width="1.4"/><line x1="300" y1="275.0" x2="920" y2="275.0" stroke="#2b2620" stroke-width="1.4"/><text x="610.0" y="512" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="middle">答えが相手ごとに割れるか（左：割れない　右：割れる）</text><text x="278" y="275.0" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="end">重さ 上：重い／下：軽い</text><text x="600.0" y="572.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">割れないものは、質問にせず既定として見せる</text></svg>
+</div>
+<p class="a-fig-cap">左の列は、答えが相手ごとに割れないもの。右の列は割れるものです。上の段は、間違えたときに重いもの。下の段は軽いものです。左上の既定は、聞かないだけでなく、目立つ場所に見せます。</p>
+<p>右上の「割れる×重い」だけが、必ず質問する枠です。右下の「割れる×軽い」は、後から選んでもらえば足ります。左の2枠は、質問にしません。ただし左上は、聞かない代わりに、見せ方に責任を持ちます。この理由は原則3で書きます。</p>
+<p>設計は、次の5つの原則に分けました。</p>
+<ul>
+<li>原則1：質問を足す前に、「この答えは相手ごとに割れるか」を見る</li>
+<li>原則2：割れないものは質問にせず、既定として一覧で見せ、違うところだけ直してもらう</li>
+<li>原則3：既定は隠さない。間違えたときに重いものほど、目に入る場所に言葉で出す</li>
+<li>原則4：「効く」と分かった質問でも、質問として足す前に、既定で済まないかを見る</li>
+<li>原則5：既定には出どころを書く。測った数字か、仮に置いた前提か、誰が決めたか</li>
+</ul>
+
+<h2>原則1：質問を足す前に「この答えは相手ごとに割れるか」を見る</h2>
+<p>最初の作業は、質問の候補が出るたびに、答えが相手ごとに割れるかを見ることです。見るのは質問の中身の良し悪しではありません。相手が変わると答えが変わるかどうかです。</p>
+<div class="a-note"><strong>2026年12月2日の出来事</strong>　私たちの自社プロダクトOMISEAIでは、飲食店の料理の情報をAIが下書きし、店主が確かめる作りにしています。この日は、店主への質問の順番とまとめ方を、社内の模擬試験で試していました。試験の結果を見たAIが、「揚げ油は、えび・かにと共用ですか」という質問を足す案を出しました。私たちの代表はこの案を止めました。ほとんどの店で同じ答えになる質問だと見たからです。</div>
+<p>私たちは、答えが店ごとに割れる例と、割れない例を1つずつ置いています。天ぷらの衣に卵を使うかは、店ごとに割れると見ました。揚げ油の共用は、割れないという置き方です。これは私たちがそう置いたもので、業界の事実として言い切るものではありません。</p>
+<p>読者の場合は、感覚で決めず、自社の記録で数えます。直近の確認票を1枚選び、過去の回答を質問ごとに横に並べてください。相手ごとに答えが割れた質問と、全員が同じ答えだった質問を数えます。後者が、質問から既定へ回す候補です。</p>
+
+<h2>原則2：割れないものは既定にして、違うところだけ直してもらう</h2>
+<p>割れないと分かった質問は、質問にしません。代わりに、AIが置いた既定の案を、一覧に出します。相手は一覧を見て、違うところだけ直します。合っているものには何もしません。</p>
+<p>私たちがこの形を選んだ背景には、その前から決めていた方針がありました。店主に確かめてもらうことを、できるだけ減らすことです。手間が減らないと使われない、という考えです。そのため、料理名から高い確度で見当が付くものは、確認を後回しにする方針でした。12月2日に直すと決めた形は、この方針を質問の足し方に当てはめたものです。新しい質問を足す前に「この答えは店ごとに割れるか」を先に見る。割れないものは質問にせず、既定としてAIの下書きの一覧に出し、違うときだけワンタップで直してもらう。そう決めました。</p>
+<p>読者の仕事に置き換えると、次のようになります。ヒアリングシートなら、全員に聞く欄の数が減り、「ご確認ください」の一覧が増えます。相手が直す手間は、書くことから選ぶことへ軽くなるのが狙いです。直しにくい形の一覧では、質問が一覧に変わっただけで、手間は減りません。直し方は、できるだけ軽く作ってください。</p>
+
+<h2>原則3：既定は隠さない。重いものほど目に入る場所に出す</h2>
+<p>既定にしたら、聞かなくてよいのでしょうか。いいえ。既定にすることと、聞かないことは同じではありません。既定は、見せて、直せるようにしておくものです。聞かないのは質問の側で、隠すのではありません。</p>
+<p>見せ方には、重さで差を付けます。間違えたときに重いのは、安全、お金、契約に関わることです。重いものの既定は、一覧の目立つ場所に、何を既定にしたかを言葉で書きます。軽いものの既定は、一覧の中に並べれば足ります。</p>
+<div class="a-note"><strong>2026年12月2日の出来事</strong>　揚げ油の件は、アレルゲンに関わるので、安全の側の話です。この件は、その食材が「入っている」とは書かず、「同じ油で揚げています」という注意書きとして出す、と決めました。この件は、質問にせず既定として出す内容です。ただし出し方は、油の共用を言葉で伝える形にしました。</div>
+<p>アレルゲンのような安全に関わる項目では、「既定にしたから、聞かなくてよい」とは読まないでください。既定が間違っていたときの被害が大きいので、見える場所に出して、直せる状態にしておくのが前提です。この設計は、聞く量を減らすためのもので、確かめを減らすためのものではありません。</p>
+
+<h2>原則4：「効く」質問でも、足す前に既定で済まないかを見る</h2>
+<p>質問を足す案には、試験の結果が付いてくる場合があります。「この質問を足したら、結果がよくなった」という形です。効いた質問は、質問に残す理由になるように見えます。</p>
+<div class="a-note"><strong>2026年12月2日の出来事</strong>　模擬試験で新しい質問が「効く」と出ても、次のように整理しました。効くことは、質問にする理由にならない。既定にすれば、質問は0問のまま、同じ効果を得られる。</div>
+<p>質問には、必ず相手の手間という費用が付きます。既定には、その費用がありません。同じ効果が出るなら、費用の小さい側を先に試します。質問を足すのは、既定で済まないと分かってからです。</p>
+<p>既定で済まないとは、相手ごとに答えが割れる場合です。原則1に戻って、割れるかを見直してください。</p>
+
+<h2>原則5：既定には出どころを書く</h2>
+<p>既定は、誰かが置いた値です。値が間違っていれば、相手の画面に間違った既定が出ます。そのため、既定の横にその値の出どころを書き、出どころは次の3種類に分けます。</p>
+<div class="a-table-wrap"><table class="a-table">
+<tr><th>出どころ</th><th>書くこと</th><th>例</th></tr>
+<tr><td>測った数字</td><td>いつ、どの範囲を数えたか</td><td>自社の直近の確認票で、全員が同じ答えだった</td></tr>
+<tr><td>仮に置いた前提</td><td>仮であること、何のために置いたか</td><td>試験のために、仮にそう置いた</td></tr>
+<tr><td>誰かが決めたこと</td><td>誰が、いつ決めたか</td><td>代表が12月2日に決めた</td></tr>
+</table></div>
+<div class="a-note"><strong>2026年12月2日の出来事</strong>　先ほどの揚げ油の案は、同じ模擬試験の中で、「8割の店が共用している」という前提を、AI自身が置いていました。これは測った数字ではありません。試験のために仮に置いた前提です。試験の中の前提がそのまま質問を足す理由に使われると、仮の数字が、事実のように見えてしまいます。</div>
+<p>だから、仮に置いた前提には、仮だと書きます。測った数字と並べたとき、見分けが付くことが目的です。読者の確認票でも、既定の横に「仮」の印があれば、後から数を測り直す順番を決められます。</p>
+
+<h2>明日から始める4段階の実践パス</h2>
+<p>5つの原則は、一度に作らなくて構いません。次の4段階なら、小さく始められます。</p>
+<div class="a-table-wrap"><table class="a-table">
+<tr><th>段階</th><th>時期</th><th>やること</th></tr>
+<tr><td>段階1</td><td>今日</td><td>直近の確認票を1枚選び、過去の回答を質問ごとに並べる。相手ごとに答えが割れた質問と、全員が同じ答えだった質問を数える</td></tr>
+<tr><td>段階2</td><td>今週</td><td>全員が同じ答えだった質問を、質問から外して一覧にする。間違えたときに重いものは、一覧の目立つ場所に、何を既定にしたかを言葉で書く</td></tr>
+<tr><td>段階3</td><td>今月</td><td>既定ごとに、測った数字か、仮の前提か、誰が決めたかを書く。AIへの依頼文に、下の1文を足す</td></tr>
+<tr><td>段階4</td><td>毎回</td><td>質問を足す案が出たら、足す前に「割れるか」と「既定で済まないか」を見る。相手が直した既定は、割れている印として見直す</td></tr>
+</table></div>
+
+<h2>AIへの頼み方の1文</h2>
+<p>段階3で足す1文の例です。そのまま写して使えます。</p>
+<div class="a-note">確認事項を挙げるときは、質問にする前に、答えが相手ごとに割れるかを1つずつ判定してください。割れないものは質問にせず、既定の案と出どころを添えた一覧に回してください。間違えたときに重いものは、その一覧の上に分けて書いてください。</div>
+<p>この1文を足しても、AIが守る保証にはなりません。出てきた一覧は、段階1で数えた結果と見比べて確かめてください。</p>
+
+<h2>よくある失敗</h2>
+<p><strong>①既定にして、見せない</strong>　聞かないことが、隠すことになる形です。重いものの既定が目に入らない場所にあると、相手は直すきっかけがありません。</p>
+<p><strong>②効くから、質問として足す</strong>　試験で効いた質問は、足す理由に見えます。既定にすれば同じ効果が出ないかを先に見ます。</p>
+<p><strong>③仮の前提を、測った数字のように書く</strong>　試験のために置いた前提が、一覧の既定の出どころに混ざる形です。仮と測ったの2つは、別の欄に書き分けます。</p>
+<p><strong>④割れるかを、書き手の感覚で決める</strong>　私たちの揚げ油と衣の例も、私たちがそう置いたものです。読者は、自社の過去の回答を数えて決めます。</p>
+<p><strong>⑤直し方が重い</strong>　一覧に出しても、直すのに文章を書かせる形では、相手の手間は減りません。選ぶだけで直せる形にします。</p>
+
+<h2>まとめ</h2>
+<ul>
+<li>AIに確認の質問を作らせると、誰に聞いても同じ答えになることまで質問に並ぶことがある。質問が増えると、相手の手間が増える</li>
+<li>設計は「既定を置いて、違うところだけ直してもらう」。分け方は、答えが割れるかと、間違えたときの重さの2軸</li>
+<li>原則1：質問を足す前に、答えが相手ごとに割れるかを見る。自社の過去の回答を並べて数える</li>
+<li>原則2：割れないものは質問にせず、既定として一覧で見せる。直し方は選ぶだけにする</li>
+<li>原則3：既定は隠さない。安全、お金、契約に関わる重いものほど、目立つ場所に言葉で出す</li>
+<li>原則4：効く質問でも、足す前に既定で済まないかを見る。既定なら質問は増えない</li>
+<li>原則5：既定に出どころを書く。測った数字、仮の前提、決めた人を分ける</li>
+<li>実践は4段階。今日は数え、今週は一覧にし、今月は出どころと依頼文を足し、毎回、足す前に見る</li>
+</ul>
+
+
+<div class="a-cta">
+  <p style="font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--text)">お客さまや現場への確認を、既定と質問に分け、相手が違うところだけ直せば済む形にするところまで含めて、AIを業務に組み込む設計を、現場に入って構築します。</p>
+  <p><strong>NGraphでは、AI現場実装（FDE）を承っております。ご依頼は随時募集しています。</strong></p>
+  <a href="/entry" class="btn btn-ghost">お問い合わせ</a>
+  <p style="margin-top:14px;font-size:.78rem">お気軽にDMください。XのDMでも受け付けています：<a href="https://x.com/japan19840824" target="_blank" rel="noopener" style="color:var(--accent);border-bottom:1px solid var(--accent)">@japan19840824</a></p>
+  <p style="margin-top:10px;font-size:.82rem">くわしくは<a href="/fde/" style="color:var(--accent);border-bottom:1px solid var(--accent)">AI現場実装（FDE）</a>のページへ。あわせて読みたい記事：<a href="/blog/k-task-done" style="color:var(--accent);border-bottom:1px solid var(--accent)">AIの「できました」は、終わったという意味ではない——任せた仕事の完了を、人の側で決める設計</a>／<a href="/blog/k-rule-origin" style="color:var(--accent);border-bottom:1px solid var(--accent)">AIが埋めた細部は、翌日には会社の決まりになっている——手順書の1行ずつに「誰が決めたか」を書く設計</a></p>
+</div>
+
+<div class="a-src">補足：<br>
+・ここに書いた出来事は、自社の社内記録によるもので、他社の状況を示すものではありません<br>
+・この記事の形は決めた内容を書いたもので、運用した成果を示すものではありません</div>
+
+
+
+  <a href="/blog/" class="a-back">← ブログ一覧に戻る</a>
+</article>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
+      <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
+      <a href="/entry" class="footer-cta">お問い合わせ →</a>
+    </div>
+    <nav class="footer-nav" aria-label="サイトマップ">
+      <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>
+      <div><h4>プロダクト</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="/company#tech">構造化技術</a></div>
+      <div><h4>記事・無料ツール</h4><a href="/blog/">ブログ</a><a href="/cases/">企業分析（アルケー）</a><a href="/film-kit/">AI動画キット（FilmKit）</a></div>
+      <div><h4>会社</h4><a href="/company">会社概要</a><a href="/recruit">採用</a><a href="/entry">お問い合わせ</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="規約"><a href="/privacy">プライバシーポリシー</a><a href="/legal">特定商取引法に基づく表記</a><a href="/en/">English</a></nav>
+  </div>
+</footer>
+<script>
+</script>
+</body>
+</html>
