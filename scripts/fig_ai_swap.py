@@ -258,13 +258,14 @@ if not SP:
     out.append("</g>")
     cap_y = 36
     for x, a_, b in [(gx, "会社の正本", "箱はそのまま残る"), (dcx, "AI", "つまみで選ぶ"),
-                     (px_ + pw_ / 2, "印刷機", "マットが回す"), (sx + sw / 2, "出てくる書類", "どのAIでも同じ正本から")]:
+                     (px_ + pw_ / 2, "印刷機", ""), (sx + sw / 2, "出てくる書類", "どのAIでも同じ正本から")]:
         out.append(text(x, cap_y, a_, "as-cap"))
-        out.append(text(x, cap_y + 24, b, "as-cap2"))
+        if b:
+            out.append(text(x, cap_y + 24, b, "as-cap2"))
     knob = (-60, -25, 25, 60)
     vb = "0 10 860 336"
 else:
-    # 縦に並べる：正本 → ダイヤル → 印刷機（左でマットが回す 右に書類が積み重なる）
+    # 縦に並べる：正本 → ダイヤル → 印刷機（左でマットがハンドルを回す 右に書類が積み重なる）
     out.append(text(300, 40, "会社の正本", "as-cap"))
     out.append(text(300, 72, "箱はそのまま残る", "as-cap2"))
     oy = 238
@@ -300,7 +301,6 @@ else:
     out.append("</g>")
     cy = floor + 54
     out.append(text(150, cy, "印刷機", "as-cap"))
-    out.append(text(150, cy + 34, "マットが回す", "as-cap2"))
     out.append(text(440, cy, "出てくる書類", "as-cap"))
     out.append(text(440, cy + 34, "どのAIでも同じ正本から", "as-cap2"))
     knob = (36, 72, 108, 142)
