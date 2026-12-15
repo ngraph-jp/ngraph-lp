@@ -18,6 +18,10 @@
 #     積まれた紙は3回り（PCYC×3）で3枚まで増えて 静かに消えて また始まる。飛ぶ紙と積まれた紙は この SVG の上へはみ出して描く（.as-svg は overflow:visible）
 #     上の図と下の図は間を空けずに並ぶので 上の図の座標 y から YB（上の図の下の端）を引くと この図の座標になる
 #     止めた絵では 箱の上に紙が2枚ずつ積まれ 受け皿から箱へ点線の弧が1本
+# 同日の直し（本人 音声）「書類が出てくるパターンが3つか4つぐらいしかないから 全部のマスにそれぞれ入るぐらい あと権限とかも含めて」
+#   → 書類を9種類にして 9つの箱に1枚ずつ入る。ハンドル1回転で1枚出て 受け皿で少し止まり 自分の箱へ飛ぶ（9回転で一回り）
+#     紙の左の帯は「何の情報か」の色（A 紺 B 灰 C 金。上の図の箱と同じ） 紙の下の段に「見る人」と権限の札（本人だけ その部署の人 全員が見る。上の図の軸の言葉と同じ）
+#     止めた絵では 受け皿の横に3枚（権限の3段階が1枚ずつ）
 # 使い方: python3 -I scripts/fig_ai_swap.py pc  /  python3 -I scripts/fig_ai_swap.py sp
 #   index.html の fig:axes の中 2つの軸の図のすぐ下に貼る。他社AIはロゴを使わず名前の文字だけ。
 import math
@@ -31,11 +35,17 @@ PAL = {
     1: ("#e3e6ea", "#5b6675", "#46505c"),
     2: ("#f3e9cf", "#c8a24a", "#a8862f"),
 }
-JOBS = ["見積書", "設計図", "議事録", "お客さまへの返事"]
+# 書類の名前と 入る箱 (列 i: A自社 B相手 C一般, 行 j: Z個人 Y部署 X全社)。出てくる順
+JOBS = [("見積書", 1, 1), ("議事録", 0, 1), ("お客さまへの返事", 1, 0),
+        ("社内のお知らせ", 0, 2), ("設計図", 2, 1), ("補助金のまとめ", 2, 2),
+        ("自分の手順メモ", 0, 0), ("取引先の台帳", 1, 2), ("調べものメモ", 2, 0)]
+NJ = len(JOBS)
+SEE = ["本人だけ", "その部署の人", "全員が見る"]  # 行 j ごとの見る人（fig_two_axes.py の ROWS と同じ言葉）
+STILL = [0, 2, 3]  # 止めた絵で受け皿の横に並べる書類（権限の3段階が1枚ずつ）
 AIS = ["Claude", "ChatGPT", "Gemini"]  # 窓の中の札。index.html の as-ai の動きで入れ替わる
-PCYC = 14   # 印刷の一回り：ハンドル4回転（8秒）で4枚 そのあと1枚ずつ上の箱へ飛ぶ
-FLY0, FLYGAP, FLYDUR = 8.4, 0.75, 1.1  # 1枚目が飛び立つ秒 次の紙までの間 飛ぶ長さ
-TARGETS = [(1, 1), (2, 1), (0, 1), (1, 0)]  # JOBS の順に (列 i: A B C, 行 j: Z Y X)
+PCYC = 21   # 印刷の一回り：ハンドル9回転（18秒）で9枚 1枚ずつ自分の箱へ飛ぶ そのあと少し休む
+WAIT, FLYDUR = 2.3, 1.1  # 1回転の始めから飛び立つまでの秒 飛ぶ長さ
+TARGETS = [(i, j) for _, i, j in JOBS]
 REV = 2     # ハンドル1回転の秒数
 TH_S = 270  # 止めた絵のハンドルの角度（握り手が真上）
 # マットの絵（matt-crank-*.webp）の元の大きさと 要の点（元の絵の座標）
@@ -62,7 +72,7 @@ def wire(d):
     return [f'<path d="{d}" class="as-cable"/>', f'<path d="{d}" class="as-flow"/>']
 
 
-def printer(x, y, w, h, slot_cy):
+def printer(x, y, w, h, slot_cy, slot_h):
     """印刷機：上に紙の差し込み（線の右） 窓の中にAIの札 右の側面に紙の出口"""
     o = []
     for k, (dx, ang) in enumerate([(w * 0.52, -7), (w * 0.60, -3)]):
@@ -84,7 +94,7 @@ def printer(x, y, w, h, slot_cy):
     o.append(rrect(x + w / 2 - pw2 / 2, py2, pw2, ph2, 6 if SP else 4, "as-plate"))
     o.append(text(x + w / 2, py2 + ph2 / 2 + (34 if SP else 20) * 0.36, "AI", "as-plate-t"))
     o.append(f'<rect x="{x + 14:.1f}" y="{y + h - 26:.1f}" width="{w - 28:.1f}" height="6" rx="3" class="as-pr-line"/>')
-    o.append(rrect(x + w - 5, slot_cy - 32, 10, 64, 4, "as-slot"))
+    o.append(rrect(x + w - 5, slot_cy - slot_h / 2, 10, slot_h, 4, "as-slot"))
     return o
 
 
@@ -135,21 +145,33 @@ def pose(th, H, S0, P, r, lean=0.6):
     return math.degrees(phi), math.degrees(a), math.hypot(*v) / math.hypot(*v0)
 
 
-def paper(n, x, y, w, h, name, fs, cls=None):
+def paper(n, x, y, w, h, job, fs, cls=None):
+    """書類1枚：左の帯（何の情報かの色） 上の段に名前 下の段に「見る人」と権限の札"""
+    name, i, j = job
     f = 14 if not SP else 18
     d = f"M{x:.1f},{y:.1f} H {x + w - f:.1f} L {x + w:.1f},{y + f:.1f} V {y + h:.1f} H {x:.1f} Z"
     o = [f'<g class="{cls or f"as-paper as-pp{n}-{MODE}"}">']
     o.append(f'<path d="{d}" class="as-sheet"/>')
     o.append(f'<path d="M{x + w - f:.1f},{y:.1f} V {y + f:.1f} H {x + w:.1f}" class="as-sheet-fold"/>')
-    lx = x + (12 if not SP else 20)
-    o.append(f'<rect x="{lx:.1f}" y="{y + h / 2 - (13 if SP else 10):.1f}" width="{4 if not SP else 5}" height="{26 if SP else 20}" rx="2" class="as-sheet-mark"/>')
-    o.append(text(lx + (12 if not SP else 16), y + h / 2 + fs * 0.36, name, "as-job-name", "start"))
+    if SP:
+        lx, bw, pad, nb, sfs, cy0, ch, gap = x + 20, 5, 14, 46, 22, 64, 36, 10
+    else:
+        lx, bw, pad, nb, sfs, cy0, ch, gap = x + 12, 4, 10, 26, 12, 36, 19, 6
+    o.append(f'<rect x="{lx:.1f}" y="{y + pad:.1f}" width="{bw}" height="{h - 2 * pad:.1f}" rx="2" class="as-sheet-mark as-mk{i}"/>')
+    tx = lx + bw + (12 if SP else 9)
+    o.append(text(tx, y + nb, name, "as-job-name", "start"))
+    # 権限：「見る人」と札
+    o.append(text(tx, y + cy0 + ch / 2 + sfs * 0.36, "見る人", "as-see-l", "start"))
+    cx = tx + 3 * sfs + gap
+    cw = len(SEE[j]) * sfs + (24 if SP else 14)
+    o.append(rrect(cx, y + cy0, cw, ch, ch / 2, f"as-see as-see{j}"))
+    o.append(text(cx + cw / 2, y + cy0 + ch / 2 + sfs * 0.36, SEE[j], "as-see-t"))
     o.append("</g>")
     return o
 
 
 def anim_css(H, S0, P, r, papers, takeoff):
-    """この図だけの動き。papers は (隠れた所からの dx, 出口の高さまでの dy) を4枚分"""
+    """この図だけの動き。papers は (隠れた所からの dx, 出口の高さまでの dy) を書類の数だけ"""
     beta = math.degrees(math.atan2(P[1] - S0[1], P[0] - S0[0]))
 
     def tr(th_deg):
@@ -161,8 +183,8 @@ def anim_css(H, S0, P, r, papers, takeoff):
            f".as-torso-{MODE}{{transform-box:view-box;transform-origin:{H[0]:.1f}px {H[1]:.1f}px;transform:{t0}}}",
            f".as-arms-{MODE}{{transform-box:view-box;transform-origin:{S0[0]:.1f}px {S0[1]:.1f}px;transform:{a0}}}",
            f".as-wheel-{MODE}{{transform-box:view-box;transform-origin:{P[0]:.1f}px {P[1]:.1f}px;transform:rotate({TH_S}deg)}}"]
-    end = 4 * REV / PCYC * 100  # 4回転が終わる所（%）
-    steps = 48
+    end = NJ * REV / PCYC * 100  # 9回転が終わる所（%）
+    steps = 12 * NJ
     kt, ka = [], []
     for i in range(steps + 1):
         pc = i / steps * end
@@ -173,7 +195,7 @@ def anim_css(H, S0, P, r, papers, takeoff):
     ka.append(f"100%{{transform:{a0}}}")
     css.append(f"@keyframes as-lean-{MODE}{{{''.join(kt)}}}")
     css.append(f"@keyframes as-reach-{MODE}{{{''.join(ka)}}}")
-    css.append(f"@keyframes as-spin-{MODE}{{0%{{transform:rotate({TH_S}deg)}}{end:.2f}%,100%{{transform:rotate({TH_S + 1440}deg)}}}}")
+    css.append(f"@keyframes as-spin-{MODE}{{0%{{transform:rotate({TH_S}deg)}}{end:.2f}%,100%{{transform:rotate({TH_S + 360 * NJ}deg)}}}}")
     run = ["@media (prefers-reduced-motion:no-preference){",
            f".as-torso-{MODE}{{animation:as-lean-{MODE} {PCYC}s linear infinite}}",
            f".as-arms-{MODE}{{animation:as-reach-{MODE} {PCYC}s linear infinite}}",
@@ -198,8 +220,9 @@ if not SP:
     pw_, ph_ = 150, 206
     px_, py_ = X0 - pw_ * 0.3, 74
     slot_cy = py_ + 66
+    sw, sh = 256, 64
     out += wire(f"M{X0},0 V {py_}")
-    out += printer(px_, py_, pw_, ph_, slot_cy)
+    out += printer(px_, py_, pw_, ph_, slot_cy, sh + 10)
     floor = py_ + ph_
     HM = 158
     k = HM / MH
@@ -207,9 +230,10 @@ if not SP:
     m_o, H, S0, P, r = matt(mx0, floor - HM, HM)
     out += wheel(P, r)
     out += m_o
-    sw, sh, sx = 200, 46, px_ + pw_ + 8
+    sx = px_ + pw_ + 8
     out += tray(px_ + pw_, sx + sw + 24, floor)
-    ys = [floor - 2 - sh - 40 * n for n in range(4)]
+    y0 = floor - 2 - sh
+    ys_still = [y0 - (sh + 8) * k for k in range(3)]
     fs = 17
     vb = f"0 0 {W} {floor + 14:.0f}"
 else:
@@ -217,8 +241,9 @@ else:
     pw_, ph_ = 200, 300
     px_, py_ = X0 - pw_ * 0.3, 86
     slot_cy = py_ + 92
+    sw, sh = 310, 112
     out += wire(f"M{X0},0 V {py_}")
-    out += printer(px_, py_, pw_, ph_, slot_cy)
+    out += printer(px_, py_, pw_, ph_, slot_cy, sh + 10)
     floor = py_ + ph_
     HM = 300
     k = HM / MH
@@ -226,18 +251,21 @@ else:
     m_o, H, S0, P, r = matt(mx0, floor - HM, HM)
     out += wheel(P, r)
     out += m_o
-    sw, sh, sx = 310, 74, px_ + pw_ + 10
+    sx = px_ + pw_ + 10
     out += tray(px_ + pw_, W - 2, floor)
-    ys = [floor - 2 - sh - 58 * n for n in range(4)]
+    y0 = floor - 2 - sh
+    ys_still = [y0 - (sh + 10) * k for k in range(3)]
     fs = 32
     vb = f"0 0 {W} {floor + 16:.0f}"
 out.append(f'<clipPath id="as-clip-{MODE}"><rect x="{px_ + pw_:.1f}" y="0" width="{W - px_ - pw_:.1f}" height="1000"/></clipPath>')
 out.append(f'<g clip-path="url(#as-clip-{MODE})">')
 papers = []
-for n, y in enumerate(ys):
-    out += paper(n, sx, y, sw, sh, JOBS[n], fs)
-    papers.append((-(sw + 14 + (sx - px_ - pw_)), slot_cy - (y + sh / 2)))
+for n in range(NJ):  # 動く絵の書類：みな受け皿の同じ所に出て そこから飛ぶ
+    out += paper(n, sx, y0, sw, sh, JOBS[n], fs)
+    papers.append((-(sw + 14 + (sx - px_ - pw_)), slot_cy - (y0 + sh / 2)))
 out.append("</g>")
+for k, n in enumerate(STILL):  # 止めた絵の書類（動く絵では隠す）
+    out += paper(n, sx, ys_still[k], sw, sh, JOBS[n], fs, cls="as-still")
 
 # ── 書類が上の記録の箱へ飛んで 箱の上に積み上がる ──
 # 上の図の座標（scripts/fig_two_axes.py と同じ値）。この図の y=0 は上の図の下の端 YB
@@ -252,8 +280,8 @@ def apt(a, v, h=0.0):
 
 FP, INSET, TH = (38, 3, 8) if SP else (24, 6, 4)  # 積む紙の大きさ 箱の奥の角からの距離 1枚の厚み
 SUPER = 3 * PCYC
-order = [3, 2, 1, 0]  # 受け皿の上の紙から飛ぶ
-t_off = {n: FLY0 + FLYGAP * k for k, n in enumerate(order)}
+order = list(range(NJ))  # 出た順に飛ぶ
+t_off = {n: n * REV + WAIT for n in order}
 t_land = {n: t_off[n] + FLYDUR for n in order}
 pct = lambda t, cyc=PCYC: t / cyc * 100
 
@@ -301,8 +329,8 @@ for n in order:
         extra_run.append(f".as-st{n}{k}-{MODE}{{animation:as-st{n}{k}-{MODE} {SUPER}s ease-out infinite}}")
 
 # 止めた絵だけに見せる 受け皿から箱への点線の弧（動く絵では隠す）
-st0 = (sx + sw / 2, ys[3])
-en0 = sheet_layer(*TARGETS[3], 2)[3]
+st0 = (sx + sw / 2, ys_still[2])
+en0 = sheet_layer(*TARGETS[STILL[2]], 2)[3]
 c1 = ((st0[0] + en0[0]) / 2 + 60, en0[1] - 90)
 out.append(f'<path d="M{st0[0]:.1f},{st0[1] - 6:.1f} Q {c1[0]:.1f},{c1[1]:.1f} {en0[0]:.1f},{en0[1] - 10:.1f}" class="as-trail"/>')
 tx, ty = en0[0] - c1[0], en0[1] - 10 - c1[1]
@@ -315,7 +343,7 @@ out.append(poly([(tipx, tipy), (tipx - ux * ah - uy * ah * 0.6, tipy - uy * ah +
 
 # 飛ぶ紙（受け皿の紙と同じ絵。飛び立つ瞬間に入れ替わる）
 for n in order:
-    y = ys[n]
+    y = y0
     cx0, cy0 = sx + sw / 2, y + sh / 2
     ex, ey = sheet_layer(*TARGETS[n], 1)[3]
     c1 = ((cx0 + ex) / 2 + (40 if SP else 30), ey - (150 if SP else 110))
@@ -341,8 +369,9 @@ css, run = anim_css(H, S0, P, r, papers, {n: pct(t_off[n]) for n in order})
 style = "<style>" + "".join(css + extra_css + run + extra_run) + "}</style>"
 
 label = ("上の記録の箱から線が下りて印刷機につながる図。印刷機の窓の中にAIの札があり Claude ChatGPT Gemini と入れ替わる。"
-         "マットの小人が横のハンドルを握って回すと 1回転ごとに書類（見積書 設計図 議事録 お客さまへの返事）が出口から1枚ずつ出て 受け皿に積み重なる。"
-         "受け皿にたまった書類は 1枚ずつ上の記録の箱へ飛んで入り 箱の上に積み上がる。"
+         "マットの小人が横のハンドルを握って回すと 1回転ごとに書類が出口から1枚ずつ出て 上の9つの箱のどれかへ飛んで入り 箱の上に積み上がる。"
+         "書類は9種類で 見積書はY×B 議事録はY×A お客さまへの返事はZ×B 社内のお知らせはX×A 設計図はY×C 補助金のまとめはX×C 自分の手順メモはZ×A 取引先の台帳はX×B 調べものメモはZ×C に入る。"
+         "どの書類にも見る人の札が付いていて 本人だけ その部署の人 全員が見る のどれかが書いてある。"
          "AIが入れ替わっても 同じ記録から同じ書類が出て 記録に戻って会社の資産として貯まっていく")
 cls = "as-svg as-sp-svg" if SP else "as-svg as-pc-svg"
 print(f'<svg class="{cls}" viewBox="{vb}" role="img" aria-label="{label}">\n{style}\n' + "\n".join(out) + "\n</svg>")
