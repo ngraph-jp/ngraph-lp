@@ -12,6 +12,12 @@
 #     viewBox の横幅は上の図と同じ（pc 1170 / sp 980）。線は x=507（上の図の床の手前の角）から下りる
 # 動きの CSS は SVG の中の <style> に入れる（pc と sp で位置が違うため）。色と大きさと AI の札の入れ替わりは index.html。
 # 動きを減らす設定の人には止めた絵（札は Claude 書類は4枚とも積まれている）
+# 同日の直し（本人 音声）「アウトプットしてある書類が 2つの軸に ヒュンヒュンインって入っていくアニメーション」「積み上がるみたいなイメージ」
+#   → 受け皿に4枚たまったら 上から順に1枚ずつ 弧を描いて上の図の箱へ飛び 小さくなって箱の上に入る。入った箱が金色に光り 箱の上に紙が1枚積まれる
+#     行き先: 見積書→Y×B（単価・取引の状態） 設計図→Y×C（部署で集めた資料） 議事録→Y×A（売上・決まったこと） お客さまへの返事→Z×B（担当先のメモ）
+#     積まれた紙は3回り（PCYC×3）で3枚まで増えて 静かに消えて また始まる。飛ぶ紙と積まれた紙は この SVG の上へはみ出して描く（.as-svg は overflow:visible）
+#     上の図と下の図は間を空けずに並ぶので 上の図の座標 y から YB（上の図の下の端）を引くと この図の座標になる
+#     止めた絵では 箱の上に紙が2枚ずつ積まれ 受け皿から箱へ点線の弧が1本
 # 使い方: python3 -I scripts/fig_ai_swap.py pc  /  python3 -I scripts/fig_ai_swap.py sp
 #   index.html の fig:axes の中 2つの軸の図のすぐ下に貼る。他社AIはロゴを使わず名前の文字だけ。
 import math
@@ -27,7 +33,9 @@ PAL = {
 }
 JOBS = ["見積書", "設計図", "議事録", "お客さまへの返事"]
 AIS = ["Claude", "ChatGPT", "Gemini"]  # 窓の中の札。index.html の as-ai の動きで入れ替わる
-PCYC = 12   # 印刷の一回り：ハンドル4回転（8秒）で4枚 そのあと少し止まって消える
+PCYC = 14   # 印刷の一回り：ハンドル4回転（8秒）で4枚 そのあと1枚ずつ上の箱へ飛ぶ
+FLY0, FLYGAP, FLYDUR = 8.4, 0.75, 1.1  # 1枚目が飛び立つ秒 次の紙までの間 飛ぶ長さ
+TARGETS = [(1, 1), (2, 1), (0, 1), (1, 0)]  # JOBS の順に (列 i: A B C, 行 j: Z Y X)
 REV = 2     # ハンドル1回転の秒数
 TH_S = 270  # 止めた絵のハンドルの角度（握り手が真上）
 # マットの絵（matt-crank-*.webp）の元の大きさと 要の点（元の絵の座標）
@@ -127,10 +135,10 @@ def pose(th, H, S0, P, r, lean=0.6):
     return math.degrees(phi), math.degrees(a), math.hypot(*v) / math.hypot(*v0)
 
 
-def paper(n, x, y, w, h, name, fs):
+def paper(n, x, y, w, h, name, fs, cls=None):
     f = 14 if not SP else 18
     d = f"M{x:.1f},{y:.1f} H {x + w - f:.1f} L {x + w:.1f},{y + f:.1f} V {y + h:.1f} H {x:.1f} Z"
-    o = [f'<g class="as-paper as-pp{n}-{MODE}">']
+    o = [f'<g class="{cls or f"as-paper as-pp{n}-{MODE}"}">']
     o.append(f'<path d="{d}" class="as-sheet"/>')
     o.append(f'<path d="M{x + w - f:.1f},{y:.1f} V {y + f:.1f} H {x + w:.1f}" class="as-sheet-fold"/>')
     lx = x + (12 if not SP else 20)
@@ -140,7 +148,7 @@ def paper(n, x, y, w, h, name, fs):
     return o
 
 
-def anim_css(H, S0, P, r, papers):
+def anim_css(H, S0, P, r, papers, takeoff):
     """この図だけの動き。papers は (隠れた所からの dx, 出口の高さまでの dy) を4枚分"""
     beta = math.degrees(math.atan2(P[1] - S0[1], P[0] - S0[0]))
 
@@ -177,11 +185,10 @@ def anim_css(H, S0, P, r, papers):
         hid = f"translate({hx:.0f}px,{sy:.0f}px)"
         pre = f"0%,{s0:.2f}%{{transform:{hid};opacity:1}}" if n else f"0%{{transform:{hid};opacity:1}}"
         css.append(f"@keyframes as-out{n}-{MODE}{{{pre}{s1:.2f}%{{transform:translate(0px,{sy:.0f}px)}}"
-                   f"{s2:.2f}%,90%{{transform:translate(0px,0px);opacity:1}}97%{{transform:translate(0px,0px);opacity:0}}"
-                   f"97.01%,100%{{transform:{hid};opacity:0}}}}")
+                   f"{s2:.2f}%,{takeoff[n]:.2f}%{{transform:translate(0px,0px);opacity:1}}{takeoff[n] + 0.01:.2f}%,99.9%{{transform:translate(0px,0px);opacity:0}}"
+                   f"100%{{transform:{hid};opacity:0}}}}")
         run.append(f".as-pp{n}-{MODE}{{animation:as-out{n}-{MODE} {PCYC}s cubic-bezier(.35,.6,.35,1) infinite}}")
-    run.append("}")
-    return "<style>" + "".join(css + run) + "</style>"
+    return css, run
 
 
 out = []
@@ -232,8 +239,110 @@ for n, y in enumerate(ys):
     papers.append((-(sw + 14 + (sx - px_ - pw_)), slot_cy - (y + sh / 2)))
 out.append("</g>")
 
+# ── 書類が上の記録の箱へ飛んで 箱の上に積み上がる ──
+# 上の図の座標（scripts/fig_two_axes.py と同じ値）。この図の y=0 は上の図の下の端 YB
+AX_OX, AX_OY, AX_S, AX_P = 190, 440, 110, 128
+AX_H = {0: 56, 1: 112, 2: 168}
+YB = 790 if SP else 660
+
+
+def apt(a, v, h=0.0):
+    return (AX_OX + (a + v) * C30, AX_OY + (a - v) * 0.5 - h - YB)
+
+
+FP, INSET, TH = (40, 12, 7) if SP else (28, 11, 4)  # 積む紙の大きさ 箱の奥の角からの距離 1枚の厚み
+SUPER = 3 * PCYC
+order = [3, 2, 1, 0]  # 受け皿の上の紙から飛ぶ
+t_off = {n: FLY0 + FLYGAP * k for k, n in enumerate(order)}
+t_land = {n: t_off[n] + FLYDUR for n in order}
+pct = lambda t, cyc=PCYC: t / cyc * 100
+
+
+def sheet_layer(i, j, k):
+    """箱 (i, j) の上 k 枚目の紙（奥の角の近く。少しずつずらして積む）。上の面の点と中心を返す"""
+    a0, v1, h = i * AX_P, j * AX_P + AX_S, AX_H[j]
+    da = INSET + (2 if k % 2 else 0)
+    dv = INSET + (1 if k == 2 else 0)
+    hb, ht = h + k * TH, h + (k + 1) * TH
+    q = [(a0 + da, v1 - dv - FP), (a0 + da + FP, v1 - dv - FP), (a0 + da + FP, v1 - dv), (a0 + da, v1 - dv)]
+    top = [apt(a, v, ht) for a, v in q]
+    # 見える側面：手前の2辺（a が大きい辺 と v が小さい辺）
+    sideR = [apt(*q[1], ht), apt(*q[2], ht), apt(*q[2], hb), apt(*q[1], hb)]
+    sideL = [apt(*q[0], ht), apt(*q[1], ht), apt(*q[1], hb), apt(*q[0], hb)]
+    cx = sum(x for x, _ in top) / 4
+    cy = sum(y for _, y in top) / 4
+    return top, sideL, sideR, (cx, cy)
+
+
+def face(i, j):
+    a0, a1, v0, v1, h = i * AX_P, i * AX_P + AX_S, j * AX_P, j * AX_P + AX_S, AX_H[j]
+    return [apt(a0, v0, h), apt(a1, v0, h), apt(a1, v1, h), apt(a0, v1, h)]
+
+
+extra_css, extra_run = [], []
+# 入った箱が光る
+for n in order:
+    i, j = TARGETS[n]
+    out.append(poly(face(i, j), "#c8a24a", f' class="as-glow as-glow{n}-{MODE}"'))
+    L = pct(t_land[n])
+    extra_css.append(f"@keyframes as-glow{n}-{MODE}{{0%,{L - 1:.2f}%{{opacity:0}}{L:.2f}%{{opacity:.42}}{L + 7:.2f}%,100%{{opacity:0}}}}")
+    extra_run.append(f".as-glow{n}-{MODE}{{animation:as-glow{n}-{MODE} {PCYC}s linear infinite}}")
+# 箱の上に積まれた紙（3回りで3枚）
+for n in order:
+    i, j = TARGETS[n]
+    for k in range(3):
+        top, sL, sR, _ = sheet_layer(i, j, k)
+        c = f"as-stack as-st{n}{k}-{MODE}" + (" as-st-late" if k == 2 else "")
+        out.append(f'<g class="{c}">' + poly(sL, "#e6e9ee") + poly(sR, "#d4d9e0") +
+                   poly(top, "#ffffff", ' stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"') + "</g>")
+        A = pct(k * PCYC + t_land[n], SUPER)
+        extra_css.append(f"@keyframes as-st{n}{k}-{MODE}{{0%,{A - 0.05:.2f}%{{opacity:0;transform:translateY(-14px)}}"
+                         f"{A + 0.9:.2f}%,96%{{opacity:1;transform:none}}100%{{opacity:0;transform:none}}}}")
+        extra_run.append(f".as-st{n}{k}-{MODE}{{animation:as-st{n}{k}-{MODE} {SUPER}s ease-out infinite}}")
+
+# 止めた絵だけに見せる 受け皿から箱への点線の弧（動く絵では隠す）
+st0 = (sx + sw / 2, ys[3])
+en0 = sheet_layer(*TARGETS[3], 2)[3]
+c1 = ((st0[0] + en0[0]) / 2 + 60, en0[1] - 90)
+out.append(f'<path d="M{st0[0]:.1f},{st0[1] - 6:.1f} Q {c1[0]:.1f},{c1[1]:.1f} {en0[0]:.1f},{en0[1] - 10:.1f}" class="as-trail"/>')
+tx, ty = en0[0] - c1[0], en0[1] - 10 - c1[1]
+tl = math.hypot(tx, ty)
+ux, uy = tx / tl, ty / tl
+ah = 16 if SP else 10
+tipx, tipy = en0[0], en0[1] - 10
+out.append(poly([(tipx, tipy), (tipx - ux * ah - uy * ah * 0.6, tipy - uy * ah + ux * ah * 0.6),
+                 (tipx - ux * ah + uy * ah * 0.6, tipy - uy * ah - ux * ah * 0.6)], "#c8a24a", ' class="as-trail-tip"'))
+
+# 飛ぶ紙（受け皿の紙と同じ絵。飛び立つ瞬間に入れ替わる）
+for n in order:
+    y = ys[n]
+    cx0, cy0 = sx + sw / 2, y + sh / 2
+    ex, ey = sheet_layer(*TARGETS[n], 1)[3]
+    c1 = ((cx0 + ex) / 2 + (40 if SP else 30), ey - (150 if SP else 110))
+    out += paper(n, sx, y, sw, sh, JOBS[n], fs, cls=f"as-fly as-fly{n}-{MODE}")
+    T0, T1 = pct(t_off[n]), pct(t_land[n])
+    kf = [f"0%,{T0 - 0.01:.2f}%{{opacity:0;transform:none}}"]
+    steps = 12
+    for q in range(steps + 1):
+        u = q / steps
+        e = 2 * u * u if u < .5 else 1 - 2 * (1 - u) ** 2
+        bx = (1 - e) ** 2 * cx0 + 2 * (1 - e) * e * c1[0] + e * e * ex
+        by = (1 - e) ** 2 * cy0 + 2 * (1 - e) * e * c1[1] + e * e * ey
+        sc = 1 - 0.82 * e
+        rt = -14 * math.sin(math.pi * e)
+        op = 1 if u < .82 else max(0.0, 1 - (u - .82) / .18)
+        kf.append(f"{T0 + (T1 - T0) * u:.2f}%{{opacity:{op:.2f};transform:translate({bx - cx0:.1f}px,{by - cy0:.1f}px) rotate({rt:.1f}deg) scale({sc:.3f})}}")
+    kf.append(f"{T1 + 0.01:.2f}%,100%{{opacity:0;transform:none}}")
+    extra_css.append(f".as-fly{n}-{MODE}{{transform-box:view-box;transform-origin:{cx0:.1f}px {cy0:.1f}px}}")
+    extra_css.append(f"@keyframes as-fly{n}-{MODE}{{{''.join(kf)}}}")
+    extra_run.append(f".as-fly{n}-{MODE}{{animation:as-fly{n}-{MODE} {PCYC}s linear infinite}}")
+
+css, run = anim_css(H, S0, P, r, papers, {n: pct(t_off[n]) for n in order})
+style = "<style>" + "".join(css + extra_css + run + extra_run) + "}</style>"
+
 label = ("上の記録の箱から線が下りて印刷機につながる図。印刷機の窓の中にAIの札があり Claude ChatGPT Gemini と入れ替わる。"
          "マットの小人が横のハンドルを握って回すと 1回転ごとに書類（見積書 設計図 議事録 お客さまへの返事）が出口から1枚ずつ出て 受け皿に積み重なる。"
-         "AIが入れ替わっても 同じ記録から同じ書類が出続ける")
+         "受け皿にたまった書類は 1枚ずつ上の記録の箱へ飛んで入り 箱の上に積み上がる。"
+         "AIが入れ替わっても 同じ記録から同じ書類が出て 記録に戻って会社の資産として貯まっていく")
 cls = "as-svg as-sp-svg" if SP else "as-svg as-pc-svg"
-print(f'<svg class="{cls}" viewBox="{vb}" role="img" aria-label="{label}">\n{anim_css(H, S0, P, r, papers)}\n' + "\n".join(out) + "\n</svg>")
+print(f'<svg class="{cls}" viewBox="{vb}" role="img" aria-label="{label}">\n{style}\n' + "\n".join(out) + "\n</svg>")
