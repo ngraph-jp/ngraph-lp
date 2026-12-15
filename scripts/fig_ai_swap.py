@@ -8,7 +8,7 @@
 # 同日の直し「マットが回すのテキストはいらない」
 # 同日の直し「今のだとAIの切り替え装置。マルチAI切り替えツールをうってるみたいにみえる。図は一つにして上の図から線で引っ張ってきて印刷機に繋がってる構成。印刷機っていうテキストはいらない」
 #   → 二つ目の箱 見出し AIを選ぶつまみ 説明の文字を外した。主役は上の記録の箱と 出てくる書類
-#     AIは印刷機の窓の中の小さな部品（名前の札がときどき入れ替わる）。入れ替わっても書類は出続ける
+#     箱の前に「AI」のプレート（同日 本人）。AIは印刷機の窓の中の小さな部品（名前の札がときどき入れ替わる）。入れ替わっても書類は出続ける
 #     viewBox の横幅は上の図と同じ（pc 1170 / sp 980）。線は x=507（上の図の床の手前の角）から下りる
 # 動きの CSS は SVG の中の <style> に入れる（pc と sp で位置が違うため）。色と大きさと AI の札の入れ替わりは index.html。
 # 動きを減らす設定の人には止めた絵（札は Claude 書類は4枚とも積まれている）
@@ -70,6 +70,11 @@ def printer(x, y, w, h, slot_cy):
     fs = 28 if SP else 15
     for n, name in enumerate(AIS):
         o.append(text(cx + cw / 2, wy + 6 + ch / 2 + fs * 0.36, name, f"as-ai as-ai{n}"))
+    # 箱の前に「AI」のプレート（本人 12-15「印刷機の箱にAIってプレート付けよう」）
+    pw2, ph2 = (96, 50) if SP else (60, 30)
+    py2 = wy + wh + (30 if SP else 22)
+    o.append(rrect(x + w / 2 - pw2 / 2, py2, pw2, ph2, 6 if SP else 4, "as-plate"))
+    o.append(text(x + w / 2, py2 + ph2 / 2 + (34 if SP else 20) * 0.36, "AI", "as-plate-t"))
     o.append(f'<rect x="{x + 14:.1f}" y="{y + h - 26:.1f}" width="{w - 28:.1f}" height="6" rx="3" class="as-pr-line"/>')
     o.append(rrect(x + w - 5, slot_cy - 32, 10, 64, 4, "as-slot"))
     return o
