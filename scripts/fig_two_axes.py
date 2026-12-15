@@ -1,12 +1,19 @@
-# トップの「2つの軸で整理する」の立体図（SVG）を作る。2026-12-15 本人「デザインテイスト整えてウェブサイトに載せる」
-# 使い方: python3 scripts/fig_two_axes.py > /tmp/two_axes.svg  （index.html の fig:axes に貼る）
-# 箱の高さ＝見る人の広さ。色は列（A 自社＝濃紺／B 相手＝墨グレー／C 一般＝金茶）。文字は SVG の座標の中に置く。
+# トップの「会社の記録は2つの軸で整理する」立体図（SVG）を作る。
+# 2026-12-15 本人「デザインテイスト整えてウェブサイトに載せる」→ 同日「ABCXYZが一緒にかかれてないといみない。俺のマットのキャラはグラフの周りに小人化しているイメージに」
+# 使い方: python3 -I scripts/fig_two_axes.py pc  /  python3 -I scripts/fig_two_axes.py sp
+#   pc はPC用（吹き出しも図の中）、sp はスマホ用（文字を大きく・箱の中は記号だけ・吹き出しはHTML）。index.html の fig:axes に貼る。
+# 軸は手前の2辺に置く。左手前の辺＝何の情報か（A 自社・B 相手・C 一般）、右手前の辺＝だれが見るか（Z 個人・Y 部署・X 全社）。2つの軸は手前の角で出会う。
+# 箱の高さ＝見る人の広さ。色は列（A 濃紺／B 墨グレー／C 金茶）。文字は SVG の座標の中に置く（画像に焼かない）。
 import math
+import sys
 
-C30, S30 = math.cos(math.radians(30)), 0.5
-S, GAP = 120, 22
+MODE = sys.argv[1] if len(sys.argv) > 1 else "pc"
+SP = MODE == "sp"
+C30 = math.cos(math.radians(30))
+S, GAP, M = 110, 18, 22
 P = S + GAP
-H = {0: 62, 1: 124, 2: 186}  # Z 個人 / Y 部署 / X 全社
+L = 3 * P - GAP
+H = {0: 56, 1: 112, 2: 168}  # Z 個人 / Y 部署 / X 全社
 ROWS = [("Z", "個人", "本人だけ"), ("Y", "部署", "その部署の人"), ("X", "全社", "全員が見る")]
 COLS = [("A", "自社", "jisha"), ("B", "相手", "aite"), ("C", "一般", "gaibu")]
 ITEMS = {
@@ -14,17 +21,17 @@ ITEMS = {
     (1, 0): "売上・決まったこと", (1, 1): "単価・取引の状態", (1, 2): "部署で集めた資料",
     (0, 0): "働き方・頼み方の好み", (0, 1): "担当先のメモ", (0, 2): "自分で集めた情報",
 }
-# 列の色（上面・左の面・右の面・上面の文字）
-PAL = {
+PAL = {  # 上面・手前左の面・手前右の面・上面の文字
     0: ("#dbe2ee", "#2a4170", "#1a2e52", "#1a2e52"),
     1: ("#e3e6ea", "#5b6675", "#46505c", "#2c343e"),
     2: ("#f3e9cf", "#c8a24a", "#a8862f", "#6f5412"),
 }
-OX, OY = 250, 400
+AXIS = "#46505c"
+OX, OY = 190, 440
 
 
 def pt(a, v, h=0.0):
-    return (OX + (a + v) * C30, OY + (a - v) * S30 - h)
+    return (OX + (a + v) * C30, OY + (a - v) * 0.5 - h)
 
 
 def poly(pts, fill, extra=""):
@@ -32,55 +39,108 @@ def poly(pts, fill, extra=""):
     return f'<polygon points="{d}" fill="{fill}"{extra}/>'
 
 
+def line(p, q, cls):
+    return f'<line x1="{p[0]:.1f}" y1="{p[1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}" class="{cls}"/>'
+
+
+def text(x, y, s, cls, anchor="start", fill=None):
+    f = f' fill="{fill}"' if fill else ""
+    return f'<text x="{x:.1f}" y="{y:.1f}" class="{cls}" text-anchor="{anchor}"{f}>{s}</text>'
+
+
 out = []
-# 床
-m = 26
-fl = [pt(-m, -m), pt(3 * P - GAP + m, -m), pt(3 * P - GAP + m, 3 * P - GAP + m), pt(-m, 3 * P - GAP + m)]
-out.append(poly(fl, "#ffffff", ' stroke="rgba(22,32,44,.22)" stroke-width="1"'))
+# 床と目地
+fl = [pt(-M, -M), pt(L + M, -M), pt(L + M, L + M), pt(-M, L + M)]
+out.append(poly(fl, "#ffffff", ' stroke="rgba(22,32,44,.18)" stroke-width="1"'))
 for k in (1, 2):
     g = k * P - GAP / 2
-    out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" class="ax-grid"/>' % (*pt(g, -m), *pt(g, 3 * P - GAP + m)))
-    out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" class="ax-grid"/>' % (*pt(-m, g), *pt(3 * P - GAP + m, g)))
+    out.append(line(pt(g, -M), pt(g, L + M), "ax-grid"))
+    out.append(line(pt(-M, g), pt(L + M, g), "ax-grid"))
 
+# 2つの軸（手前の2辺の外）。手前の角で出会う
+D = 16
+corner = pt(L + M + D, -M - D)
+out.append(f'<polyline points="{pt(-M, -M - D)[0]:.1f},{pt(-M, -M - D)[1]:.1f} {corner[0]:.1f},{corner[1]:.1f} {pt(L + M + D, L + M)[0]:.1f},{pt(L + M + D, L + M)[1]:.1f}" class="ax-axis"/>')
+for i in range(3):
+    c = i * P + S / 2
+    out.append(line(pt(c, -M - D), pt(c, -M - D - 8), "ax-axis"))
+    out.append(line(pt(L + M + D, c), pt(L + M + D + 8, c), "ax-axis"))
+
+# 箱（奥から手前へ）
 boxes = sorted(((i, j) for i in range(3) for j in range(3)), key=lambda t: (t[0] - t[1], t[0]))
 for i, j in boxes:
     a0, a1, v0, v1, h = i * P, i * P + S, j * P, j * P + S, H[j]
     top, left, right, ink = PAL[i]
-    out.append(f'<g class="ax-box">')
+    out.append('<g class="ax-box">')
     out.append(poly([pt(a0, v0), pt(a1, v0), pt(a1, v0, h), pt(a0, v0, h)], left))
     out.append(poly([pt(a1, v0), pt(a1, v1), pt(a1, v1, h), pt(a1, v0, h)], right))
     out.append(poly([pt(a0, v0, h), pt(a1, v0, h), pt(a1, v1, h), pt(a0, v1, h)], top, ' stroke="#fff" stroke-width="1.2" stroke-linejoin="round"'))
     cx, cy = pt((a0 + a1) / 2, (v0 + v1) / 2, h)
     code = f"{ROWS[j][0]}×{COLS[i][0]}"
-    out.append(f'<text x="{cx:.1f}" y="{cy - 6:.1f}" class="ax-code" fill="{ink}">{code}</text>')
-    out.append(f'<text x="{cx:.1f}" y="{cy + 15:.1f}" class="ax-item" fill="{ink}">{ITEMS[(j, i)]}</text>')
+    if SP:
+        out.append(text(cx, cy + 11, code, "ax-code", "middle", ink))
+    else:
+        out.append(text(cx, cy - 5, code, "ax-code", "middle", ink))
+        out.append(text(cx, cy + 15, ITEMS[(j, i)], "ax-item", "middle", ink))
     out.append("</g>")
 
-# 行（だれが見るか）のラベル：A列の左
-for j, (k, name, sub) in enumerate(ROWS):
-    x, y = pt(-170, j * P + S / 2)
-    out.append(f'<text x="{x:.1f}" y="{y - 4:.1f}" class="ax-lab" text-anchor="end">{k} {name}</text>')
-    out.append(f'<text x="{x:.1f}" y="{y + 16:.1f}" class="ax-sub" text-anchor="end">{sub}</text>')
-x, y = pt(-170, S / 2)
-out.append(f'<text x="{x:.1f}" y="{y + 52:.1f}" class="ax-cap" text-anchor="end">だれが見るか</text>')
-out.append(f'<text x="{x:.1f}" y="{y + 72:.1f}" class="ax-cap2" text-anchor="end">フォルダで分ける</text>')
-
-# 列（何の情報か）のラベル：手前の辺の外
+# 何の情報か（左手前の辺）
 for i, (k, name, icon) in enumerate(COLS):
-    x, y = pt(i * P + S / 2, -48)
-    out.append(f'<image href="/assets/brain/ill/icons/icon07_{icon}.png" x="{x - 64:.1f}" y="{y - 16:.1f}" width="30" height="30"/>')
-    out.append(f'<text x="{x - 28:.1f}" y="{y + 7:.1f}" class="ax-lab">{k} {name}</text>')
-x, y = pt(2 * P + S / 2, -48)
-out.append(f'<text x="{x - 28:.1f}" y="{y + 44:.1f}" class="ax-cap">何の情報か</text>')
-out.append(f'<text x="{x - 28:.1f}" y="{y + 64:.1f}" class="ax-cap2">ファイルの頭の印</text>')
+    x, y = pt(i * P + S / 2, -M - D - 40)
+    iw = 40 if SP else 28
+    tw = (3.4 if SP else 3.4) * (34 if SP else 17)
+    out.append(f'<image href="/assets/brain/ill/icons/icon07_{icon}.png" x="{x - tw / 2 - iw - 4:.1f}" y="{y - iw / 2 - (6 if SP else 4):.1f}" width="{iw}" height="{iw}"/>')
+    out.append(text(x - tw / 2, y + (6 if SP else 2), f"{k} {name}", "ax-lab"))
+# だれが見るか（右手前の辺）
+for j, (k, name, sub) in enumerate(ROWS):
+    x, y = pt(L + M + D + 22, j * P + S / 2)
+    out.append(text(x, y + (10 if SP else 0), f"{k} {name}", "ax-lab"))
+    if not SP:
+        out.append(text(x, y + 19, sub, "ax-sub"))
 
-# 高さの凡例
-lx, ty, by = 40, 40, 200
-out.append(f'<line x1="{lx}" y1="{by}" x2="{lx}" y2="{ty + 8}" class="ax-arrow"/>')
-out.append(f'<polygon class="ax-tip" points="{lx},{ty} {lx - 6},{ty + 12} {lx + 6},{ty + 12}" fill="#46505c"/>')
-out.append(f'<text x="{lx + 14}" y="{ty + 10}" class="ax-cap">箱の高さ</text>')
-out.append(f'<text x="{lx + 14}" y="{ty + 30}" class="ax-cap2">見る人の広さ</text>')
-out.append(f'<text x="{lx + 14}" y="{by - 4}" class="ax-sub">低いほど少ない</text>')
+# 軸の名前
+if SP:
+    out.append(text(150, 712, "何の情報か", "ax-cap", "middle"))
+    out.append(text(800, 712, "だれが見るか", "ax-cap", "middle"))
+else:
+    out.append(text(160, 606, "何の情報か", "ax-cap", "middle"))
+    out.append(text(160, 626, "ファイルの頭の印", "ax-cap2", "middle"))
+    out.append(text(950, 586, "だれが見るか", "ax-cap", "middle"))
+    out.append(text(950, 606, "フォルダで分ける", "ax-cap2", "middle"))
+    out.append(text(950, 626, "箱が高いほど見る人が多い", "ax-cap2", "middle"))
 
-body = "\n".join(out)
-print(f'<svg class="ax-svg" viewBox="0 0 1000 680" role="img" aria-label="だれが見るか（全社・部署・個人）と何の情報か（自社・相手・一般）の9つの箱。箱の高さは見る人の広さ">\n{body}\n</svg>')
+
+# 小人の2人（グラフの周り）と吹き出し
+def person(name, x, foot, hgt, w_over_h):
+    w = hgt * w_over_h
+    return f'<image href="/assets/brain/ill/mini-{name}.webp" x="{x:.1f}" y="{foot - hgt:.1f}" width="{w:.1f}" height="{hgt:.1f}"/>'
+
+
+def bubble(x, y, w, lines, tail):
+    h = 30 + 21 * (len(lines) - 1) + 12
+    tx, ty = tail
+    s = [f'<g class="ax-bub"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12"/>']
+    s.append(f'<polygon points="{tx - 9},{y + h - 1} {tx + 9},{y + h - 1} {tx + (6 if tx < x + w / 2 else -6)},{ty}"/>')
+    s.append(f'<line x1="{tx - 8}" y1="{y + h - .5}" x2="{tx + 8}" y2="{y + h - .5}" class="ax-bub-gap"/>')
+    s.append("</g>")
+    for n, t in enumerate(lines):
+        s.append(text(x + 16, y + 26 + 21 * n + (2 if n else 0), t, "ax-say-b" if n == 0 else "ax-say-s"))
+    return "\n".join(s)
+
+
+SH_R, MT_R = 105 / 330, 111 / 330
+if SP:
+    out.append(person("shingo", 40, 300, 170, SH_R))
+    out.append(person("matt", 860, 330, 180, MT_R))
+else:
+    out.append(person("shingo", 52, 452, 172, SH_R))
+    out.append(text(52 + 172 * SH_R / 2, 474, "髙橋", "ax-name", "middle"))
+    out.append(bubble(18, 140, 236, ["迷ったら見る人が少ない方へ", "低い箱に入れておけば", "あとから広げられる"], (98, 270)))
+    out.append(person("matt", 900, 452, 178, MT_R))
+    out.append(text(900 + 178 * MT_R / 2, 474, "Matt", "ax-name", "middle"))
+    out.append(bubble(806, 130, 252, ["見る人はフォルダの共有で守る", "印を付け間違えても", "見える人は変わらない"], (950, 262)))
+
+vb = "0 30 960 700" if SP else "0 60 1080 600"
+label = "だれが見るか（Z 個人・Y 部署・X 全社）と何の情報か（A 自社・B 相手・C 一般）の2つの軸で9つの箱に分けた図。箱の高さは見る人の広さ"
+cls = "ax-svg ax-sp-svg" if SP else "ax-svg ax-pc-svg"
+print(f'<svg class="{cls}" viewBox="{vb}" role="img" aria-label="{label}">\n' + "\n".join(out) + "\n</svg>")

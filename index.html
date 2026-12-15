@@ -442,18 +442,24 @@
 .ax-h{margin-bottom:8px}
 .ax-lead{text-align:center;font-size:.9375rem;line-height:1.8;color:var(--text-2);margin:0 0 8px}
 .ax-lead .nb+.nb{margin-left:.75em}
-.ax-fig{margin:0 auto;max-width:960px}
+.ax-fig{margin:0 auto;max-width:1040px}
 .ax-svg{display:block;width:100%;height:auto}
 .ax-code{font-size:14px;font-weight:700;text-anchor:middle}
 .ax-item{font-size:13px;text-anchor:middle}
 .ax-lab{font-size:17px;font-weight:700;fill:var(--text)}
 .ax-sub{font-size:13px;fill:var(--text-3)}
-.ax-cap{font-size:14px;font-weight:700;fill:var(--text-2)}
+.ax-cap{font-size:15px;font-weight:700;fill:var(--text-2)}
 .ax-cap2{font-size:13px;fill:var(--text-3)}
 .ax-grid{stroke:rgba(22,32,44,.12);stroke-width:1}
-.ax-arrow{stroke:var(--text-2);stroke-width:1.5}
+.ax-axis{stroke:var(--text-2);stroke-width:1.5;fill:none}
+.ax-bub rect,.ax-bub polygon{fill:#fff;stroke:#d5d9df;stroke-width:1.2}
+.ax-bub-gap{stroke:#fff;stroke-width:2.4}
+.ax-say-b{font-size:15px;font-weight:700;fill:var(--text)}
+.ax-say-s{font-size:13px;fill:var(--text-2)}
+.ax-name{font-size:13px;fill:var(--text-3)}
+.ax-sp-svg{display:none}
 .ax-sp{display:none;list-style:none;margin:0;padding:0}
-.ax-talk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;max-width:880px;margin:16px auto 0}
+.ax-talk{display:none}
 .ax-say{margin:0;display:flex;align-items:flex-start;gap:14px}
 .ax-face{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}
 .ax-face img{width:64px;height:64px;border-radius:50%;border:1px solid var(--border);background:#fff;display:block}
@@ -466,8 +472,8 @@
   .axes{margin-top:48px}
   .ax-lead{font-size:.875rem}
   .ax-fig{max-width:420px;margin:4px auto 0}
-  .ax-svg text,.ax-svg image,.ax-svg .ax-arrow,.ax-svg polygon.ax-tip{display:none}
-  .ax-svg{margin:0 0 -4%}
+  .ax-pc-svg{display:none}.ax-sp-svg{display:block}
+  .ax-sp-svg .ax-code{font-size:34px}.ax-sp-svg .ax-lab{font-size:36px}.ax-sp-svg .ax-cap{font-size:34px}
   .ax-sp{display:grid;gap:8px;margin-top:8px}
   .ax-sp li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:stretch}
   .ax-r{margin:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
@@ -484,8 +490,8 @@
   .ax-hd .ax-c{background:transparent;border:0;border-top:4px solid;border-radius:0;padding:4px 0 0;font-weight:700;font-size:.875rem}
   .ax-hd .ax-c.a{border-top-color:#1a2e52}.ax-hd .ax-c.b{border-top-color:#46505c}.ax-hd .ax-c.c{border-top-color:#c8a24a}
   .ax-hd .ax-c i{display:inline;margin-right:4px;font-size:.875rem}
-  .ax-talk{grid-template-columns:1fr;gap:12px;margin-top:20px}
-  .ax-face img{width:52px;height:52px}
+  .ax-talk{display:grid;grid-template-columns:1fr;gap:12px;margin:20px auto 0}
+  .ax-face{width:44px;padding-top:14px}
   .ax-say p{padding:12px 14px}
   .ax-say b{font-size:.9375rem}
   .ax-say span{font-size:.8125rem}
@@ -809,96 +815,198 @@
       <h3 class="as-h ax-h">会社の記録は2つの軸で整理する</h3>
       <p class="ax-lead"><span class="nb">だれが見るか × 何の情報か</span> <span class="nb">1つの情報は9つの箱のどれか1つに入る</span></p>
       <figure class="ax-fig">
-<svg class="ax-svg" viewBox="0 0 1000 680" role="img" aria-label="だれが見るか（全社・部署・個人）と何の情報か（自社・相手・一般）の9つの箱。箱の高さは見る人の広さ">
-<polygon points="205.0,400.0 599.9,628.0 994.8,400.0 599.9,172.0" fill="#ffffff" stroke="rgba(22,32,44,.22)" stroke-width="1"/>
-<line x1="340.9" y1="478.5" x2="735.8" y2="250.5" class="ax-grid"/>
-<line x1="340.9" y1="321.5" x2="735.8" y2="549.5" class="ax-grid"/>
-<line x1="463.9" y1="549.5" x2="858.8" y2="321.5" class="ax-grid"/>
-<line x1="463.9" y1="250.5" x2="858.8" y2="478.5" class="ax-grid"/>
+<svg class="ax-svg ax-pc-svg" viewBox="0 60 1080 600" role="img" aria-label="だれが見るか（Z 個人・Y 部署・X 全社）と何の情報か（A 自社・B 相手・C 一般）の2つの軸で9つの箱に分けた図。箱の高さは見る人の広さ">
+<polygon points="151.9,440.0 507.0,645.0 862.0,440.0 507.0,235.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
+<line x1="274.0" y1="510.5" x2="629.1" y2="305.5" class="ax-grid"/>
+<line x1="274.0" y1="369.5" x2="629.1" y2="574.5" class="ax-grid"/>
+<line x1="384.9" y1="574.5" x2="739.9" y2="369.5" class="ax-grid"/>
+<line x1="384.9" y1="305.5" x2="739.9" y2="510.5" class="ax-grid"/>
+<polyline points="138.0,448.0 507.0,661.0 875.9,448.0" class="ax-axis"/>
+<line x1="204.7" y1="486.5" x2="197.8" y2="490.5" class="ax-axis"/>
+<line x1="587.5" y1="614.5" x2="594.4" y2="618.5" class="ax-axis"/>
+<line x1="315.6" y1="550.5" x2="308.6" y2="554.5" class="ax-axis"/>
+<line x1="698.4" y1="550.5" x2="705.3" y2="554.5" class="ax-axis"/>
+<line x1="426.4" y1="614.5" x2="419.5" y2="618.5" class="ax-axis"/>
+<line x1="809.2" y1="486.5" x2="816.1" y2="490.5" class="ax-axis"/>
 <g class="ax-box">
-<polygon points="496.0,258.0 599.9,318.0 599.9,132.0 496.0,72.0" fill="#2a4170"/>
-<polygon points="599.9,318.0 703.8,258.0 703.8,72.0 599.9,132.0" fill="#1a2e52"/>
-<polygon points="496.0,72.0 599.9,132.0 703.8,72.0 599.9,12.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="599.9" y="66.0" class="ax-code" fill="#1a2e52">X×A</text>
-<text x="599.9" y="87.0" class="ax-item" fill="#1a2e52">会社案内・就業規則</text>
+<polygon points="411.7,312.0 507.0,367.0 507.0,199.0 411.7,144.0" fill="#2a4170"/>
+<polygon points="507.0,367.0 602.2,312.0 602.2,144.0 507.0,199.0" fill="#1a2e52"/>
+<polygon points="411.7,144.0 507.0,199.0 602.2,144.0 507.0,89.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="507.0" y="139.0" class="ax-code" text-anchor="middle" fill="#1a2e52">X×A</text>
+<text x="507.0" y="159.0" class="ax-item" text-anchor="middle" fill="#1a2e52">会社案内・就業規則</text>
 </g>
 <g class="ax-box">
-<polygon points="373.0,329.0 476.9,389.0 476.9,265.0 373.0,205.0" fill="#2a4170"/>
-<polygon points="476.9,389.0 580.8,329.0 580.8,205.0 476.9,265.0" fill="#1a2e52"/>
-<polygon points="373.0,205.0 476.9,265.0 580.8,205.0 476.9,145.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="476.9" y="199.0" class="ax-code" fill="#1a2e52">Y×A</text>
-<text x="476.9" y="220.0" class="ax-item" fill="#1a2e52">売上・決まったこと</text>
+<polygon points="300.9,376.0 396.1,431.0 396.1,319.0 300.9,264.0" fill="#2a4170"/>
+<polygon points="396.1,431.0 491.4,376.0 491.4,264.0 396.1,319.0" fill="#1a2e52"/>
+<polygon points="300.9,264.0 396.1,319.0 491.4,264.0 396.1,209.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="396.1" y="259.0" class="ax-code" text-anchor="middle" fill="#1a2e52">Y×A</text>
+<text x="396.1" y="279.0" class="ax-item" text-anchor="middle" fill="#1a2e52">売上・決まったこと</text>
 </g>
 <g class="ax-box">
-<polygon points="618.9,329.0 722.8,389.0 722.8,203.0 618.9,143.0" fill="#5b6675"/>
-<polygon points="722.8,389.0 826.8,329.0 826.8,143.0 722.8,203.0" fill="#46505c"/>
-<polygon points="618.9,143.0 722.8,203.0 826.8,143.0 722.8,83.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="722.8" y="137.0" class="ax-code" fill="#2c343e">X×B</text>
-<text x="722.8" y="158.0" class="ax-item" fill="#2c343e">取引先の住所・業種</text>
+<polygon points="522.6,376.0 617.8,431.0 617.8,263.0 522.6,208.0" fill="#5b6675"/>
+<polygon points="617.8,431.0 713.1,376.0 713.1,208.0 617.8,263.0" fill="#46505c"/>
+<polygon points="522.6,208.0 617.8,263.0 713.1,208.0 617.8,153.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="617.8" y="203.0" class="ax-code" text-anchor="middle" fill="#2c343e">X×B</text>
+<text x="617.8" y="223.0" class="ax-item" text-anchor="middle" fill="#2c343e">取引先の住所・業種</text>
 </g>
 <g class="ax-box">
-<polygon points="250.0,400.0 353.9,460.0 353.9,398.0 250.0,338.0" fill="#2a4170"/>
-<polygon points="353.9,460.0 457.8,400.0 457.8,338.0 353.9,398.0" fill="#1a2e52"/>
-<polygon points="250.0,338.0 353.9,398.0 457.8,338.0 353.9,278.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="353.9" y="332.0" class="ax-code" fill="#1a2e52">Z×A</text>
-<text x="353.9" y="353.0" class="ax-item" fill="#1a2e52">働き方・頼み方の好み</text>
+<polygon points="190.0,440.0 285.3,495.0 285.3,439.0 190.0,384.0" fill="#2a4170"/>
+<polygon points="285.3,495.0 380.5,440.0 380.5,384.0 285.3,439.0" fill="#1a2e52"/>
+<polygon points="190.0,384.0 285.3,439.0 380.5,384.0 285.3,329.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="285.3" y="379.0" class="ax-code" text-anchor="middle" fill="#1a2e52">Z×A</text>
+<text x="285.3" y="399.0" class="ax-item" text-anchor="middle" fill="#1a2e52">働き方・頼み方の好み</text>
 </g>
 <g class="ax-box">
-<polygon points="496.0,400.0 599.9,460.0 599.9,336.0 496.0,276.0" fill="#5b6675"/>
-<polygon points="599.9,460.0 703.8,400.0 703.8,276.0 599.9,336.0" fill="#46505c"/>
-<polygon points="496.0,276.0 599.9,336.0 703.8,276.0 599.9,216.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="599.9" y="270.0" class="ax-code" fill="#2c343e">Y×B</text>
-<text x="599.9" y="291.0" class="ax-item" fill="#2c343e">単価・取引の状態</text>
+<polygon points="411.7,440.0 507.0,495.0 507.0,383.0 411.7,328.0" fill="#5b6675"/>
+<polygon points="507.0,495.0 602.2,440.0 602.2,328.0 507.0,383.0" fill="#46505c"/>
+<polygon points="411.7,328.0 507.0,383.0 602.2,328.0 507.0,273.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="507.0" y="323.0" class="ax-code" text-anchor="middle" fill="#2c343e">Y×B</text>
+<text x="507.0" y="343.0" class="ax-item" text-anchor="middle" fill="#2c343e">単価・取引の状態</text>
 </g>
 <g class="ax-box">
-<polygon points="741.9,400.0 845.8,460.0 845.8,274.0 741.9,214.0" fill="#c8a24a"/>
-<polygon points="845.8,460.0 949.7,400.0 949.7,214.0 845.8,274.0" fill="#a8862f"/>
-<polygon points="741.9,214.0 845.8,274.0 949.7,214.0 845.8,154.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="845.8" y="208.0" class="ax-code" fill="#6f5412">X×C</text>
-<text x="845.8" y="229.0" class="ax-item" fill="#6f5412">業界の動き・補助金</text>
+<polygon points="633.4,440.0 728.7,495.0 728.7,327.0 633.4,272.0" fill="#c8a24a"/>
+<polygon points="728.7,495.0 823.9,440.0 823.9,272.0 728.7,327.0" fill="#a8862f"/>
+<polygon points="633.4,272.0 728.7,327.0 823.9,272.0 728.7,217.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="728.7" y="267.0" class="ax-code" text-anchor="middle" fill="#6f5412">X×C</text>
+<text x="728.7" y="287.0" class="ax-item" text-anchor="middle" fill="#6f5412">業界の動き・補助金</text>
 </g>
 <g class="ax-box">
-<polygon points="373.0,471.0 476.9,531.0 476.9,469.0 373.0,409.0" fill="#5b6675"/>
-<polygon points="476.9,531.0 580.8,471.0 580.8,409.0 476.9,469.0" fill="#46505c"/>
-<polygon points="373.0,409.0 476.9,469.0 580.8,409.0 476.9,349.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="476.9" y="403.0" class="ax-code" fill="#2c343e">Z×B</text>
-<text x="476.9" y="424.0" class="ax-item" fill="#2c343e">担当先のメモ</text>
+<polygon points="300.9,504.0 396.1,559.0 396.1,503.0 300.9,448.0" fill="#5b6675"/>
+<polygon points="396.1,559.0 491.4,504.0 491.4,448.0 396.1,503.0" fill="#46505c"/>
+<polygon points="300.9,448.0 396.1,503.0 491.4,448.0 396.1,393.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="396.1" y="443.0" class="ax-code" text-anchor="middle" fill="#2c343e">Z×B</text>
+<text x="396.1" y="463.0" class="ax-item" text-anchor="middle" fill="#2c343e">担当先のメモ</text>
 </g>
 <g class="ax-box">
-<polygon points="618.9,471.0 722.8,531.0 722.8,407.0 618.9,347.0" fill="#c8a24a"/>
-<polygon points="722.8,531.0 826.8,471.0 826.8,347.0 722.8,407.0" fill="#a8862f"/>
-<polygon points="618.9,347.0 722.8,407.0 826.8,347.0 722.8,287.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="722.8" y="341.0" class="ax-code" fill="#6f5412">Y×C</text>
-<text x="722.8" y="362.0" class="ax-item" fill="#6f5412">部署で集めた資料</text>
+<polygon points="522.6,504.0 617.8,559.0 617.8,447.0 522.6,392.0" fill="#c8a24a"/>
+<polygon points="617.8,559.0 713.1,504.0 713.1,392.0 617.8,447.0" fill="#a8862f"/>
+<polygon points="522.6,392.0 617.8,447.0 713.1,392.0 617.8,337.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="617.8" y="387.0" class="ax-code" text-anchor="middle" fill="#6f5412">Y×C</text>
+<text x="617.8" y="407.0" class="ax-item" text-anchor="middle" fill="#6f5412">部署で集めた資料</text>
 </g>
 <g class="ax-box">
-<polygon points="496.0,542.0 599.9,602.0 599.9,540.0 496.0,480.0" fill="#c8a24a"/>
-<polygon points="599.9,602.0 703.8,542.0 703.8,480.0 599.9,540.0" fill="#a8862f"/>
-<polygon points="496.0,480.0 599.9,540.0 703.8,480.0 599.9,420.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="599.9" y="474.0" class="ax-code" fill="#6f5412">Z×C</text>
-<text x="599.9" y="495.0" class="ax-item" fill="#6f5412">自分で集めた情報</text>
+<polygon points="411.7,568.0 507.0,623.0 507.0,567.0 411.7,512.0" fill="#c8a24a"/>
+<polygon points="507.0,623.0 602.2,568.0 602.2,512.0 507.0,567.0" fill="#a8862f"/>
+<polygon points="411.7,512.0 507.0,567.0 602.2,512.0 507.0,457.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="507.0" y="507.0" class="ax-code" text-anchor="middle" fill="#6f5412">Z×C</text>
+<text x="507.0" y="527.0" class="ax-item" text-anchor="middle" fill="#6f5412">自分で集めた情報</text>
 </g>
-<text x="154.7" y="281.0" class="ax-lab" text-anchor="end">Z 個人</text>
-<text x="154.7" y="301.0" class="ax-sub" text-anchor="end">本人だけ</text>
-<text x="277.7" y="210.0" class="ax-lab" text-anchor="end">Y 部署</text>
-<text x="277.7" y="230.0" class="ax-sub" text-anchor="end">その部署の人</text>
-<text x="400.7" y="139.0" class="ax-lab" text-anchor="end">X 全社</text>
-<text x="400.7" y="159.0" class="ax-sub" text-anchor="end">全員が見る</text>
-<text x="154.7" y="337.0" class="ax-cap" text-anchor="end">だれが見るか</text>
-<text x="154.7" y="357.0" class="ax-cap2" text-anchor="end">フォルダで分ける</text>
-<image href="/assets/brain/ill/icons/icon07_jisha.png" x="196.4" y="438.0" width="30" height="30"/>
-<text x="232.4" y="461.0" class="ax-lab">A 自社</text>
-<image href="/assets/brain/ill/icons/icon07_aite.png" x="319.4" y="509.0" width="30" height="30"/>
-<text x="355.4" y="532.0" class="ax-lab">B 相手</text>
-<image href="/assets/brain/ill/icons/icon07_gaibu.png" x="442.3" y="580.0" width="30" height="30"/>
-<text x="478.3" y="603.0" class="ax-lab">C 一般</text>
-<text x="478.3" y="640.0" class="ax-cap">何の情報か</text>
-<text x="478.3" y="660.0" class="ax-cap2">ファイルの頭の印</text>
-<line x1="40" y1="200" x2="40" y2="48" class="ax-arrow"/>
-<polygon class="ax-tip" points="40,40 34,52 46,52" fill="#46505c"/>
-<text x="54" y="50" class="ax-cap">箱の高さ</text>
-<text x="54" y="70" class="ax-cap2">見る人の広さ</text>
-<text x="54" y="196" class="ax-sub">低いほど少ない</text>
+<image href="/assets/brain/ill/icons/icon07_jisha.png" x="109.2" y="488.5" width="28" height="28"/>
+<text x="141.2" y="508.5" class="ax-lab" text-anchor="start">A 自社</text>
+<image href="/assets/brain/ill/icons/icon07_aite.png" x="220.0" y="552.5" width="28" height="28"/>
+<text x="252.0" y="572.5" class="ax-lab" text-anchor="start">B 相手</text>
+<image href="/assets/brain/ill/icons/icon07_gaibu.png" x="330.9" y="616.5" width="28" height="28"/>
+<text x="362.9" y="636.5" class="ax-lab" text-anchor="start">C 一般</text>
+<text x="606.6" y="625.5" class="ax-lab" text-anchor="start">Z 個人</text>
+<text x="606.6" y="644.5" class="ax-sub" text-anchor="start">本人だけ</text>
+<text x="717.4" y="561.5" class="ax-lab" text-anchor="start">Y 部署</text>
+<text x="717.4" y="580.5" class="ax-sub" text-anchor="start">その部署の人</text>
+<text x="828.3" y="497.5" class="ax-lab" text-anchor="start">X 全社</text>
+<text x="828.3" y="516.5" class="ax-sub" text-anchor="start">全員が見る</text>
+<text x="160.0" y="606.0" class="ax-cap" text-anchor="middle">何の情報か</text>
+<text x="160.0" y="626.0" class="ax-cap2" text-anchor="middle">ファイルの頭の印</text>
+<text x="950.0" y="586.0" class="ax-cap" text-anchor="middle">だれが見るか</text>
+<text x="950.0" y="606.0" class="ax-cap2" text-anchor="middle">フォルダで分ける</text>
+<text x="950.0" y="626.0" class="ax-cap2" text-anchor="middle">箱が高いほど見る人が多い</text>
+<image href="/assets/brain/ill/mini-shingo.webp" x="52.0" y="280.0" width="54.7" height="172.0"/>
+<text x="79.4" y="474.0" class="ax-name" text-anchor="middle">髙橋</text>
+<g class="ax-bub"><rect x="18" y="140" width="236" height="84" rx="12"/>
+<polygon points="89,223 107,223 104,270"/>
+<line x1="90" y1="223.5" x2="106" y2="223.5" class="ax-bub-gap"/>
+</g>
+<text x="34.0" y="166.0" class="ax-say-b" text-anchor="start">迷ったら見る人が少ない方へ</text>
+<text x="34.0" y="189.0" class="ax-say-s" text-anchor="start">低い箱に入れておけば</text>
+<text x="34.0" y="210.0" class="ax-say-s" text-anchor="start">あとから広げられる</text>
+<image href="/assets/brain/ill/mini-matt.webp" x="900.0" y="274.0" width="59.9" height="178.0"/>
+<text x="929.9" y="474.0" class="ax-name" text-anchor="middle">Matt</text>
+<g class="ax-bub"><rect x="806" y="130" width="252" height="84" rx="12"/>
+<polygon points="941,213 959,213 944,262"/>
+<line x1="942" y1="213.5" x2="958" y2="213.5" class="ax-bub-gap"/>
+</g>
+<text x="822.0" y="156.0" class="ax-say-b" text-anchor="start">見る人はフォルダの共有で守る</text>
+<text x="822.0" y="179.0" class="ax-say-s" text-anchor="start">印を付け間違えても</text>
+<text x="822.0" y="200.0" class="ax-say-s" text-anchor="start">見える人は変わらない</text>
+</svg>
+<svg class="ax-svg ax-sp-svg" viewBox="0 30 960 700" role="img" aria-label="だれが見るか（Z 個人・Y 部署・X 全社）と何の情報か（A 自社・B 相手・C 一般）の2つの軸で9つの箱に分けた図。箱の高さは見る人の広さ">
+<polygon points="151.9,440.0 507.0,645.0 862.0,440.0 507.0,235.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
+<line x1="274.0" y1="510.5" x2="629.1" y2="305.5" class="ax-grid"/>
+<line x1="274.0" y1="369.5" x2="629.1" y2="574.5" class="ax-grid"/>
+<line x1="384.9" y1="574.5" x2="739.9" y2="369.5" class="ax-grid"/>
+<line x1="384.9" y1="305.5" x2="739.9" y2="510.5" class="ax-grid"/>
+<polyline points="138.0,448.0 507.0,661.0 875.9,448.0" class="ax-axis"/>
+<line x1="204.7" y1="486.5" x2="197.8" y2="490.5" class="ax-axis"/>
+<line x1="587.5" y1="614.5" x2="594.4" y2="618.5" class="ax-axis"/>
+<line x1="315.6" y1="550.5" x2="308.6" y2="554.5" class="ax-axis"/>
+<line x1="698.4" y1="550.5" x2="705.3" y2="554.5" class="ax-axis"/>
+<line x1="426.4" y1="614.5" x2="419.5" y2="618.5" class="ax-axis"/>
+<line x1="809.2" y1="486.5" x2="816.1" y2="490.5" class="ax-axis"/>
+<g class="ax-box">
+<polygon points="411.7,312.0 507.0,367.0 507.0,199.0 411.7,144.0" fill="#2a4170"/>
+<polygon points="507.0,367.0 602.2,312.0 602.2,144.0 507.0,199.0" fill="#1a2e52"/>
+<polygon points="411.7,144.0 507.0,199.0 602.2,144.0 507.0,89.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="507.0" y="155.0" class="ax-code" text-anchor="middle" fill="#1a2e52">X×A</text>
+</g>
+<g class="ax-box">
+<polygon points="300.9,376.0 396.1,431.0 396.1,319.0 300.9,264.0" fill="#2a4170"/>
+<polygon points="396.1,431.0 491.4,376.0 491.4,264.0 396.1,319.0" fill="#1a2e52"/>
+<polygon points="300.9,264.0 396.1,319.0 491.4,264.0 396.1,209.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="396.1" y="275.0" class="ax-code" text-anchor="middle" fill="#1a2e52">Y×A</text>
+</g>
+<g class="ax-box">
+<polygon points="522.6,376.0 617.8,431.0 617.8,263.0 522.6,208.0" fill="#5b6675"/>
+<polygon points="617.8,431.0 713.1,376.0 713.1,208.0 617.8,263.0" fill="#46505c"/>
+<polygon points="522.6,208.0 617.8,263.0 713.1,208.0 617.8,153.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="617.8" y="219.0" class="ax-code" text-anchor="middle" fill="#2c343e">X×B</text>
+</g>
+<g class="ax-box">
+<polygon points="190.0,440.0 285.3,495.0 285.3,439.0 190.0,384.0" fill="#2a4170"/>
+<polygon points="285.3,495.0 380.5,440.0 380.5,384.0 285.3,439.0" fill="#1a2e52"/>
+<polygon points="190.0,384.0 285.3,439.0 380.5,384.0 285.3,329.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="285.3" y="395.0" class="ax-code" text-anchor="middle" fill="#1a2e52">Z×A</text>
+</g>
+<g class="ax-box">
+<polygon points="411.7,440.0 507.0,495.0 507.0,383.0 411.7,328.0" fill="#5b6675"/>
+<polygon points="507.0,495.0 602.2,440.0 602.2,328.0 507.0,383.0" fill="#46505c"/>
+<polygon points="411.7,328.0 507.0,383.0 602.2,328.0 507.0,273.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="507.0" y="339.0" class="ax-code" text-anchor="middle" fill="#2c343e">Y×B</text>
+</g>
+<g class="ax-box">
+<polygon points="633.4,440.0 728.7,495.0 728.7,327.0 633.4,272.0" fill="#c8a24a"/>
+<polygon points="728.7,495.0 823.9,440.0 823.9,272.0 728.7,327.0" fill="#a8862f"/>
+<polygon points="633.4,272.0 728.7,327.0 823.9,272.0 728.7,217.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="728.7" y="283.0" class="ax-code" text-anchor="middle" fill="#6f5412">X×C</text>
+</g>
+<g class="ax-box">
+<polygon points="300.9,504.0 396.1,559.0 396.1,503.0 300.9,448.0" fill="#5b6675"/>
+<polygon points="396.1,559.0 491.4,504.0 491.4,448.0 396.1,503.0" fill="#46505c"/>
+<polygon points="300.9,448.0 396.1,503.0 491.4,448.0 396.1,393.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="396.1" y="459.0" class="ax-code" text-anchor="middle" fill="#2c343e">Z×B</text>
+</g>
+<g class="ax-box">
+<polygon points="522.6,504.0 617.8,559.0 617.8,447.0 522.6,392.0" fill="#c8a24a"/>
+<polygon points="617.8,559.0 713.1,504.0 713.1,392.0 617.8,447.0" fill="#a8862f"/>
+<polygon points="522.6,392.0 617.8,447.0 713.1,392.0 617.8,337.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="617.8" y="403.0" class="ax-code" text-anchor="middle" fill="#6f5412">Y×C</text>
+</g>
+<g class="ax-box">
+<polygon points="411.7,568.0 507.0,623.0 507.0,567.0 411.7,512.0" fill="#c8a24a"/>
+<polygon points="507.0,623.0 602.2,568.0 602.2,512.0 507.0,567.0" fill="#a8862f"/>
+<polygon points="411.7,512.0 507.0,567.0 602.2,512.0 507.0,457.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="507.0" y="523.0" class="ax-code" text-anchor="middle" fill="#6f5412">Z×C</text>
+</g>
+<image href="/assets/brain/ill/icons/icon07_jisha.png" x="68.3" y="480.5" width="40" height="40"/>
+<text x="112.3" y="512.5" class="ax-lab" text-anchor="start">A 自社</text>
+<image href="/assets/brain/ill/icons/icon07_aite.png" x="179.1" y="544.5" width="40" height="40"/>
+<text x="223.1" y="576.5" class="ax-lab" text-anchor="start">B 相手</text>
+<image href="/assets/brain/ill/icons/icon07_gaibu.png" x="290.0" y="608.5" width="40" height="40"/>
+<text x="334.0" y="640.5" class="ax-lab" text-anchor="start">C 一般</text>
+<text x="606.6" y="635.5" class="ax-lab" text-anchor="start">Z 個人</text>
+<text x="717.4" y="571.5" class="ax-lab" text-anchor="start">Y 部署</text>
+<text x="828.3" y="507.5" class="ax-lab" text-anchor="start">X 全社</text>
+<text x="150.0" y="712.0" class="ax-cap" text-anchor="middle">何の情報か</text>
+<text x="800.0" y="712.0" class="ax-cap" text-anchor="middle">だれが見るか</text>
+<image href="/assets/brain/ill/mini-shingo.webp" x="40.0" y="130.0" width="54.1" height="170.0"/>
+<image href="/assets/brain/ill/mini-matt.webp" x="860.0" y="150.0" width="60.5" height="180.0"/>
 </svg>
       </figure>
       <ul class="ax-sp" aria-label="9つの箱の一覧">
@@ -908,8 +1016,8 @@
         <li><p class="ax-r"><b>Z 個人</b><span>本人だけ</span><em class="ax-lv l1" aria-hidden="true"></em></p><div class="ax-cs"><span class="ax-c a"><i>Z×A</i>働き方・頼み方の好み</span><span class="ax-c b"><i>Z×B</i>担当先のメモ</span><span class="ax-c c"><i>Z×C</i>自分で集めた情報</span></div></li>
       </ul>
       <div class="ax-talk">
-        <figure class="ax-say"><span class="ax-face"><img src="/assets/brain/ill/face-shingo.webp" alt="" width="64" height="64" loading="lazy"><small>髙橋</small></span><p><b>迷ったら見る人が少ない方へ</b><span>低い箱に入れておけば あとから広げられる</span></p></figure>
-        <figure class="ax-say"><span class="ax-face"><img src="/assets/brain/ill/face-matt.webp" alt="" width="64" height="64" loading="lazy"><small>Matt</small></span><p><b>見る人はフォルダの共有で守る</b><span>印を付け間違えても 見える人は変わらない</span></p></figure>
+        <figure class="ax-say"><span class="ax-face"><small>髙橋</small></span><p><b>迷ったら見る人が少ない方へ</b><span>低い箱に入れておけば あとから広げられる</span></p></figure>
+        <figure class="ax-say"><span class="ax-face"><small>Matt</small></span><p><b>見る人はフォルダの共有で守る</b><span>印を付け間違えても 見える人は変わらない</span></p></figure>
       </div>
     </div>
     <!-- /fig:axes -->
