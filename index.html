@@ -467,6 +467,32 @@
   .ax-sp-svg .ax-code{font-size:34px}.ax-sp-svg .ax-lab{font-size:36px}.ax-sp-svg .ax-cap{font-size:34px}.ax-sp-svg .ax-tick{font-size:30px}
   .ax-note b{font-size:1rem}.ax-note span{font-size:.875rem}
 }
+/* AIは差し替えられる部品（2026-12-15）：記録の箱→つなぎ口→AIの部品→差し替えの候補。960px以下は縦並び */
+.aw-h{margin-top:64px}
+.aw-fig{max-width:1040px}
+.as-svg{display:block;width:100%;height:auto}
+.as-sp-svg{display:none}
+.as-cable{stroke:var(--text-2);stroke-width:3;fill:none}
+.as-sock{fill:#1a2e52}.as-slot{fill:#0e1a30}.as-tab{fill:#46505c}
+.as-ai{fill:#fff;stroke:#1a2e52;stroke-width:2}.as-ai-mark{fill:#c8a24a}
+.as-spare{fill:#fff;stroke:#9aa1ab;stroke-width:1.5;stroke-dasharray:6 5}
+.as-brk{stroke:#9aa1ab;stroke-width:1.5;fill:none}
+.as-swap{stroke:#8a6a1e;stroke-width:2;fill:none}.as-swap-tip{fill:#8a6a1e}
+.as-code{font-size:14px;font-weight:700;text-anchor:middle}
+.as-cap{font-size:17px;font-weight:700;fill:var(--text)}
+.as-cap2{font-size:14px;fill:var(--text-3)}
+.as-ai-name{font-size:24px;font-weight:700;fill:#1a2e52}
+.as-ai-sub{font-size:14px;fill:var(--text-2)}
+.as-spare-name{font-size:17px;font-weight:700;fill:var(--text-3)}
+.as-sp-svg .as-code{font-size:22px}.as-sp-svg .as-cap{font-size:30px}.as-sp-svg .as-cap2{font-size:23px}
+.as-sp-svg .as-ai-name{font-size:40px}.as-sp-svg .as-ai-sub{font-size:23px}.as-sp-svg .as-spare-name{font-size:26px}
+@media(max-width:960px){
+  .aw-fig{max-width:460px}
+  .as-pc-svg{display:none}.as-sp-svg{display:block}
+}
+@media(max-width:640px){
+  .aw-h{margin-top:44px}
+}
 /* 知識の置き場所：見出し→絵→2行 */
 .own2{max-width:1040px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:stretch}
 .o2{margin:0;background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px 26px;display:flex;flex-direction:column}
@@ -982,6 +1008,141 @@
 <image href="/assets/brain/ill/mini-matt.webp" x="790.0" y="30.0" width="53.8" height="160.0"/>
 </svg>
       </figure>
+      <!-- fig:aiswap（2026-12-15 本人「この整理の図にAIをつないでAIは切り替える部品みたいな図できる？」）
+           図は scripts/fig_ai_swap.py で作る。960px以下は縦並びの図に替える。他社AIはロゴを使わず名前の文字だけ -->
+      <h3 class="as-h ax-h aw-h">AIは差し替えられる部品</h3>
+      <figure class="ax-fig aw-fig">
+<svg class="as-svg as-pc-svg" viewBox="0 20 1040 430" role="img" aria-label="会社の記録の9つの箱につなぎ口があり AIの部品を差している図。いまのAIはClaudeで ChatGPTやGeminiや次のAIに差し替えても 記録の箱はそのまま会社に残る">
+<polygon points="31.2,250.0 240.8,371.0 450.4,250.0 240.8,129.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
+<polygon points="183.6,174.0 240.8,207.0 240.8,105.0 183.6,72.0" fill="#2a4170"/>
+<polygon points="240.8,207.0 298.0,174.0 298.0,72.0 240.8,105.0" fill="#1a2e52"/>
+<polygon points="183.6,72.0 240.8,105.0 298.0,72.0 240.8,39.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="240.8" y="77.0" class="as-code" text-anchor="middle" fill="#1a2e52">X×A</text>
+<polygon points="117.8,212.0 175.0,245.0 175.0,177.0 117.8,144.0" fill="#2a4170"/>
+<polygon points="175.0,245.0 232.1,212.0 232.1,144.0 175.0,177.0" fill="#1a2e52"/>
+<polygon points="117.8,144.0 175.0,177.0 232.1,144.0 175.0,111.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="175.0" y="149.0" class="as-code" text-anchor="middle" fill="#1a2e52">Y×A</text>
+<polygon points="249.5,212.0 306.6,245.0 306.6,143.0 249.5,110.0" fill="#5b6675"/>
+<polygon points="306.6,245.0 363.8,212.0 363.8,110.0 306.6,143.0" fill="#46505c"/>
+<polygon points="249.5,110.0 306.6,143.0 363.8,110.0 306.6,77.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="306.6" y="115.0" class="as-code" text-anchor="middle" fill="#2c343e">X×B</text>
+<polygon points="52.0,250.0 109.2,283.0 109.2,249.0 52.0,216.0" fill="#2a4170"/>
+<polygon points="109.2,283.0 166.3,250.0 166.3,216.0 109.2,249.0" fill="#1a2e52"/>
+<polygon points="52.0,216.0 109.2,249.0 166.3,216.0 109.2,183.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="109.2" y="221.0" class="as-code" text-anchor="middle" fill="#1a2e52">Z×A</text>
+<polygon points="183.6,250.0 240.8,283.0 240.8,215.0 183.6,182.0" fill="#5b6675"/>
+<polygon points="240.8,283.0 298.0,250.0 298.0,182.0 240.8,215.0" fill="#46505c"/>
+<polygon points="183.6,182.0 240.8,215.0 298.0,182.0 240.8,149.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="240.8" y="187.0" class="as-code" text-anchor="middle" fill="#2c343e">Y×B</text>
+<polygon points="315.3,250.0 372.4,283.0 372.4,181.0 315.3,148.0" fill="#c8a24a"/>
+<polygon points="372.4,283.0 429.6,250.0 429.6,148.0 372.4,181.0" fill="#a8862f"/>
+<polygon points="315.3,148.0 372.4,181.0 429.6,148.0 372.4,115.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="372.4" y="153.0" class="as-code" text-anchor="middle" fill="#6f5412">X×C</text>
+<polygon points="117.8,288.0 175.0,321.0 175.0,287.0 117.8,254.0" fill="#5b6675"/>
+<polygon points="175.0,321.0 232.1,288.0 232.1,254.0 175.0,287.0" fill="#46505c"/>
+<polygon points="117.8,254.0 175.0,287.0 232.1,254.0 175.0,221.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="175.0" y="259.0" class="as-code" text-anchor="middle" fill="#2c343e">Z×B</text>
+<polygon points="249.5,288.0 306.6,321.0 306.6,253.0 249.5,220.0" fill="#c8a24a"/>
+<polygon points="306.6,321.0 363.8,288.0 363.8,220.0 306.6,253.0" fill="#a8862f"/>
+<polygon points="249.5,220.0 306.6,253.0 363.8,220.0 306.6,187.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="306.6" y="225.0" class="as-code" text-anchor="middle" fill="#6f5412">Y×C</text>
+<polygon points="183.6,326.0 240.8,359.0 240.8,325.0 183.6,292.0" fill="#c8a24a"/>
+<polygon points="240.8,359.0 298.0,326.0 298.0,292.0 240.8,325.0" fill="#a8862f"/>
+<polygon points="183.6,292.0 240.8,325.0 298.0,292.0 240.8,259.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="240.8" y="297.0" class="as-code" text-anchor="middle" fill="#6f5412">Z×C</text>
+<text x="262.0" y="414.0" class="as-cap" text-anchor="middle">会社の記録</text>
+<text x="262.0" y="436.0" class="as-cap2" text-anchor="middle">箱はそのまま会社に残る</text>
+<path d="M456.4,250.0 H 560" class="as-cable"/>
+<rect x="560.0" y="196.0" width="34.0" height="108.0" rx="8" class="as-sock"/>
+<rect x="578.0" y="226.0" width="10.0" height="48.0" rx="3" class="as-slot"/>
+<text x="577.0" y="182.0" class="as-cap2" text-anchor="middle">つなぎ口</text>
+<rect x="586.0" y="236.0" width="30.0" height="28.0" rx="4" class="as-tab"/>
+<rect x="612.0" y="200.0" width="190.0" height="100.0" rx="14" class="as-ai"/>
+<clipPath id="as-clip-pc"><rect x="612" y="200" width="190" height="100" rx="14"/></clipPath>
+<rect x="612" y="200" width="10" height="100" class="as-ai-mark" clip-path="url(#as-clip-pc)"/>
+<text x="712.0" y="248.0" class="as-ai-name" text-anchor="middle">Claude</text>
+<text x="712.0" y="276.0" class="as-ai-sub" text-anchor="middle">いま使っているAI</text>
+<rect x="876.0" y="138.0" width="150.0" height="60.0" rx="12" class="as-spare"/>
+<text x="951.0" y="175.0" class="as-spare-name" text-anchor="middle">ChatGPT</text>
+<path d="M858,168 H 876" class="as-brk"/>
+<rect x="876.0" y="220.0" width="150.0" height="60.0" rx="12" class="as-spare"/>
+<text x="951.0" y="257.0" class="as-spare-name" text-anchor="middle">Gemini</text>
+<path d="M858,250 H 876" class="as-brk"/>
+<rect x="876.0" y="302.0" width="150.0" height="60.0" rx="12" class="as-spare"/>
+<text x="951.0" y="339.0" class="as-spare-name" text-anchor="middle">次のAI</text>
+<path d="M858,332 H 876" class="as-brk"/>
+<path d="M858,168 V 332" class="as-brk"/>
+<path d="M820,250 H 850" class="as-swap"/>
+<polygon class="as-swap-tip" points="808,250 821,243 821,257"/>
+<polygon class="as-swap-tip" points="858,250 845,243 845,257"/>
+<text x="951.0" y="124.0" class="as-cap2" text-anchor="middle">差し替えの候補</text>
+<text x="800.0" y="414.0" class="as-cap" text-anchor="middle">AI</text>
+<text x="800.0" y="436.0" class="as-cap2" text-anchor="middle">差し替えられる部品</text>
+</svg>
+<svg class="as-svg as-sp-svg" viewBox="0 20 600 960" role="img" aria-label="会社の記録の9つの箱につなぎ口があり AIの部品を差している図。いまのAIはClaudeで ChatGPTやGeminiや次のAIに差し替えても 記録の箱はそのまま会社に残る">
+<polygon points="40.7,290.0 297.0,438.0 553.4,290.0 297.0,142.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
+<polygon points="224.3,194.0 297.0,236.0 297.0,104.0 224.3,62.0" fill="#2a4170"/>
+<polygon points="297.0,236.0 369.8,194.0 369.8,62.0 297.0,104.0" fill="#1a2e52"/>
+<polygon points="224.3,62.0 297.0,104.0 369.8,62.0 297.0,20.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="297.0" y="71.0" class="as-code" text-anchor="middle" fill="#1a2e52">X×A</text>
+<polygon points="141.1,242.0 213.9,284.0 213.9,196.0 141.1,154.0" fill="#2a4170"/>
+<polygon points="213.9,284.0 286.6,242.0 286.6,154.0 213.9,196.0" fill="#1a2e52"/>
+<polygon points="141.1,154.0 213.9,196.0 286.6,154.0 213.9,112.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="213.9" y="163.0" class="as-code" text-anchor="middle" fill="#1a2e52">Y×A</text>
+<polygon points="307.4,242.0 380.2,284.0 380.2,152.0 307.4,110.0" fill="#5b6675"/>
+<polygon points="380.2,284.0 452.9,242.0 452.9,110.0 380.2,152.0" fill="#46505c"/>
+<polygon points="307.4,110.0 380.2,152.0 452.9,110.0 380.2,68.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="380.2" y="119.0" class="as-code" text-anchor="middle" fill="#2c343e">X×B</text>
+<polygon points="58.0,290.0 130.7,332.0 130.7,288.0 58.0,246.0" fill="#2a4170"/>
+<polygon points="130.7,332.0 203.5,290.0 203.5,246.0 130.7,288.0" fill="#1a2e52"/>
+<polygon points="58.0,246.0 130.7,288.0 203.5,246.0 130.7,204.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="130.7" y="255.0" class="as-code" text-anchor="middle" fill="#1a2e52">Z×A</text>
+<polygon points="224.3,290.0 297.0,332.0 297.0,244.0 224.3,202.0" fill="#5b6675"/>
+<polygon points="297.0,332.0 369.8,290.0 369.8,202.0 297.0,244.0" fill="#46505c"/>
+<polygon points="224.3,202.0 297.0,244.0 369.8,202.0 297.0,160.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="297.0" y="211.0" class="as-code" text-anchor="middle" fill="#2c343e">Y×B</text>
+<polygon points="390.6,290.0 463.3,332.0 463.3,200.0 390.6,158.0" fill="#c8a24a"/>
+<polygon points="463.3,332.0 536.0,290.0 536.0,158.0 463.3,200.0" fill="#a8862f"/>
+<polygon points="390.6,158.0 463.3,200.0 536.0,158.0 463.3,116.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="463.3" y="167.0" class="as-code" text-anchor="middle" fill="#6f5412">X×C</text>
+<polygon points="141.1,338.0 213.9,380.0 213.9,336.0 141.1,294.0" fill="#5b6675"/>
+<polygon points="213.9,380.0 286.6,338.0 286.6,294.0 213.9,336.0" fill="#46505c"/>
+<polygon points="141.1,294.0 213.9,336.0 286.6,294.0 213.9,252.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="213.9" y="303.0" class="as-code" text-anchor="middle" fill="#2c343e">Z×B</text>
+<polygon points="307.4,338.0 380.2,380.0 380.2,292.0 307.4,250.0" fill="#c8a24a"/>
+<polygon points="380.2,380.0 452.9,338.0 452.9,250.0 380.2,292.0" fill="#a8862f"/>
+<polygon points="307.4,250.0 380.2,292.0 452.9,250.0 380.2,208.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="380.2" y="259.0" class="as-code" text-anchor="middle" fill="#6f5412">Y×C</text>
+<polygon points="224.3,386.0 297.0,428.0 297.0,384.0 224.3,342.0" fill="#c8a24a"/>
+<polygon points="297.0,428.0 369.8,386.0 369.8,342.0 297.0,384.0" fill="#a8862f"/>
+<polygon points="224.3,342.0 297.0,384.0 369.8,342.0 297.0,300.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="297.0" y="351.0" class="as-code" text-anchor="middle" fill="#6f5412">Z×C</text>
+<text x="300.0" y="492.0" class="as-cap" text-anchor="middle">会社の記録</text>
+<text x="300.0" y="526.0" class="as-cap2" text-anchor="middle">箱はそのまま会社に残る</text>
+<path d="M300,542 V 576" class="as-cable"/>
+<rect x="200.0" y="576.0" width="200.0" height="32.0" rx="8" class="as-sock"/>
+<rect x="270.0" y="594.0" width="60.0" height="10.0" rx="3" class="as-slot"/>
+<text x="420.0" y="600.0" class="as-cap2" text-anchor="start">つなぎ口</text>
+<rect x="284.0" y="600.0" width="32.0" height="30.0" rx="4" class="as-tab"/>
+<rect x="150.0" y="626.0" width="300.0" height="110.0" rx="16" class="as-ai"/>
+<clipPath id="as-clip-sp"><rect x="150" y="626" width="300" height="110" rx="16"/></clipPath>
+<rect x="150" y="626" width="300" height="12" class="as-ai-mark" clip-path="url(#as-clip-sp)"/>
+<text x="300.0" y="684.0" class="as-ai-name" text-anchor="middle">Claude</text>
+<text x="300.0" y="718.0" class="as-ai-sub" text-anchor="middle">いま使っているAI</text>
+<rect x="22.0" y="800.0" width="176.0" height="72.0" rx="14" class="as-spare"/>
+<text x="110.0" y="846.0" class="as-spare-name" text-anchor="middle">ChatGPT</text>
+<rect x="212.0" y="800.0" width="176.0" height="72.0" rx="14" class="as-spare"/>
+<text x="300.0" y="846.0" class="as-spare-name" text-anchor="middle">Gemini</text>
+<rect x="402.0" y="800.0" width="176.0" height="72.0" rx="14" class="as-spare"/>
+<text x="490.0" y="846.0" class="as-spare-name" text-anchor="middle">次のAI</text>
+<path d="M 300,792 V 750" class="as-swap"/>
+<polygon class="as-swap-tip" points="300,740 290,756 310,756"/>
+<text x="320.0" y="778.0" class="as-cap2" text-anchor="start">差し替え</text>
+<text x="300.0" y="924.0" class="as-cap" text-anchor="middle">AI</text>
+<text x="300.0" y="958.0" class="as-cap2" text-anchor="middle">差し替えられる部品</text>
+</svg>
+      </figure>
+      <!-- /fig:aiswap -->
       <p class="ax-note"><b class="nb">箱に入れた記録は会社に残る資産</b><span class="nb">AIは替えても記録はそのまま使える</span></p>
     </div>
     <!-- /fig:axes -->
