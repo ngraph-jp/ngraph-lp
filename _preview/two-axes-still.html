@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="google-site-verification" content="64xVKDf11_61n-P3JE7tlkZQMnGhsB-MI05ApoBljc0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+
+<title>AI導入・現場実装の株式会社NGraph｜福井・北陸</title>
+<meta name="description" content="福井市の株式会社NGraphは、AIを現場に実装する会社です。エンジニアが御社の現場に入る実装、攻撃者の目線のセキュリティ、それを支える構造化の技術。3つの仕事で、AIを御社の資産にします。福井・石川・富山は現場に伺います。">
+<meta property="og:title" content="AI導入・現場実装の株式会社NGraph｜福井・北陸">
+<meta property="og:description" content="福井市の株式会社NGraphは、AIを現場に実装する会社です。エンジニアが御社の現場に入る実装、攻撃者の目線のセキュリティ、それを支える構造化の技術。3つの仕事で、AIを御社の資産にします。福井・石川・富山は現場に伺います。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ngraph.jp/">
+<meta property="og:site_name" content="株式会社NGraph">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ngraph.jp/assets/ogp.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="株式会社NGraph — 現実世界の意味を、AIが読める形に。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ngraph.jp/assets/ogp.jpg?v=3">
+<link rel="canonical" href="https://ngraph.jp/">
+<link rel="alternate" hreflang="ja" href="https://ngraph.jp/">
+<link rel="alternate" hreflang="en" href="https://ngraph.jp/en/">
+<link rel="alternate" hreflang="x-default" href="https://ngraph.jp/">
+<link rel="icon" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/concept-visual-center.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/css/ngraph-zen.css?v=25">
+<link rel="stylesheet" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/css/figures.css?v=38">
+<style>
+/* 構造化パターンのこだま演出: 時々1つが首をかしげ、朱に灯る */
+.pat{transition:transform .35s ease}
+.pat svg{transition:stroke .5s}
+.pat.kodama svg{stroke:var(--accent);animation:kodamaTilt 1.7s ease-in-out}
+.pat.kodama .p-label{color:var(--accent);transition:color .5s}
+@keyframes kodamaTilt{0%,74%,100%{transform:rotate(0)}14%{transform:rotate(-8deg)}34%{transform:rotate(6deg)}52%{transform:rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.pat.kodama svg{animation:none}}
+/* トップ専用: 炎のヒーロービジュアルを大きく（2026-08-08 髙橋さん指示「どんと」）。
+   .hero-visual は共有CSSで fde の五重塔canvasと共用のため、ここで上書きする */
+/* right はコンテナ(最大1120px)基準の%だと広い画面で相対的に左へ寄るので、
+   ビューポート基準の式にして炎(PNG内53%,56%)がどの幅でも右側おおよそ73%に来るようにする */
+.hero-visual{width:min(46vw,700px);height:min(92vh,780px);top:36px;right:calc(520px - 50vw);opacity:1}
+.hero-visual img{
+  -webkit-mask-image:radial-gradient(ellipse 64% 64% at 50% 46%,#000 56%,transparent 80%);
+  mask-image:radial-gradient(ellipse 64% 64% at 50% 46%,#000 56%,transparent 80%)}
+@media(max-width:900px){
+  .hero-visual{width:100%;max-width:540px;height:420px;top:0;right:0;margin:-8px auto 0}
+}
+
+/* ヒーロー: 資料表紙の「会社の脳」線画（透過PNG・乗算で和紙に載せる） */
+.hero-visual img.hero-brain{-webkit-mask-image:none;mask-image:none;object-fit:contain;object-position:right center;width:100%;height:100%;opacity:.95}
+.hero-trust{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}
+/* >span 限定（子孫spanにすると改行制御の .nb まで inline-flex 化して字間が壊れる） */
+.hero-trust>span{font-size:.8125rem;color:var(--text-2);display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hero-trust svg{width:15px;height:15px;stroke:var(--accent);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+@media(max-width:768px){.hero-trust{justify-content:center;gap:10px 18px}}
+/* ── 2026-09-03 トップ再構成（会社の脳／土台＋Project／現場／安心）── */
+.hero-h1 .hl{color:var(--accent);background:none;-webkit-text-fill-color:currentColor;display:inline}
+.hero-h1 .nb{display:inline-block;white-space:nowrap}
+.hero-h1{font-family:var(--serif);font-size:var(--fs-h2);font-weight:700;line-height:1.3;letter-spacing:.02em;margin-bottom:18px;word-break:auto-phrase}
+.hero .hero-tagline{font-size:var(--fs-h3);line-height:1.9;font-weight:500;margin-bottom:28px}
+.hero p.lead{margin-bottom:8px}
+
+/* 最初の一歩（ヒーロー直下の帯） */
+.firststep{padding:0 0 12px}
+.fs-row{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--border-strong);border-bottom:1px solid var(--border)}
+.fs-row li{display:flex;gap:14px;padding:22px 22px 22px 8px;align-items:flex-start}
+.fs-row li+li{border-left:1px solid var(--border)}
+.fs-n{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--accent);line-height:1.2;flex-shrink:0;width:1.4em;text-align:center}
+.fs-row strong{display:block;font-family:var(--serif);font-size:1rem;font-weight:700;line-height:1.6;margin-bottom:4px}
+.fs-row span:not(.fs-n){display:block;font-size:.875rem;color:var(--text-2);line-height:1.85}
+@media(max-width:900px){.fs-row{grid-template-columns:1fr}.fs-row li+li{border-left:none;border-top:1px solid var(--border)}.fs-row li{padding:16px 4px}}
+
+/* 線画（和紙に乗せるので白地を乗算で消す） */
+.ill{margin:0 auto 48px;max-width:960px}
+.ill img{width:100%;height:auto;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ill figcaption{font-family:var(--serif);font-size:.875rem;color:var(--text-2);text-align:center;margin-top:10px;letter-spacing:.04em;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px}
+.fc-sep{color:var(--accent)}
+.prob-trio h3,.proc-trio h3,.how-trio h3,.safe-trio h3{font-family:var(--serif);font-size:1.125rem;font-weight:700;line-height:1.7;margin-bottom:10px}
+.prob-trio p,.proc-trio p,.how-trio p,.safe-trio p{font-size:.875rem;color:var(--text-2);line-height:2;margin:0}
+
+
+/* ラベル付き線画（資料の図解と同じ形。文字はHTMLで重ねる） */
+.ill{position:relative}
+.ill img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ill-stage{position:relative;container-type:inline-size}
+.il-tag,.il-bub,.il-note{position:absolute;font-size:clamp(9px,1.55cqw,15px);line-height:1.5;white-space:nowrap}
+.il-tag{font-family:var(--serif);color:var(--accent);font-weight:700;letter-spacing:.06em}
+.il-bub{background:rgba(255,255,255,.9);border:1px solid var(--border-strong);border-radius:12px;padding:.45em .8em;color:var(--text)}
+.il-bub-big{font-family:var(--serif);font-weight:700;font-size:clamp(10px,1.9cqw,18px);border-color:var(--text);border-width:1.5px}
+.il-note{color:var(--text-2);font-size:clamp(9px,1.4cqw,14px)}
+.ill figcaption .fc-sub{display:block;width:100%;font-family:inherit;color:var(--text-3);font-size:.8125rem;margin-top:4px}
+.il-legend{display:none;list-style:none;margin:12px auto 0;max-width:640px;font-size:.875rem;color:var(--text-2);line-height:1.9}
+.il-legend li{padding-left:1em;text-indent:-1em}
+.il-legend li::before{content:"・"}
+@media(max-width:640px){.il-tag,.il-bub,.il-note{display:none}.il-legend{display:block}}
+
+/* 資料の図解（SVG）をそのまま載せる。文字はページの書体で描かれる */
+.dkfig{margin:0 auto;max-width:1200px;width:calc(100% + 80px);margin-left:-40px;margin-right:-40px}
+@media(max-width:1280px){.dkfig{width:100%;margin-left:0;margin-right:0}}
+.dkfig svg{width:100%;height:auto;display:block}
+.dkfig .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dk-state{max-width:900px;margin:28px auto 0;font-size:.875rem;color:var(--text-2);line-height:2;text-align:center}
+@media(max-width:700px){
+  .dkfig{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;margin-left:-24px;margin-right:-24px}
+  .dkfig svg{min-width:1100px}
+  .dkfig::after{content:"→ 横にスクロールできます";display:block;font-size:.8125rem;color:var(--text-3);text-align:right;padding:4px 24px 0}
+}
+
+/* 会社の脳の5部品 */
+.parts{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1040px;margin:0 auto}
+.parts li{border-top:2px solid var(--accent);padding:18px 6px 0;text-align:center}
+.pt-ic{width:46px;height:46px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.pt-ic svg{width:34px;height:34px;stroke:var(--text);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.pt-name{font-family:var(--serif);font-size:1.125rem;font-weight:700;letter-spacing:.06em;margin-bottom:8px}
+.parts p{font-size:.875rem;color:var(--text-2);line-height:1.9;margin:0}
+.parts-note{max-width:760px;margin:36px auto 0;text-align:center;font-size:.875rem;color:var(--text-2);line-height:2}
+.parts-note strong{color:var(--text);font-weight:700}
+@media(max-width:900px){.parts{grid-template-columns:repeat(2,1fr)}.parts li:last-child{grid-column:span 2}}
+
+/* 土台＋Project の階段 */
+.stairs{max-width:900px;margin:0 auto 44px}
+.st-projects{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end;padding:0 18px}
+.st-p{border:1px solid var(--border);border-bottom:none;background:var(--bg-card);padding:18px 16px 16px;text-align:center;border-radius:4px 4px 0 0}
+.st-p:nth-child(1){min-height:118px}.st-p:nth-child(2){min-height:140px}.st-p:nth-child(3){min-height:162px}
+.st-p.st-now{border-color:var(--accent);box-shadow:0 0 0 1px rgba(26,46,82,.22);background:rgba(26,46,82,.05)}
+.st-k{font-family:var(--serif);font-size:.8125rem;letter-spacing:.2em;color:var(--accent);font-weight:600;margin-bottom:6px}
+.st-t{font-family:var(--serif);font-size:1rem;font-weight:700;line-height:1.5}
+.st-d{font-size:.8125rem;color:var(--text-2);margin-top:6px}
+.st-base{border:1px solid var(--border-strong);background:rgba(22,32,44,.05);padding:20px 26px;text-align:center;border-radius:4px}
+.st-base .st-t{font-size:.875rem;font-weight:500;color:var(--text-2);line-height:1.9}
+@media(max-width:640px){.st-projects{grid-template-columns:1fr;padding:0 10px}.st-p,.st-p:nth-child(n){min-height:0}}
+.vs-wrap{margin:0 auto 44px}
+
+/* やり方の3対比 */
+.hw-from{font-size:.8125rem;color:var(--text-3);letter-spacing:.04em;margin-bottom:6px;text-decoration:line-through;text-decoration-color:rgba(26,46,82,.6);text-decoration-thickness:1px}
+
+/* 現場 */
+.genba{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.gb{padding:32px 28px;display:flex;flex-direction:column}
+.gb-who{font-family:var(--serif);font-size:.8125rem;letter-spacing:.12em;color:var(--accent);font-weight:600;margin-bottom:12px}
+.gb h3{font-family:var(--serif);font-size:1.125rem;font-weight:700;line-height:1.7;margin-bottom:12px}
+.gb p{font-size:.875rem;color:var(--text-2);line-height:2;margin-bottom:18px}
+.gb-state{margin-top:auto;font-size:.8125rem;color:var(--text-2);display:flex;align-items:center;gap:8px;border-top:1px dashed var(--border);padding-top:14px}
+@media(max-width:900px){.genba{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+
+/* 安心 */
+.sf-ic{width:44px;height:44px;margin-bottom:14px}
+.sf-ic svg{width:40px;height:40px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.deliver{max-width:900px;margin:44px auto 0;border:1px solid var(--border-strong);border-radius:4px;padding:28px 30px 24px;background:var(--bg-card);position:relative}
+.dv-cap{position:absolute;top:-12px;left:24px;background:var(--bg);padding:0 10px;font-family:var(--serif);font-size:.875rem;letter-spacing:.12em;color:var(--accent);font-weight:600}
+.dv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dv{display:flex;flex-direction:column;gap:4px}
+.dv-n{font-family:var(--serif);font-size:.8125rem;letter-spacing:.2em;color:var(--accent)}
+.dv strong{font-family:var(--serif);font-size:1rem;font-weight:700}
+.dv span:not(.dv-n){font-size:.875rem;color:var(--text-2);line-height:1.8}
+.dv-note{margin:20px 0 0;font-size:.875rem;color:var(--text-2);line-height:2;text-align:center;border-top:1px dashed var(--border);padding-top:16px}
+@media(max-width:768px){.dv-row{grid-template-columns:1fr}}
+
+/* プロダクト（1行ずつ） */
+/* OMISEAI のメディア掲載（2026-10-23） */
+
+/* チェックリスト */
+.checklist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;max-width:820px;margin:0 auto 56px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;font-size:1rem;line-height:1.85;padding:8px 0;border-bottom:1px dashed var(--border)}
+.ck{width:16px;height:16px;border:1.5px solid var(--text-2);border-radius:2px;flex-shrink:0;margin-top:.45em}
+.ck-t{flex:1}
+@media(max-width:640px){.checklist{grid-template-columns:1fr}}
+.contact-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* 代表の一言（圧縮） */
+.msg-link{font-size:.875rem;color:var(--accent);margin-left:14px;font-weight:600}
+@media(max-width:640px){}
+
+/* 2026-09-03 ヒーローをコンテナ内の2カラムに（絵をビューポート基準で右へ逃がさない） */
+.hero{padding:150px 0 110px}
+.hero .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.hero .hero-copy{max-width:600px}
+.hero .hero-visual{position:relative;top:auto;right:auto;left:auto;width:100%;height:auto;margin:0;opacity:1;display:flex;justify-content:center;align-items:center;transform:none}
+.hero .hero-visual img{-webkit-mask-image:none;mask-image:none;width:100%;height:auto;max-height:600px;object-fit:contain;object-position:center;opacity:.96}
+@media(max-width:900px){
+  .hero{padding:130px 0 70px}
+  .hero .hero-grid{grid-template-columns:1fr;gap:20px}
+  .hero .hero-visual{max-width:460px;margin:0 auto}
+  .hero .hero-visual img{max-height:380px}
+}
+
+/* ── 2026-09-16 トップ改修 Phase1：墨地の第1画面（テッセラクト）→ 和紙へ降りる ── */
+:root{--tz-ink:#0b0b0d;--tz-ink2:#141417;--tz-txt:#f3efe6;--tz-txt2:rgba(243,239,230,.72);--tz-txt3:rgba(243,239,230,.46);--tz-line:rgba(245,246,247,.14);--tz-line2:rgba(245,246,247,.32);--tz-shu:#c94a2e}
+.tz-sky{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:var(--tz-ink);color:var(--tz-txt)}
+.tz-sky .tz-flame{position:absolute;top:0;bottom:0;left:30%;right:-6%;z-index:0;background:url(https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/concept-visual.webp) 50% 50%/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+@media(max-width:900px){.tz-sky .tz-flame{left:-35%;right:-35%;top:9%;bottom:auto;height:46%;background-image:url(https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/concept-visual-center.webp)}}
+/* 炎をふわっと浮かせる（6月の刷新時の hv-float と同じ 9秒・12px。2026-10-19 本人「ぷかぷか浮かぶ演出またできる？」） */
+.tz-sky::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(11,11,13,.82) 0,rgba(11,11,13,.55) 38%,rgba(11,11,13,0) 62%),radial-gradient(90% 70% at 66% 50%,transparent 45%,rgba(11,11,13,.7) 100%)}
+/* スマホは見出しが炎の下に来るので、左だけ暗くする帯をやめて左右対称にし、下側を暗くする（炎が右に寄って見えた・2026-10-18） */
+@media(max-width:900px){.tz-sky::after{background:linear-gradient(180deg,rgba(11,11,13,0) 0,rgba(11,11,13,0) 46%,rgba(11,11,13,.7) 66%),radial-gradient(90% 60% at 50% 32%,transparent 50%,rgba(11,11,13,.6) 100%)}}
+@media(max-width:360px){.tz-copy .tz-h1{font-size:2rem;letter-spacing:.04em}} /* 320pxで見出しが語の途中で折れていた */
+.tz-frame{position:relative;z-index:2;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:96px clamp(20px,5vw,72px) 28px;max-width:1440px;margin:0 auto}
+.tz-stage{display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;padding:4vh 0}
+.tz-copy{max-width:780px}
+.tz-eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--sans);font-size:.8125rem;letter-spacing:.34em;color:var(--tz-txt3);margin-bottom:34px;font-weight:400}
+.tz-eyebrow i{display:block;width:34px;height:1px;background:var(--tz-line2)}
+.tz-h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.75rem,4vw,3.4rem);line-height:1.42;letter-spacing:.06em;white-space:nowrap;color:var(--tz-txt);margin:0}
+.tz-h1 em{font-style:normal;color:var(--tz-shu)}
+.tz-lede{margin-top:34px;font-size:1rem;line-height:2.2;letter-spacing:.06em;color:var(--tz-txt2);max-width:40em;font-weight:300}
+.tz-lede b{font-weight:400;color:var(--tz-txt)}
+.tz-tate{writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--serif);font-size:.875rem;letter-spacing:.42em;color:var(--tz-txt3);height:min(46vh,420px);border-left:1px solid var(--tz-line);padding-left:18px;align-self:start;margin-top:2vh}
+.tz-foot{display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--sans);font-size:.8125rem;letter-spacing:.24em;color:var(--tz-txt3)}
+.tz-cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--tz-txt3)}
+.tz-cue i{display:block;width:1px;height:44px;background:linear-gradient(var(--tz-shu),transparent);animation:tzdrop 2.6s ease-in-out infinite}
+@keyframes tzdrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.tz-place{text-align:right;line-height:2}
+.header:not(.scrolled) .brand .brand-kana{color:var(--tz-txt3)}
+.header:not(.scrolled) .brand span,.header:not(.scrolled) .nav a,.header:not(.scrolled) .lang-switch,.header:not(.scrolled) .lang-switch a,.header:not(.scrolled) .nav-toggle{color:var(--tz-txt)}
+.header:not(.scrolled) .brand img{filter:invert(1)}
+@media(max-width:900px){
+  .tz-frame{padding:84px 20px 24px}
+  .tz-stage{grid-template-columns:1fr;gap:28px;padding:calc(44svh - 84px) 0 3vh;align-items:start} /* 見出しを炎の下側に重ねる（下に寄りすぎていた・2026-10-18） */
+  .tz-tate{display:none}
+  .tz-h1{font-size:2rem;line-height:1.5;white-space:normal}
+  .tz-lede{font-size:.875rem;line-height:2}
+  .tz-eyebrow{margin-bottom:22px}
+  .header:not(.scrolled) .nav.open a,.header:not(.scrolled) .nav.open .lang-switch,.header:not(.scrolled) .nav.open .lang-switch a{color:var(--text)}
+  .header:not(.scrolled) .nav.open .lang-switch .on{color:var(--accent)}
+}
+@media(prefers-reduced-motion:reduce){.tz-cue i{animation:none}}
+
+/* ── 2026-09-16 設計図スタイル（会社の脳の全体構図・ABC×状態） ── */
+.ar{position:relative;background:#0b0b0d;color:#f3efe6;border:1px solid rgba(245,246,247,.12);border-radius:3px;padding:34px 34px 30px;overflow:hidden;
+  background-image:radial-gradient(rgba(245,246,247,.10) .7px,transparent .8px);background-size:22px 22px}
+.ar::before,.ar::after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(245,246,247,.5);pointer-events:none}
+.ar::before{left:10px;top:10px;border-right:0;border-bottom:0}
+.ar::after{right:10px;bottom:10px;border-left:0;border-top:0}
+.ar-kick{display:flex;justify-content:space-between;align-items:baseline;font-family:'Zen Kaku Gothic New',sans-serif;font-variant-numeric:tabular-nums;font-size:.8125rem;letter-spacing:.22em;color:rgba(243,239,230,.5);margin-bottom:18px}
+.ar-kick b{font-weight:400;color:#1a2e52}
+.ar svg{display:block;width:100%;height:auto}
+.ar .ln{stroke:rgba(245,246,247,.42);stroke-width:1;fill:none}
+.ar .ln2{stroke:rgba(245,246,247,.2);stroke-width:1;fill:none;stroke-dasharray:3 5}
+.ar .flow{stroke:#1a2e52;stroke-width:1.2;fill:none;stroke-dasharray:4 10;animation:arflow 2.4s linear infinite;opacity:.9}
+@keyframes arflow{to{stroke-dashoffset:-28}}
+@media(prefers-reduced-motion:reduce){.ar .flow{animation:none}}
+.ar .box{fill:rgba(20,20,23,.92);stroke:rgba(245,246,247,.42);stroke-width:1}
+.ar .box.gate{stroke:#1a2e52;stroke-width:1.2}
+.ar .box.core{fill:#0b0b0d;stroke:#f3efe6;stroke-width:1.2}
+.ar .core2{fill:none;stroke:#1a2e52;stroke-width:1}
+.ar .hd{fill:#1a2e52}
+.ar .no{font-family:'Zen Kaku Gothic New',sans-serif;font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.2em;fill:rgba(243,239,230,.55)}
+.ar .tt{font-family:var(--serif);font-size:20px;font-weight:600;fill:#f3efe6;letter-spacing:.04em}
+.ar .sm{font-family:var(--sans);font-size:12px;fill:rgba(243,239,230,.72)}
+.ar .lb{font-family:var(--sans);font-size:12px;letter-spacing:.24em;fill:rgba(243,239,230,.55)}
+.ar .dot{fill:#1a2e52}
+.ar-m{display:none}
+/* ABC×状態：設計図の表 */
+.ar-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.ar-rule{border:1px solid rgba(245,246,247,.2);padding:14px 16px;position:relative}
+.ar-rule .no{display:block;font-family:'Zen Kaku Gothic New',sans-serif;font-variant-numeric:tabular-nums;font-size:.8125rem;letter-spacing:.22em;color:#1a2e52;margin-bottom:6px}
+.ar-rule b{display:block;font-family:var(--serif);font-size:1rem;font-weight:600;color:#f3efe6}
+.ar-rule span{display:block;font-size:.8125rem;line-height:1.8;color:rgba(243,239,230,.7);margin-top:4px}
+.ar-axes{display:flex;justify-content:space-between;font-family:var(--sans);font-size:.8125rem;letter-spacing:.14em;color:rgba(243,239,230,.55);margin-bottom:10px}
+.ar-axes b{font-weight:400;color:#f3efe6}
+@media(max-width:768px){
+  .ar{padding:22px 16px 20px}
+  .ar-d{display:none}.ar-m{display:block}
+  .ar-m .st{border:1px solid rgba(245,246,247,.35);padding:14px 16px;position:relative}
+  .ar-m .st.gate{border-color:#1a2e52}
+  .ar-m .st.core{border-color:#f3efe6;box-shadow:inset 0 0 0 3px #0b0b0d,inset 0 0 0 4px #1a2e52;text-align:center;padding:22px 16px}
+  .ar-m .st .no{display:block;font-family:'Zen Kaku Gothic New',sans-serif;font-variant-numeric:tabular-nums;font-size:.8125rem;letter-spacing:.22em;color:rgba(243,239,230,.55);margin-bottom:4px}
+  .ar-m .st b{display:block;font-family:var(--serif);font-size:1.125rem;font-weight:600;color:#f3efe6}
+  .ar-m .st.core b{font-size:1.5rem}
+  .ar-m .st span{display:block;font-size:.8125rem;line-height:1.7;color:rgba(243,239,230,.72);margin-top:4px}
+  .ar-m .st span.red{color:#9fb3dc;font-weight:700}
+  .ar-m .ar-arrow{height:26px;position:relative}
+  .ar-m .ar-arrow::before{content:"";position:absolute;left:50%;top:0;bottom:6px;border-left:1px dashed rgba(245,246,247,.45)}
+  .ar-m .ar-arrow::after{content:"";position:absolute;left:calc(50% - 4px);bottom:2px;border:4px solid transparent;border-top:6px solid rgba(245,246,247,.6)}
+  .ar-m .ar-side{font-family:var(--sans);font-size:.8125rem;letter-spacing:.22em;color:rgba(243,239,230,.5);margin:14px 0 8px}
+  .ar-m .ar-loop{margin-top:14px;font-size:.8125rem;color:#9fb3dc;text-align:center;border-top:1px dashed rgba(245,246,247,.3);padding-top:10px}
+  .ar-rules{grid-template-columns:1fr}
+  .ar-axes{display:none}
+}
+
+/* ===== 構成と強弱（2026-10-23）：課題 → 考え方 → 頼めること → 実績 → 人 → 相談 ===== */
+.tz-h1{font-family:var(--serif);font-weight:400;letter-spacing:.1em} /* 2026-11-08 本人「ヒーローとそれ以下がフォントもまるっきり変わって統一感うすい」：下の見出しと同じゴシックに。太字は「安くなった」ので細字（400）・字間広め（C案） */
+/* 背景のリズム：黒 → 白 → 灰 → 白 → 灰 → 白 → 藍 */
+#problem{background:var(--bg)}#services{background:var(--bg)}
+/* 考え方の2段（置き場所／時間がたつと） */
+.as-h{font-weight:700;font-size:var(--fs-h3);text-align:center;margin:8px 0 18px}
+.as-h em{font-style:normal;color:var(--accent)}
+/* 2026-10-29 本人「AIは借りる。資産は持つ。の次に今回の資料で作ったやつを」「やっぱ3Pの内容を入れるだけに」→ 壁打ち会資料3枚目（同じAIから、文脈で分かれる）をサイトの色で */
+.cx{max-width:1000px;margin:8px auto 0}
+.own-ip{margin:26px auto 0;text-align:center;font-size:.9375rem;color:var(--text-2);line-height:1.8}
+.fg-problem .pb-svg .bub text{font-family:var(--serif);font-weight:700}
+/* 実績：補足なので一段小さく */
+#products{padding:96px 0}
+
+#products .section-head{margin-bottom:36px}
+/* 相談：色を反転させて一番強く */
+#start{background:var(--accent);padding:120px 0}
+.contact{background:none;border:none;border-radius:0;padding:0;max-width:880px}
+#start .contact,#start .contact p{text-align:center}
+.contact h2{color:#fff;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.4;margin-bottom:20px}
+.contact p{color:rgba(255,255,255,.78);font-size:1rem;margin-bottom:40px}
+.contact .btn-primary{background:#fff;color:var(--accent);font-size:1.125rem;padding:22px 44px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.contact .btn-primary:hover{background:#fff;color:var(--accent-2);transform:translateY(-2px)}
+.contact .btn-ghost{background:none;border:none;color:#fff;font-weight:500;font-size:.875rem;text-decoration:underline;text-underline-offset:4px;padding:22px 16px}
+.contact .btn-ghost:hover{background:none}
+.contact .ct-note{margin:28px 0 0;font-size:.875rem;color:rgba(255,255,255,.72)}
+@media(max-width:640px){#start{padding:80px 0}.contact .btn-primary{font-size:1rem;padding:18px 22px}}
+/* アクセント（金茶・2026-10-23） */
+.tz-h1 em{color:var(--hot)}
+.contact .btn-primary{background:var(--hot);color:#16202c}.contact .btn-primary:hover{background:var(--hot-2);color:#16202c}
+.flw .seam{fill:var(--hot)}.flw-k b{color:var(--hot-ink)}.flw-leg .d{background:var(--hot)}
+
+/* ── 2026-11-07 トップ再構成：ヒーローの相談・頼めることの目安・浮かぶアイコン・進め方・担当 ── */
+.tz-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px}
+.tz-btn{display:inline-flex;align-items:center;gap:10px;background:var(--hot);color:#16202c;font-weight:700;font-size:1rem;padding:16px 30px;border-radius:4px;transition:background .2s,transform .2s}
+.tz-btn:hover{background:var(--hot-2);transform:translateY(-1px)}
+.tz-link{color:var(--tz-txt2);font-size:.875rem}
+.tz-link:hover{color:var(--tz-txt)}
+/* 絵は動かさず、01→04の数字が順に跳ねて灯る（本人 2026-11-07「イラストは動かさない。動かすのは数字」） */
+.why-turn{height:1px;background:var(--border);max-width:1080px;margin:88px auto 72px}
+.why-h{font-size:var(--fs-h2)}
+.steps-note{text-align:center;font-size:.9375rem;color:var(--text-2);margin-top:32px;line-height:1.8}
+@media(max-width:768px){.why-turn{margin:56px auto 48px}.tz-acts{margin-top:24px}.tz-btn{padding:14px 24px;font-size:.9375rem}}
+/* ── 2026-11-07 何を頼めるか：3本の柱（本体／入口／実力の裏付け） ── */
+.pillars{padding:96px 0 104px;background:var(--bg)}
+.pi-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:22px;max-width:1180px;margin:0 auto;align-items:stretch}
+.pi-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:14px;padding:30px 28px 26px}
+.pi-card.main{border:2px solid var(--accent);box-shadow:0 18px 40px rgba(26,46,82,.10)}
+.pi-art{height:250px;margin:-4px 0 10px;display:flex;align-items:center;justify-content:flex-start}
+.pi-art img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+@media(max-width:640px){.pi-art{height:220px}}
+.pi-card h3{margin:6px 0 0;line-height:1.45}
+.pi-t1{display:block;font-size:1rem;font-weight:700;color:var(--text)}
+.pi-t2{display:block;font-size:1.375rem;font-weight:700;color:var(--accent);margin-top:2px}
+.pi-card.main .pi-t2{font-size:1.625rem}
+.pi-name{margin:8px 0 0;font-size:.875rem;color:var(--text-2)}
+.pi-d{margin:14px 0 0;font-size:.9375rem;line-height:1.85;color:var(--text-2)}
+.pi-d+.pi-d{margin-top:6px}
+.pi-meta{margin:14px 0 0;font-size:.8125rem;line-height:1.7;color:var(--text-3)}
+.pi-go{margin-top:auto;padding-top:20px;display:inline-flex;align-items:center;gap:8px;font-size:.9375rem;font-weight:700;color:var(--accent)}
+.pi-card.main .pi-go{color:var(--hot-ink)}
+.pi-go:hover i{transform:translateX(3px)}.pi-go i{font-style:normal;transition:transform .2s}
+@media(max-width:1000px){.pi-grid{grid-template-columns:1fr;max-width:640px}}
+@media(max-width:640px){.pillars{padding:64px 0 72px}.pi-card{padding:24px 20px 22px}.pi-t2{font-size:1.25rem}.pi-card.main .pi-t2{font-size:1.375rem}}
+
+
+
+
+
+/* 2026-11-07 KAGUYA型に：中央揃え・絵は低め・3枚同じ幅・一覧は横並びの小さなボタン */
+.pi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pi-card{text-align:center;align-items:center;padding:26px 24px 24px}
+.pi-art{height:220px;justify-content:center;margin:0 0 14px}.pi-card.main .pi-art img{max-width:100%}
+.pi-t1,.pi-t2,.pi-card.main .pi-t2{font-size:1.375rem;letter-spacing:-.01em}.pi-t2{color:var(--accent-hi)}
+.pi-d{max-width:22em;margin-left:auto;margin-right:auto}
+
+
+
+
+.pi-art img{max-width:86%}
+.pi-go{padding-top:18px}
+@media(max-width:1000px){.pi-grid{grid-template-columns:1fr;max-width:560px}}
+@media(max-width:640px){.pi-art{height:160px}.pi-t1,.pi-t2,.pi-card.main .pi-t2{font-size:1.1875rem}}
+/* 3本の絵を同じ高さの枠にそろえる（2026-11-08 本人「イラストの大きさバラバラ」） */
+.pi-art{height:190px;justify-content:center;margin:0 0 14px}
+.pi-art img,.pi-card.main .pi-art img{width:100%;height:100%;max-width:100%;object-fit:contain}
+@media(min-width:1001px){.pi-art{height:220px}}
+@media(min-width:641px) and (max-width:1000px){.pi-art{height:190px}.pi-card.main .pi-art{height:230px}.pi-card:last-child .pi-art{height:260px}}
+@media(max-width:640px){.pi-art{height:160px}.pi-card.main .pi-art{height:210px}.pi-card:last-child .pi-art{height:230px}}
+/* 2026-11-08 本人「2人のイラストのほうが小さくないか」：2人の絵は左右の棚と足元を切り、スマホは1枚目だけ枠を高くする（PCは3枚並ぶので高さはそろえたまま） */
+/* 同日「構造化の絵も横の余白多く見える。揃えて」：正方形の絵は高さで縮むので、PCは3枚とも枠を220pxに、スマホは3枚目だけ230px */
+.pi-first{margin:26px 0 0;text-align:center;font-size:.9375rem;color:var(--text-2)}.pi-first a{font-weight:700;color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:1px}.pi-first i{font-style:normal}
+.pi-eyebrow{margin:0 0 10px;text-align:center;font-size:.875rem;font-weight:700;letter-spacing:.12em;color:var(--hot-ink)}#services .section-title em{font-style:normal;color:var(--accent-hi)}
+#services .section-sub{font-size:.9375rem;line-height:1.9;color:var(--text-2)}
+@media(max-width:640px){.fg-problem .pb-list li.ai::after{left:44%}.fg-problem .pb-list li.ai::before{left:calc(44% + 1px)}}
+/* 最後の相談：べた塗りをやめ、AI事例マップ「AIの現在地」と同じ濃い紺＋六角の網目（本人 2026-11-07） */
+#start,#products{position:relative;overflow:hidden;background:#0b1424}
+#start::before,#products::before{content:"";position:absolute;inset:0;pointer-events:none}
+#start,#products{background:radial-gradient(900px 520px at 90% 6%,#1b3a63 0,rgba(27,58,99,0) 72%),radial-gradient(760px 480px at 0 100%,#14304f 0,rgba(20,48,79,0) 72%),#0b1424}
+#start::before,#products::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2230%22 height=%2252%22 viewBox=%220 0 30 52%22%3E%3Cpolygon points=%2215.00%2C8.66 0.00%2C17.32 -15.00%2C8.66 -15.00%2C-8.66 -0.00%2C-17.32 15.00%2C-8.66%22 fill=%22none%22 stroke=%22%237fb2e6%22 stroke-width=%22.7%22/%3E%3Cpolygon points=%2245.00%2C8.66 30.00%2C17.32 15.00%2C8.66 15.00%2C-8.66 30.00%2C-17.32 45.00%2C-8.66%22 fill=%22none%22 stroke=%22%237fb2e6%22 stroke-width=%22.7%22/%3E%3Cpolygon points=%2230.00%2C34.66 15.00%2C43.32 0.00%2C34.66 0.00%2C17.34 15.00%2C8.68 30.00%2C17.34%22 fill=%22none%22 stroke=%22%237fb2e6%22 stroke-width=%22.7%22/%3E%3Cpolygon points=%2215.00%2C60.66 0.00%2C69.32 -15.00%2C60.66 -15.00%2C43.34 -0.00%2C34.68 15.00%2C43.34%22 fill=%22none%22 stroke=%22%237fb2e6%22 stroke-width=%22.7%22/%3E%3Cpolygon points=%2245.00%2C60.66 30.00%2C69.32 15.00%2C60.66 15.00%2C43.34 30.00%2C34.68 45.00%2C43.34%22 fill=%22none%22 stroke=%22%237fb2e6%22 stroke-width=%22.7%22/%3E%3C/svg%3E");opacity:.34;-webkit-mask-image:radial-gradient(620px 420px at 88% 8%,#000 0,transparent 100%),radial-gradient(520px 380px at 4% 98%,#000 0,transparent 100%);mask-image:radial-gradient(620px 420px at 88% 8%,#000 0,transparent 100%),radial-gradient(520px 380px at 4% 98%,#000 0,transparent 100%)}
+@media (max-width:640px){
+  #start,#products{background:radial-gradient(420px 360px at 100% 0,#1b3a63 0,rgba(27,58,99,0) 72%),radial-gradient(380px 360px at 0 100%,#14304f 0,rgba(20,48,79,0) 72%),#0b1424}
+  #start::before,#products::before{-webkit-mask-image:radial-gradient(340px 300px at 100% 0,#000 0,transparent 100%),radial-gradient(300px 280px at 0 100%,#000 0,transparent 100%);mask-image:radial-gradient(340px 300px at 100% 0,#000 0,transparent 100%),radial-gradient(300px 280px at 0 100%,#000 0,transparent 100%)}
+}
+#start .container,#products .container{position:relative}
+/* こんなご相談から（吹き出し6つ＋相談の帯） */
+.cbs{list-style:none;margin:0 auto;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px}
+.cb{display:flex;flex-direction:column;align-items:flex-start}
+.cb-q{position:relative;margin:0;width:100%;background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px 22px;font-size:1.0625rem;font-weight:700;line-height:1.7;color:var(--text);box-shadow:0 8px 22px rgba(26,46,82,.06)}
+.cb-q::after{content:"";position:absolute;left:30px;bottom:-11px;width:20px;height:20px;background:#fff;border-right:1px solid var(--border);border-bottom:1px solid var(--border);transform:rotate(45deg)}
+.cb-go{margin:20px 0 0 18px;font-size:.875rem;font-weight:700;color:var(--accent);text-decoration:none}
+.cb-go:hover{text-decoration:underline}
+.cb-ic>svg{animation:fuwa 2.4s ease-in-out infinite}
+.cb:nth-child(2) .cb-ic>svg{animation-delay:.6s}
+.cb:nth-child(3) .cb-ic>svg{animation-delay:1.2s}
+.cb:nth-child(4) .cb-ic>svg{animation-delay:1.8s}
+.cb:nth-child(5) .cb-ic>svg{animation-delay:.3s}
+.cb:nth-child(6) .cb-ic>svg{animation-delay:.9s}
+.cb-band{max-width:1080px;margin:44px auto 0;display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--accent);color:#fff;border-radius:14px;padding:26px 34px}
+.cb-band p{margin:0;font-size:1.25rem;font-weight:700;line-height:1.6}
+.cb-band small{display:block;font-size:.9375rem;font-weight:400;color:rgba(255,255,255,.82);margin-top:4px}
+.cb-band .btn{flex:none}
+@media(max-width:900px){.cbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cbs{grid-template-columns:1fr;gap:16px}.cb-q{font-size:.9375rem;padding:13px 16px;border-radius:14px}.cb-q::after{width:14px;height:14px;bottom:-8px;left:24px}.cb-go{margin:12px 0 0 14px;font-size:.8125rem}.cb-band{flex-direction:column;align-items:stretch;text-align:center;padding:22px 20px}.cb-band p{font-size:1.0625rem}.cb-band .btn{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cb-ic>svg{animation:none}}
+.cb-q{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+.cb-ic{width:52px;height:52px;border-radius:50%;background:rgba(26,46,82,.08);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.cb-ic>svg{width:28px!important;height:28px!important;flex:none}
+.cb-q{flex:1}
+.cb:nth-child(4) .cb-ic,.cb:nth-child(5) .cb-ic{background:rgba(200,162,74,.16);color:#8a6a1f}
+@media(max-width:640px){.cb-q{grid-template-columns:38px minmax(0,1fr);gap:12px}.cb-ic{width:38px;height:38px}.cb-ic>svg{width:21px!important;height:21px!important}}
+/* 自社プロダクト（実際の画面） */
+.pds{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:22px}@media(min-width:641px) and (max-width:1000px){.pds{grid-template-columns:repeat(2,minmax(0,1fr))}}#products{color:#fff}#products .section-title{color:#fff}#products .section-sub{color:rgba(255,255,255,.82)}#products .pi-eyebrow{color:var(--hot)}#products .pd{border-color:transparent;color:var(--text)}#products .pd:hover{box-shadow:0 14px 32px rgba(0,0,0,.28)}#products .pd-more a{color:#fff}
+.pd{display:block;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.pd:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(26,46,82,.10)}
+.pd-shot{margin:0;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--border);background:#f3f4f6}
+.pd-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.pd-body{padding:16px 18px 18px}
+.pd-h{margin:0;display:flex;align-items:center;gap:10px}
+.pd-h b{font-size:1.125rem}
+.pd-st{font-size:.8125rem;font-weight:700;color:var(--text-2);border:1px solid var(--border);border-radius:999px;padding:2px 10px}
+.pd-st.live{color:#fff;background:var(--accent);border-color:var(--accent)}
+.pd-d{margin:8px 0 0;font-size:.9375rem;line-height:1.75;color:var(--text-2)}
+.pd-more{text-align:center;margin:28px 0 0;font-size:.9375rem;font-weight:700}
+.pd-more a{color:var(--accent)}
+@media(max-width:640px){.pds{grid-template-columns:1fr;gap:12px}.pd{display:grid;grid-template-columns:42% 1fr;align-items:center}.pd-shot{border-bottom:0;border-right:1px solid var(--border);height:100%;aspect-ratio:auto;min-height:104px}.pd-body{padding:10px 12px}.pd-h{flex-wrap:wrap;gap:4px 8px}.pd-h b{font-size:1rem}.pd-st{font-size:.75rem;padding:1px 8px}.pd-d{font-size:.8125rem;line-height:1.6;margin-top:4px}}
+#products{padding:64px 0}#products .section-head{margin-bottom:28px}#products .pd-shot{aspect-ratio:2/1}#products .pd-body{padding:12px 16px 14px}#products .pd-d{font-size:.875rem;line-height:1.6;margin-top:6px}#products .pd-more{margin-top:20px}@media(max-width:640px){#products{padding:48px 0}#products .pds{gap:10px}#products .pd{grid-template-columns:34% 1fr}#products .pd-shot{min-height:0;aspect-ratio:auto}#products .pd-body{padding:8px 12px}#products .pd-d{font-size:.75rem;line-height:1.55}#products .pd-d .nb{white-space:normal;display:inline}}
+/* 2つの軸で整理する（2026-12-15）：立体図と2人の小人（吹き出しは外した 本人 12-15）。スマホは図の文字を減らし 図の下に2行の文 */
+.axes{max-width:1040px;margin:72px auto 0}
+.ax-h{margin-bottom:8px}
+.ax-lead{text-align:center;font-size:.9375rem;line-height:1.8;color:var(--text-2);margin:0 0 8px}
+.ax-lead .nb+.nb{margin-left:.75em}
+.ax-fig{margin:0 auto;max-width:1040px}
+.ax-svg{display:block;width:100%;height:auto}
+.ax-code{font-size:14px;font-weight:700;text-anchor:middle}
+.ax-item{font-size:13px;text-anchor:middle}
+.ax-lab{font-size:17px;font-weight:700;fill:var(--text)}
+.ax-sub{font-size:13px;fill:var(--text-3)}
+.ax-cap{font-size:15px;font-weight:700;fill:var(--text-2)}
+.ax-cap2{font-size:13px;fill:var(--text-3)}
+.ax-grid{stroke:rgba(22,32,44,.12);stroke-width:1}
+.ax-axis{stroke:var(--text-2);stroke-width:1.5;fill:none}
+.ax-name{font-size:13px;fill:var(--text-3)}
+.ax-sp-svg{display:none}
+.ax-tick{font-size:13px;fill:var(--text-3)}
+.ax-tipv{fill:var(--text-2)}
+.ax-note{margin:20px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ax-note b{font-size:1.125rem;line-height:1.6;color:var(--text)}
+.ax-note span{font-size:.9375rem;line-height:1.7;color:var(--text-2)}
+@media(max-width:640px){
+  .axes{margin-top:48px}
+  .ax-lead{font-size:.875rem}
+  .ax-fig{max-width:420px;margin:4px auto 0}
+  .ax-pc-svg{display:none}.ax-sp-svg{display:block}
+  .ax-sp-svg .ax-code{font-size:34px}.ax-sp-svg .ax-lab{font-size:36px}.ax-sp-svg .ax-cap{font-size:34px}.ax-sp-svg .ax-tick{font-size:30px}
+  .ax-note b{font-size:1rem}.ax-note span{font-size:.875rem}
+}
+/* 2つの軸の図の続き（2026-12-15）：上の図から線が下りて印刷機へ。AIは窓の中の小さな札 マットがハンドルを回し 書類が積み重なる。640px以下は文字の大きい版 */
+.as-svg{display:block;width:100%;height:auto;overflow:visible}
+/* 書類が上の箱へ飛んで積み上がる（本人 12-15「ヒュンヒュンインって入っていく」「積み上がる」）。動きは図の中の style。止めた絵は紙2枚ずつと点線の弧 */
+.as-glow,.as-fly,.as-st-late{opacity:0}
+.as-trail{fill:none;stroke:#c8a24a;stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round}.as-sp-svg .as-trail{stroke-width:5;stroke-dasharray:3 14}
+.as-sp-svg{display:none}
+.as-cable{stroke:var(--text-2);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.as-flow{stroke:#c8a24a;stroke-width:3;fill:none;stroke-dasharray:3 15;stroke-linecap:round;stroke-linejoin:round}
+.as-pr{fill:#1a2e52}.as-pr-lid{fill:#2a4170}.as-pr-line{fill:#0e1a30}.as-feed{fill:#fff;stroke:#c9ced6;stroke-width:1.5}
+.as-mc-win{fill:#0e1a30}.as-chip{fill:#f3e9cf}.as-ai{font-size:15px;font-weight:700;fill:#1a2e52}.as-ai1,.as-ai2{opacity:0}
+.as-plate{fill:#c8a24a}.as-plate-t{font-size:20px;font-weight:700;fill:#1a2e52;letter-spacing:.08em}
+.as-slot{fill:#0e1a30}.as-tray{fill:#c9ced6}
+.as-wheel-rim{fill:#f3e9cf;stroke:#a8862f;stroke-width:2.5}.as-spoke{stroke:#a8862f;stroke-width:2.5;stroke-linecap:round}
+.as-arm{stroke:#c8a24a;stroke-width:5;stroke-linecap:round}.as-grip{fill:#46505c}.as-hub{fill:#46505c;stroke:#fff;stroke-width:2}
+.as-sheet{fill:#fff;stroke:#c9ced6;stroke-width:1.5;stroke-linejoin:round}.as-sheet-fold{fill:#eef0f3;stroke:#c9ced6;stroke-width:1.5;stroke-linejoin:round}
+.as-sheet-mark{fill:#c8a24a}.as-job-name{font-size:17px;font-weight:700;fill:#1a2e52}
+.as-sp-svg .as-job-name{font-size:32px}.as-sp-svg .as-plate-t{font-size:34px}.as-sp-svg .as-ai{font-size:28px}
+/* 線を記録が流れる。AIの札が4秒ごとに入れ替わる。マットとハンドルと書類の動きは図の中の style。動きを減らす設定では止めた絵 */
+@media (prefers-reduced-motion:no-preference) and (max-width:1px){
+  .as-flow{animation:as-flow .9s linear infinite}
+  .as-trail,.as-trail-tip{display:none}
+  .as-ai{animation:as-ai 12s ease-in-out infinite both}.as-ai1{animation-delay:4s}.as-ai2{animation-delay:8s}
+}
+@keyframes as-flow{to{stroke-dashoffset:-18}}
+@keyframes as-ai{0%{opacity:0;transform:translateY(-6px)}4%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(6px)}}
+@media(max-width:640px){
+  .as-pc-svg{display:none}.as-sp-svg{display:block}
+}
+/* 知識の置き場所：見出し→絵→2行 */
+.own2{max-width:1040px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:stretch}
+.o2{margin:0;background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px 26px;display:flex;flex-direction:column}
+.o2.before{background:transparent;border-style:dashed}
+.o2 figcaption{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.o2 figcaption b{font-size:1.25rem;line-height:1.5}
+.o2 .pill{font-size:.8125rem;font-weight:700;border-radius:999px;padding:3px 14px;background:var(--text-3);color:#fff}
+.o2 .pill.red{background:var(--accent)}
+.o2-art{flex:1;display:flex;align-items:center;justify-content:center;margin:16px 0 14px;min-height:240px}
+.o2-art img{max-width:100%;max-height:300px;width:auto;height:auto;display:block}
+.o2 p{margin:0;text-align:center;font-size:.9375rem;line-height:1.85;color:var(--text-2)}
+.o2.after p{color:var(--text);font-weight:600}
+.o2.before .o2-art img{filter:grayscale(.35);opacity:.9}
+.o2-ar{display:flex;align-items:center;justify-content:center;font-size:1.75rem;font-weight:700;color:var(--hot)}
+@media(max-width:768px){.own2{grid-template-columns:1fr}.o2-ar{height:44px;transform:rotate(90deg)}.o2{padding:18px 16px}.o2 figcaption b{font-size:1.0625rem}.o2-art{min-height:0}.o2-art img{max-height:220px}.o2 p{font-size:.875rem}}
+/* SERVICE 一覧（2026-11-08） */
+.svc{padding-top:72px;padding-bottom:72px}
+.svc-h{font-family:var(--serif);font-size:var(--fs-h2);font-weight:700;letter-spacing:.03em;line-height:1.4;color:var(--text);margin:0 0 20px;text-align:center}
+.svc-lead{max-width:none;font-size:1rem;line-height:1.9;color:var(--text-2);margin:0 0 32px;text-align:center}
+.svc-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc-i{display:flex;align-items:center;gap:10px;padding:22px 18px;background:#fff;border:1px solid var(--border);border-radius:10px;color:var(--text);text-decoration:none;transition:border-color .2s ease,box-shadow .2s ease}
+.svc-i:hover{border-color:var(--accent);box-shadow:0 8px 22px rgba(22,32,44,.08)}
+.svc-n{font-size:1rem;color:#d4574e;font-variant-numeric:tabular-nums;flex:none}
+.svc-t{font-weight:700;font-size:.9375rem;line-height:1.5;flex:1;min-width:0}
+.svc-i svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.svc-i:hover svg{transform:translate(2px,-2px)}
+@media(max-width:1180px){.svc-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc{padding-top:56px;padding-bottom:56px}.svc-h{margin-bottom:22px}.svc-lead{font-size:.9375rem}.svc-row{grid-template-columns:minmax(0,1fr);gap:10px}.svc-i{padding:18px 18px}}
+/* 2026-11-08 本人の案：見出しを「NGraphは、／AIを現場に実装する会社」の2行で言い切る。320px 幅だけ「社」が落ちるので字を1段小さく */
+@media(max-width:600px){.top-claim .tc-l{display:block}}
+@media(max-width:340px){h2.section-title.top-claim{font-size:24px!important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://ngraph.jp/#organization",
+      "name": "株式会社NGraph",
+      "url": "https://ngraph.jp/",
+      "logo": "https://ngraph.jp/assets/ngraph-logo-circle.png",
+      "founder": { "@type": "Person", "name": "髙橋 真吾" },
+      "foundingDate": "2025-12-11",
+      "description": "NGraphは、AIを現場に実装する会社です。エンジニアが御社の現場に入る実装、攻撃者の目線のセキュリティ、それを支える構造化の技術。3つの仕事で、AIを御社の資産にします。福井・石川・富山は現場に伺います。",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "JP",
+        "addressRegion": "福井県",
+        "addressLocality": "福井市",
+        "streetAddress": "問屋町1丁目124番地ラフォーレ北野201"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "17:00"
+      },
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "福井県" },
+        { "@type": "AdministrativeArea", "name": "石川県" },
+        { "@type": "AdministrativeArea", "name": "富山県" },
+        { "@type": "City", "name": "大阪市" },
+        { "@type": "AdministrativeArea", "name": "京都府" },
+        { "@type": "AdministrativeArea", "name": "滋賀県" },
+        { "@type": "Country", "name": "日本" }
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "shingotakahashi@ngraph.jp",
+        "availableLanguage": ["ja", "en"]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ngraph.jp/#website",
+      "url": "https://ngraph.jp/",
+      "name": "株式会社NGraph",
+      "inLanguage": "ja",
+      "publisher": { "@id": "https://ngraph.jp/#organization" }
+    },
+    {
+      "@type": "Service",
+      "name": "AI現場実装（FDE）",
+      "serviceType": "AI導入支援・現場伴走型エンジニアリング",
+      "provider": { "@id": "https://ngraph.jp/#organization" },
+      "areaServed": [{"@type": "AdministrativeArea", "name": "福井県"}, {"@type": "AdministrativeArea", "name": "石川県"}, {"@type": "AdministrativeArea", "name": "富山県"}, {"@type": "Country", "name": "日本"}],
+      "description": "エンジニアが経理・営業・製造などの現場に直接入り、業務に合わせたプロンプト設計・AI組み込み・システム連携・社内定着までを伴走支援するサービス。"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "AutoWrite",
+      "url": "https://autowrite.jp/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "publisher": { "@id": "https://ngraph.jp/#organization" },
+      "description": "補助金計画書をAIが自動生成するSaaS。事業者のプロフィールを構造化し、採択される書類づくりを支援する。"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/css/sp.css?v=9">
+<style id="motion-trial">
+/* ── 動きの試作（2026-11-10・motion-trial）。動きは全部 prefers-reduced-motion:no-preference の中。外すときはこの style と末尾の script、mo- の付いた要素を消す ── */
+.mo-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;transform-origin:0 50%;transform:scaleX(0);pointer-events:none;background:linear-gradient(90deg,var(--hot),#ecd08a)}
+.mo-lines{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}
+.mo-fire{position:absolute;left:var(--mo-x,50%);top:var(--mo-y,50%);width:0;height:0;display:none;pointer-events:none}
+@media(prefers-reduced-motion:no-preference) and (max-width:1px){
+  /* 静穏。球の内側で炎と反射を描く。WebGLが使えない場合は元の絵を残す。 */
+  .tz-flame.mo-ready .mo-fire{display:block}
+  /* 枝を走る光：絵から取り出した「中心から外へまっすぐ伸びる線」の型紙（assets/concept-visual-lines.webp・作り方は ngraph-workspace/projects/site-design/motion/make_line_mask.py）の上だけを、炎から外へ光が走る。曲がった線・横切る線は型紙に入れていない */
+  .tz-flame.mo-lit .mo-lines{display:block}
+  .mo-flame{position:absolute;left:0;top:0;width:calc(var(--mo-s)*340px);height:calc(var(--mo-s)*340px);transform:translate(-50%,-50%);display:block}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:1px){
+  /* 最初の画面：文字が順に上がる／「意味」に線が引かれる／炎と照り返しが揺らぐ */
+  .tz-eyebrow,.tz-h1,.tz-lede,.tz-acts{animation:moRise .9s cubic-bezier(.2,.7,.2,1) backwards}
+  .tz-eyebrow{animation-delay:.1s}.tz-h1{animation-delay:.25s}.tz-lede{animation-delay:.55s}.tz-acts{animation-delay:.75s}
+  @keyframes moRise{from{opacity:0;transform:translateY(18px)}}
+  .tz-h1 em{background:linear-gradient(var(--hot),var(--hot)) no-repeat 0 96%/0 2px;animation:moLine .8s ease 1.3s forwards}
+  @keyframes moLine{to{background-size:100% 2px}}
+  .tz-btn span,.contact .btn-primary svg{display:inline-block;animation:moNudge 1.5s ease-in-out infinite}
+  @keyframes moNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+  /* 並んだカード：1枚ずつ順に出る（入れ物は動かさない） */
+  :is(.pi-grid,.svc-row,.cbs,.steps4,.pds).reveal{opacity:1;transform:none}
+  :is(.pi-grid,.svc-row,.cbs,.steps4,.pds).reveal:not(.in)>*{opacity:0}
+  :is(.pi-grid,.svc-row,.cbs,.steps4,.pds).reveal.in>*{animation:moStag .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--sd,0s)}
+  @keyframes moStag{from{opacity:0;transform:translateY(20px)}}
+  :is(.pi-grid,.svc-row,.cbs,.steps4,.pds)>:nth-child(2){--sd:.12s}
+  :is(.pi-grid,.svc-row,.cbs,.steps4,.pds)>:nth-child(3){--sd:.24s}
+  :is(.pi-grid,.svc-row,.cbs,.steps4,.pds)>:nth-child(4){--sd:.36s}
+  :is(.pi-grid,.svc-row,.cbs,.steps4,.pds)>:nth-child(5){--sd:.48s}
+  :is(.pi-grid,.svc-row,.cbs,.steps4,.pds)>:nth-child(6){--sd:.6s}
+
+  /* 「AIの記憶」の図（旧「昨日を覚えていない」）：日付が進んで矢印が伸びる（吹き出しは動かさず常に出す・本人 2026-11-10） */
+  .fg-problem .pb-cal .d{opacity:.15;transition:opacity .2s ease var(--d,0s)}
+  .fg-problem.mo-go .pb-cal .d{opacity:1}
+  .pb-cal .d:nth-of-type(2){--d:.3s}.pb-cal .d:nth-of-type(3){--d:.42s}.pb-cal .d:nth-of-type(4){--d:.54s}.pb-cal .d:nth-of-type(5){--d:.66s}.pb-cal .d:nth-of-type(6){--d:.78s}
+  .fg-problem .pb-arrow path:first-child{stroke-dasharray:44;stroke-dashoffset:44;transition:stroke-dashoffset .5s ease .9s}
+  .fg-problem.mo-go .pb-arrow path:first-child{stroke-dashoffset:0}
+  .fg-problem .pb-arrow .hd{opacity:0;transition:opacity .2s ease 1.35s}
+  .fg-problem.mo-go .pb-arrow .hd{opacity:1}
+
+  /* 言い切りの文：強調の線が左から引かれる */
+  .fg-statement.reveal em{background-repeat:no-repeat;background-size:0% 100%;transition:background-size .8s ease .5s}
+  .fg-statement.reveal.in em{background-size:100% 100%}
+
+  /* これまで → NGraph の矢印 */
+  .o2-ar i{display:inline-block;font-style:normal;animation:moNudge 1.5s ease-in-out infinite}
+
+  /* 自社プロダクト：カードに乗ると画面写真が下へ流れる */
+  @media(hover:hover){
+    #products .pd-shot img{transition:object-position 2.6s ease}
+    #products .pd:hover .pd-shot img{object-position:bottom}
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-fx" aria-hidden="true">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="glow glow-3"></div>
+</div>
+
+<div class="mo-progress" id="moProgress" aria-hidden="true"></div>
+<header class="header">
+  <div class="header-inner">
+    <a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/" class="brand"><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span><small class="brand-kana">エヌグラフ</small></a>
+    <button class="nav-toggle" aria-label="メニュー" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/fde/">AI現場実装</a>
+      <a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/drill/">セキュリティ</a>
+      <a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/blog/">ブログ</a>
+      <a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/company">会社概要</a>
+      <a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/entry" class="nav-cta">お問い合わせ</a>
+      <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/en/">EN</a></span>
+    </nav>
+  </div>
+</header>
+
+<!-- ── Hero（2026-09-28：墨地・脳の線画＋信号の波） ── -->
+<section class="tz-sky" id="top">
+  <div class="tz-flame" aria-hidden="true"><canvas class="mo-lines"></canvas><div class="mo-fire"><canvas class="mo-flame"></canvas></div></div>
+  <div class="tz-frame">
+    <div class="tz-stage">
+      <div class="tz-copy">
+        <div class="tz-eyebrow"><i></i>株式会社NGraph ― 福井</div>
+        <h1 class="tz-h1" data-keep-lines>現実世界の意味を<br>AIが読める形に</h1>
+        <p class="tz-lede"><span class="nb">エンジニアが現場に入り</span><br><span class="nb">AIを使われる形にして残します</span></p>
+        <div class="tz-acts"><a class="tz-link" href="#services">頼めることを見る</a><a class="tz-link" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/entry">お問い合わせ</a></div>
+      </div>
+    </div>
+    <div class="tz-foot">
+      <a class="tz-cue" href="#services"><i></i><span>頼めること</span></a>
+      <div class="tz-place">FUKUI ― HOKURIKU<br>2026</div>
+    </div>
+  </div>
+</section>
+
+<section class="pillars" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="pi-eyebrow">福井から、3つの仕事で</p>
+      <h2 class="section-title top-claim"><span class="nb tc-l">NGraphは、</span><span class="nb tc-l"><em>AIを現場に実装する</em>会社</span></h2>
+      
+    </div>
+    <div class="pi-grid reveal">
+      <article class="pi-card main">
+        <figure class="pi-art"><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/card-genba-tight.webp" alt="" loading="lazy"></figure>
+        <h3><span class="pi-t1">業務にAIを組み込む</span><span class="pi-t2">現場での実装</span></h3>
+        <p class="pi-d"><span class="nb">社内のデータとAIをつなぎ、</span><span class="nb">業務を作り直します。</span></p>
+        <a class="pi-go" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/fde/">AI現場実装を見る <i aria-hidden="true">→</i></a>
+      </article>
+      <article class="pi-card">
+        <figure class="pi-art"><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/card-menu.webp" alt="" loading="lazy"></figure>
+        <h3><span class="pi-t1">攻撃者の目線で、御社を守る</span><span class="pi-t2">セキュリティ対策</span></h3>
+        <p class="pi-d"><span class="nb">外から見える入口を、</span><span class="nb">毎月点検します。</span></p>
+        <a class="pi-go" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/drill/">Cyber Drill を見る <i aria-hidden="true">→</i></a>
+      </article>
+      <article class="pi-card">
+        <figure class="pi-art"><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/card-brain.webp" alt="" loading="lazy"></figure>
+        <h3><span class="pi-t1">すべての土台になる</span><span class="pi-t2">構造化の技術</span></h3>
+        <p class="pi-d"><span class="nb">業務の知識を、</span><span class="nb">AIが読める形に整理します。</span></p>
+        <a class="pi-go" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/company#tech">構造化の技術を見る <i aria-hidden="true">→</i></a>
+      </article>
+    </div>
+    <p class="pi-first reveal"><span class="nb">はじめての方へ：</span><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/starter/"><span class="nb">生成AI導入 初期セット</span> <i aria-hidden="true">→</i></a></p>
+  </div>
+</section>
+
+<!-- ── SERVICE（2026-11-08 本人「Serviceをこんな形で載せよう」・一覧の入口） ── -->
+<section class="section svc" id="service-list">
+  <div class="container">
+    <h2 class="svc-h reveal">SERVICE</h2>
+    <div class="svc-row reveal">
+      <a class="svc-i" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/fde/"><span class="svc-n">01</span><span class="svc-t">AI現場実装（FDE）</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+      <a class="svc-i" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/drill/"><span class="svc-n">02</span><span class="svc-t">Cyber Drill</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+      <a class="svc-i" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/localai/"><span class="svc-n">03</span><span class="svc-t">Local AI Pack</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+      <a class="svc-i" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/starter/"><span class="svc-n">04</span><span class="svc-t">生成AI導入 初期セット</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section dks" id="problem">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">PROBLEM</div>
+      <h2 class="section-title" id="s05_problem-t"><span class="nb">AIは</span><span class="nb">覚えるようになった。</span><span class="nb">でも、それは</span><span class="nb">会社の記録ではない。</span></h2>
+    </div>
+    <!-- fig:problem -->
+    <div class="fg fg-problem reveal">
+      <div class="pb-stage">
+        <figure class="pb-scene pb-before">
+          <figcaption class="pb-cap">社長のAI</figcaption>
+          <div class="pb-art">
+            <svg class="pb-svg" viewBox="0 0 1000 775" role="img" aria-label="社長のAI：いつものAIは、先週の決定を覚えている場面">
+              <image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/comic-before.webp" x="0" y="217" width="1000" height="558"/>
+              <g class="bub" transform="translate(30,120)"><rect width="250" height="112" rx="16"/><path class="tail" d="M120 112 l18 30 l22 -30z"/><text x="125" y="46" text-anchor="middle">先週の決定、</text><text x="125" y="88" text-anchor="middle">覚えてる？</text></g>
+              <g class="bub" transform="translate(500,160)"><rect width="360" height="150" rx="16"/><path class="tail" d="M150 150 l25 30 l30 -30z"/><text x="180" y="46" text-anchor="middle">はい。</text><text x="180" y="88" text-anchor="middle">先週の決定、</text><text x="180" y="130" text-anchor="middle">覚えていますよ。</text></g>
+            </svg>
+          <ul class="pb-list">
+            <li><span class="nb">先週の決定、</span><span class="nb">覚えてる？</span></li>
+            <li class="ai"><span class="nb">はい。</span><span class="nb">先週の決定、</span><span class="nb">覚えていますよ。</span></li>
+          </ul>
+          </div>
+        </figure>
+        <div class="pb-mid">
+          <div class="pb-cal">
+            <svg viewBox="0 0 50 50" aria-hidden="true"><rect x="4" y="10" width="42" height="38" rx="3"/><path d="M14 3v11M36 3v11M4 20h42"/><rect class="d" x="10" y="26" width="5" height="5"/><rect class="d" x="22" y="26" width="5" height="5"/><rect class="d" x="34" y="26" width="5" height="5"/><rect class="d" x="10" y="36" width="5" height="5"/><rect class="d" x="22" y="36" width="5" height="5"/><path class="fold" d="M46 40L40 40L46 46Z"/></svg>
+            <svg class="pb-arrow" viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12h44"/><path class="hd" d="M46 4l14 8-14 8z"/></svg>
+          </div>
+          <p class="pb-midcap"><span class="nb">翌週、</span><span class="nb">別のAIへ</span></p>
+        </div>
+        <figure class="pb-scene pb-after">
+          <figcaption class="pb-cap">別のAI</figcaption>
+          <div class="pb-art">
+            <svg class="pb-svg" viewBox="0 0 1000 775" role="img" aria-label="別のAI：翌週、別のAIに聞くと、先週の決定を知らない場面">
+              <image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/comic-after.webp" x="0" y="142" width="1000" height="633"/>
+              <g class="bub" transform="translate(40,40)"><rect width="270" height="150" rx="16"/><path class="tail" d="M150 150 l10 32 l30 -32z"/><text x="135" y="46" text-anchor="middle">え？</text><text x="135" y="88" text-anchor="middle">先週決めたこと</text><text x="135" y="130" text-anchor="middle">なんだけど…</text></g>
+              <g class="bub big" transform="translate(500,112)"><rect width="420" height="160" rx="18"/><path class="tail" d="M150 160 l25 26 l34 -26z"/><text x="210" y="62" text-anchor="middle">その決定は、</text><text x="210" y="120" text-anchor="middle">聞いていません。</text></g>
+            </svg>
+          <ul class="pb-list">
+            <li><span class="nb">え？ 先週</span><span class="nb">決めたこと</span><span class="nb">なんだけど…</span></li>
+            <li class="ai"><span class="nb">その決定は、</span><span class="nb">聞いていません。</span></li>
+          </ul>
+          </div>
+        </figure>
+      </div>
+      <hr class="fg-rule">
+    </div>
+    <!-- /fig -->
+    <div class="why-turn"></div>
+    <h3 class="as-h why-h" id="ownership"><span class="nb">AIは借りて</span> <span class="nb">記録は会社に残す</span></h3>
+    <!-- fig:own（2026-11-07 見出し→絵→2行に） -->
+    <div class="own2 reveal">
+      <figure class="o2 before">
+        <figcaption><span class="pill">これまで</span><b><span class="nb">一人ひとりが、</span><span class="nb">自分のAIに覚えさせる</span></b></figcaption>
+        <div class="o2-art"><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/own-before-crop.webp" alt="一人の担当者が、自分のAIと会話している" loading="lazy"></div>
+        <p><span class="nb">AIを解約・乗り換えると、</span><span class="nb">覚えさせたことは引き継げない。</span></p>
+      </figure>
+      <div class="o2-ar" aria-hidden="true"><i>→</i></div>
+      <figure class="o2 after">
+        <figcaption><span class="pill red">NGraph</span><b><span class="nb">会社の記録を、</span><span class="nb">全員で使う</span></b></figcaption>
+        <div class="o2-art"><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/own-after-ledger.webp" alt="社長・社員がそれぞれの端末から、一つの会社の記録につながっている" loading="lazy"></div>
+        <p><span class="nb">社長も社員も、</span><span class="nb">どのAIからでも、</span><span class="nb">同じ一つの記録を読む。</span></p>
+      </figure>
+    </div>
+    <p class="fg-statement reveal"><span class="nb">記憶は、人とAIのもの。</span><span class="nb">記録は、<em>会社の資産</em>。</span></p>
+    <!-- /fig -->
+    <!-- fig:axes（2026-12-15 本人「2つの軸で整理するのをデザインテイスト整えて マットと俺のアイコンを使ってウェブサイトに載せる」「トップページに入れる」）
+         図は scripts/fig_two_axes.py で作る。スマホは箱の中は印だけ 図の下に2行の文（本人 12-15「表はいらない 2行ぐらいで」） -->
+    <div class="axes reveal" id="axes">
+      <h3 class="as-h ax-h">会社の記録は2つの軸で整理する</h3>
+      <p class="ax-lead"><span class="nb">だれが見るか × 何の情報か</span> <span class="nb">1つの情報は9つの箱のどれか1つに入る</span></p>
+      <figure class="ax-fig">
+<svg class="ax-svg ax-pc-svg" viewBox="0 60 1170 600" role="img" aria-label="だれが見るか（Z 個人・Y 部署・X 全社）と何の情報か（A 自社・B 相手・C 一般）の2つの軸で9つの箱に分けた図。箱の高さは閲覧の権限で 高いほど見られる人が広い">
+<polygon points="151.9,440.0 507.0,645.0 862.0,440.0 507.0,235.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
+<line x1="274.0" y1="510.5" x2="629.1" y2="305.5" class="ax-grid"/>
+<line x1="274.0" y1="369.5" x2="629.1" y2="574.5" class="ax-grid"/>
+<line x1="384.9" y1="574.5" x2="739.9" y2="369.5" class="ax-grid"/>
+<line x1="384.9" y1="305.5" x2="739.9" y2="510.5" class="ax-grid"/>
+<polyline points="138.0,448.0 507.0,661.0 875.9,448.0" class="ax-axis"/>
+<line x1="204.7" y1="486.5" x2="197.8" y2="490.5" class="ax-axis"/>
+<line x1="587.5" y1="614.5" x2="594.4" y2="618.5" class="ax-axis"/>
+<line x1="315.6" y1="550.5" x2="308.6" y2="554.5" class="ax-axis"/>
+<line x1="698.4" y1="550.5" x2="705.3" y2="554.5" class="ax-axis"/>
+<line x1="426.4" y1="614.5" x2="419.5" y2="618.5" class="ax-axis"/>
+<line x1="809.2" y1="486.5" x2="816.1" y2="490.5" class="ax-axis"/>
+<g class="ax-box">
+<polygon points="411.7,312.0 507.0,367.0 507.0,199.0 411.7,144.0" fill="#2a4170"/>
+<polygon points="507.0,367.0 602.2,312.0 602.2,144.0 507.0,199.0" fill="#1a2e52"/>
+<polygon points="411.7,144.0 507.0,199.0 602.2,144.0 507.0,89.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="507.0" y="139.0" class="ax-code" text-anchor="middle" fill="#1a2e52">X×A</text>
+<text x="507.0" y="159.0" class="ax-item" text-anchor="middle" fill="#1a2e52">会社案内・就業規則</text>
+</g>
+<g class="ax-box">
+<polygon points="300.9,376.0 396.1,431.0 396.1,319.0 300.9,264.0" fill="#2a4170"/>
+<polygon points="396.1,431.0 491.4,376.0 491.4,264.0 396.1,319.0" fill="#1a2e52"/>
+<polygon points="300.9,264.0 396.1,319.0 491.4,264.0 396.1,209.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="396.1" y="259.0" class="ax-code" text-anchor="middle" fill="#1a2e52">Y×A</text>
+<text x="396.1" y="279.0" class="ax-item" text-anchor="middle" fill="#1a2e52">売上・決まったこと</text>
+</g>
+<g class="ax-box">
+<polygon points="522.6,376.0 617.8,431.0 617.8,263.0 522.6,208.0" fill="#5b6675"/>
+<polygon points="617.8,431.0 713.1,376.0 713.1,208.0 617.8,263.0" fill="#46505c"/>
+<polygon points="522.6,208.0 617.8,263.0 713.1,208.0 617.8,153.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="617.8" y="203.0" class="ax-code" text-anchor="middle" fill="#2c343e">X×B</text>
+<text x="617.8" y="223.0" class="ax-item" text-anchor="middle" fill="#2c343e">取引先の住所・業種</text>
+</g>
+<g class="ax-box">
+<polygon points="190.0,440.0 285.3,495.0 285.3,439.0 190.0,384.0" fill="#2a4170"/>
+<polygon points="285.3,495.0 380.5,440.0 380.5,384.0 285.3,439.0" fill="#1a2e52"/>
+<polygon points="190.0,384.0 285.3,439.0 380.5,384.0 285.3,329.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="285.3" y="379.0" class="ax-code" text-anchor="middle" fill="#1a2e52">Z×A</text>
+<text x="285.3" y="399.0" class="ax-item" text-anchor="middle" fill="#1a2e52">働き方・頼み方の好み</text>
+</g>
+<g class="ax-box">
+<polygon points="411.7,440.0 507.0,495.0 507.0,383.0 411.7,328.0" fill="#5b6675"/>
+<polygon points="507.0,495.0 602.2,440.0 602.2,328.0 507.0,383.0" fill="#46505c"/>
+<polygon points="411.7,328.0 507.0,383.0 602.2,328.0 507.0,273.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="507.0" y="323.0" class="ax-code" text-anchor="middle" fill="#2c343e">Y×B</text>
+<text x="507.0" y="343.0" class="ax-item" text-anchor="middle" fill="#2c343e">単価・取引の状態</text>
+</g>
+<g class="ax-box">
+<polygon points="633.4,440.0 728.7,495.0 728.7,327.0 633.4,272.0" fill="#c8a24a"/>
+<polygon points="728.7,495.0 823.9,440.0 823.9,272.0 728.7,327.0" fill="#a8862f"/>
+<polygon points="633.4,272.0 728.7,327.0 823.9,272.0 728.7,217.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="728.7" y="267.0" class="ax-code" text-anchor="middle" fill="#6f5412">X×C</text>
+<text x="728.7" y="287.0" class="ax-item" text-anchor="middle" fill="#6f5412">業界の動き・補助金</text>
+</g>
+<g class="ax-box">
+<polygon points="300.9,504.0 396.1,559.0 396.1,503.0 300.9,448.0" fill="#5b6675"/>
+<polygon points="396.1,559.0 491.4,504.0 491.4,448.0 396.1,503.0" fill="#46505c"/>
+<polygon points="300.9,448.0 396.1,503.0 491.4,448.0 396.1,393.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="396.1" y="443.0" class="ax-code" text-anchor="middle" fill="#2c343e">Z×B</text>
+<text x="396.1" y="463.0" class="ax-item" text-anchor="middle" fill="#2c343e">担当先のメモ</text>
+</g>
+<g class="ax-box">
+<polygon points="522.6,504.0 617.8,559.0 617.8,447.0 522.6,392.0" fill="#c8a24a"/>
+<polygon points="617.8,559.0 713.1,504.0 713.1,392.0 617.8,447.0" fill="#a8862f"/>
+<polygon points="522.6,392.0 617.8,447.0 713.1,392.0 617.8,337.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="617.8" y="387.0" class="ax-code" text-anchor="middle" fill="#6f5412">Y×C</text>
+<text x="617.8" y="407.0" class="ax-item" text-anchor="middle" fill="#6f5412">部署で集めた資料</text>
+</g>
+<g class="ax-box">
+<polygon points="411.7,568.0 507.0,623.0 507.0,567.0 411.7,512.0" fill="#c8a24a"/>
+<polygon points="507.0,623.0 602.2,568.0 602.2,512.0 507.0,567.0" fill="#a8862f"/>
+<polygon points="411.7,512.0 507.0,567.0 602.2,512.0 507.0,457.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="507.0" y="507.0" class="ax-code" text-anchor="middle" fill="#6f5412">Z×C</text>
+<text x="507.0" y="527.0" class="ax-item" text-anchor="middle" fill="#6f5412">自分で集めた情報</text>
+</g>
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/icons/icon07_jisha.png" x="109.2" y="488.5" width="28" height="28"/>
+<text x="141.2" y="508.5" class="ax-lab" text-anchor="start">A 自社</text>
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/icons/icon07_aite.png" x="220.0" y="552.5" width="28" height="28"/>
+<text x="252.0" y="572.5" class="ax-lab" text-anchor="start">B 相手</text>
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/icons/icon07_gaibu.png" x="330.9" y="616.5" width="28" height="28"/>
+<text x="362.9" y="636.5" class="ax-lab" text-anchor="start">C 一般</text>
+<text x="606.6" y="625.5" class="ax-lab" text-anchor="start">Z 個人</text>
+<text x="606.6" y="644.5" class="ax-sub" text-anchor="start">本人だけ</text>
+<text x="717.4" y="561.5" class="ax-lab" text-anchor="start">Y 部署</text>
+<text x="717.4" y="580.5" class="ax-sub" text-anchor="start">その部署の人</text>
+<text x="828.3" y="497.5" class="ax-lab" text-anchor="start">X 全社</text>
+<text x="828.3" y="516.5" class="ax-sub" text-anchor="start">全員が見る</text>
+<text x="160.0" y="606.0" class="ax-cap" text-anchor="middle">何の情報か</text>
+<text x="160.0" y="626.0" class="ax-cap2" text-anchor="middle">ファイルの頭の印</text>
+<text x="950.0" y="586.0" class="ax-cap" text-anchor="middle">だれが見るか</text>
+<text x="950.0" y="606.0" class="ax-cap2" text-anchor="middle">フォルダで分ける</text>
+<line x1="893.9" y1="448.0" x2="893.9" y2="246.0" class="ax-axis"/>
+<polygon class="ax-tipv" points="893.9,234.0 887.9,248.0 899.9,248.0"/>
+<line x1="887.9" y1="392.0" x2="899.9" y2="392.0" class="ax-axis"/>
+<line x1="887.9" y1="336.0" x2="899.9" y2="336.0" class="ax-axis"/>
+<line x1="887.9" y1="280.0" x2="899.9" y2="280.0" class="ax-axis"/>
+<text x="907.9" y="446.0" class="ax-tick" text-anchor="start">狭い</text>
+<text x="907.9" y="285.0" class="ax-tick" text-anchor="start">広い</text>
+<text x="881.9" y="228.0" class="ax-cap" text-anchor="end">箱の高さ</text>
+<text x="881.9" y="248.0" class="ax-cap2" text-anchor="end">閲覧の権限</text>
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/mini-shingo.webp" x="52.0" y="280.0" width="54.7" height="172.0"/>
+<text x="79.4" y="474.0" class="ax-name" text-anchor="middle">髙橋</text>
+</svg>
+<svg class="ax-svg ax-sp-svg" viewBox="0 30 980 760" role="img" aria-label="だれが見るか（Z 個人・Y 部署・X 全社）と何の情報か（A 自社・B 相手・C 一般）の2つの軸で9つの箱に分けた図。箱の高さは閲覧の権限で 高いほど見られる人が広い">
+<polygon points="151.9,440.0 507.0,645.0 862.0,440.0 507.0,235.0" fill="#ffffff" stroke="rgba(22,32,44,.18)" stroke-width="1"/>
+<line x1="274.0" y1="510.5" x2="629.1" y2="305.5" class="ax-grid"/>
+<line x1="274.0" y1="369.5" x2="629.1" y2="574.5" class="ax-grid"/>
+<line x1="384.9" y1="574.5" x2="739.9" y2="369.5" class="ax-grid"/>
+<line x1="384.9" y1="305.5" x2="739.9" y2="510.5" class="ax-grid"/>
+<polyline points="138.0,448.0 507.0,661.0 875.9,448.0" class="ax-axis"/>
+<line x1="204.7" y1="486.5" x2="197.8" y2="490.5" class="ax-axis"/>
+<line x1="587.5" y1="614.5" x2="594.4" y2="618.5" class="ax-axis"/>
+<line x1="315.6" y1="550.5" x2="308.6" y2="554.5" class="ax-axis"/>
+<line x1="698.4" y1="550.5" x2="705.3" y2="554.5" class="ax-axis"/>
+<line x1="426.4" y1="614.5" x2="419.5" y2="618.5" class="ax-axis"/>
+<line x1="809.2" y1="486.5" x2="816.1" y2="490.5" class="ax-axis"/>
+<g class="ax-box">
+<polygon points="411.7,312.0 507.0,367.0 507.0,199.0 411.7,144.0" fill="#2a4170"/>
+<polygon points="507.0,367.0 602.2,312.0 602.2,144.0 507.0,199.0" fill="#1a2e52"/>
+<polygon points="411.7,144.0 507.0,199.0 602.2,144.0 507.0,89.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="507.0" y="155.0" class="ax-code" text-anchor="middle" fill="#1a2e52">X×A</text>
+</g>
+<g class="ax-box">
+<polygon points="300.9,376.0 396.1,431.0 396.1,319.0 300.9,264.0" fill="#2a4170"/>
+<polygon points="396.1,431.0 491.4,376.0 491.4,264.0 396.1,319.0" fill="#1a2e52"/>
+<polygon points="300.9,264.0 396.1,319.0 491.4,264.0 396.1,209.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="396.1" y="275.0" class="ax-code" text-anchor="middle" fill="#1a2e52">Y×A</text>
+</g>
+<g class="ax-box">
+<polygon points="522.6,376.0 617.8,431.0 617.8,263.0 522.6,208.0" fill="#5b6675"/>
+<polygon points="617.8,431.0 713.1,376.0 713.1,208.0 617.8,263.0" fill="#46505c"/>
+<polygon points="522.6,208.0 617.8,263.0 713.1,208.0 617.8,153.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="617.8" y="219.0" class="ax-code" text-anchor="middle" fill="#2c343e">X×B</text>
+</g>
+<g class="ax-box">
+<polygon points="190.0,440.0 285.3,495.0 285.3,439.0 190.0,384.0" fill="#2a4170"/>
+<polygon points="285.3,495.0 380.5,440.0 380.5,384.0 285.3,439.0" fill="#1a2e52"/>
+<polygon points="190.0,384.0 285.3,439.0 380.5,384.0 285.3,329.0" fill="#dbe2ee" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="285.3" y="395.0" class="ax-code" text-anchor="middle" fill="#1a2e52">Z×A</text>
+</g>
+<g class="ax-box">
+<polygon points="411.7,440.0 507.0,495.0 507.0,383.0 411.7,328.0" fill="#5b6675"/>
+<polygon points="507.0,495.0 602.2,440.0 602.2,328.0 507.0,383.0" fill="#46505c"/>
+<polygon points="411.7,328.0 507.0,383.0 602.2,328.0 507.0,273.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="507.0" y="339.0" class="ax-code" text-anchor="middle" fill="#2c343e">Y×B</text>
+</g>
+<g class="ax-box">
+<polygon points="633.4,440.0 728.7,495.0 728.7,327.0 633.4,272.0" fill="#c8a24a"/>
+<polygon points="728.7,495.0 823.9,440.0 823.9,272.0 728.7,327.0" fill="#a8862f"/>
+<polygon points="633.4,272.0 728.7,327.0 823.9,272.0 728.7,217.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="728.7" y="283.0" class="ax-code" text-anchor="middle" fill="#6f5412">X×C</text>
+</g>
+<g class="ax-box">
+<polygon points="300.9,504.0 396.1,559.0 396.1,503.0 300.9,448.0" fill="#5b6675"/>
+<polygon points="396.1,559.0 491.4,504.0 491.4,448.0 396.1,503.0" fill="#46505c"/>
+<polygon points="300.9,448.0 396.1,503.0 491.4,448.0 396.1,393.0" fill="#e3e6ea" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="396.1" y="459.0" class="ax-code" text-anchor="middle" fill="#2c343e">Z×B</text>
+</g>
+<g class="ax-box">
+<polygon points="522.6,504.0 617.8,559.0 617.8,447.0 522.6,392.0" fill="#c8a24a"/>
+<polygon points="617.8,559.0 713.1,504.0 713.1,392.0 617.8,447.0" fill="#a8862f"/>
+<polygon points="522.6,392.0 617.8,447.0 713.1,392.0 617.8,337.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="617.8" y="403.0" class="ax-code" text-anchor="middle" fill="#6f5412">Y×C</text>
+</g>
+<g class="ax-box">
+<polygon points="411.7,568.0 507.0,623.0 507.0,567.0 411.7,512.0" fill="#c8a24a"/>
+<polygon points="507.0,623.0 602.2,568.0 602.2,512.0 507.0,567.0" fill="#a8862f"/>
+<polygon points="411.7,512.0 507.0,567.0 602.2,512.0 507.0,457.0" fill="#f3e9cf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="507.0" y="523.0" class="ax-code" text-anchor="middle" fill="#6f5412">Z×C</text>
+</g>
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/icons/icon07_jisha.png" x="68.3" y="480.5" width="40" height="40"/>
+<text x="112.3" y="512.5" class="ax-lab" text-anchor="start">A 自社</text>
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/icons/icon07_aite.png" x="179.1" y="544.5" width="40" height="40"/>
+<text x="223.1" y="576.5" class="ax-lab" text-anchor="start">B 相手</text>
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/icons/icon07_gaibu.png" x="290.0" y="608.5" width="40" height="40"/>
+<text x="334.0" y="640.5" class="ax-lab" text-anchor="start">C 一般</text>
+<text x="606.6" y="635.5" class="ax-lab" text-anchor="start">Z 個人</text>
+<text x="717.4" y="571.5" class="ax-lab" text-anchor="start">Y 部署</text>
+<text x="828.3" y="507.5" class="ax-lab" text-anchor="start">X 全社</text>
+<text x="150.0" y="712.0" class="ax-cap" text-anchor="middle">何の情報か</text>
+<text x="800.0" y="712.0" class="ax-cap" text-anchor="middle">だれが見るか</text>
+<line x1="893.9" y1="448.0" x2="893.9" y2="246.0" class="ax-axis"/>
+<polygon class="ax-tipv" points="893.9,234.0 887.9,248.0 899.9,248.0"/>
+<line x1="887.9" y1="392.0" x2="899.9" y2="392.0" class="ax-axis"/>
+<line x1="887.9" y1="336.0" x2="899.9" y2="336.0" class="ax-axis"/>
+<line x1="887.9" y1="280.0" x2="899.9" y2="280.0" class="ax-axis"/>
+<text x="909.9" y="444.0" class="ax-tick" text-anchor="start">狭</text>
+<text x="909.9" y="292.0" class="ax-tick" text-anchor="start">広</text>
+<text x="488.0" y="768.0" class="ax-cap" text-anchor="end">箱の高さ＝閲覧の権限</text>
+<path d="M507,664 V 790" class="as-cable"/>
+<path d="M507,664 V 790" class="as-flow"/>
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/mini-shingo.webp" x="40.0" y="130.0" width="54.1" height="170.0"/>
+</svg>
+      <!-- fig:aiswap（2026-12-15 本人「この整理の図にAIをつないで…」「図は一つにして上の図から線で引っ張ってきて印刷機に繋がってる構成にしよう。印刷機っていうテキストはいらない」）
+           上の図の床の手前の角から線が下りて印刷機へ。図は scripts/fig_ai_swap.py で作る。他社AIはロゴを使わず名前の文字だけ -->
+<svg class="as-svg as-pc-svg" viewBox="0 0 1170 294" role="img" aria-label="上の記録の箱から線が下りて印刷機につながる図。印刷機の窓の中にAIの札があり Claude ChatGPT Gemini と入れ替わる。マットの小人が横のハンドルを握って回すと 1回転ごとに書類（見積書 設計図 議事録 お客さまへの返事）が出口から1枚ずつ出て 受け皿に積み重なる。受け皿にたまった書類は 1枚ずつ上の記録の箱へ飛んで入り 箱の上に積み上がる。AIが入れ替わっても 同じ記録から同じ書類が出て 記録に戻って会社の資産として貯まっていく">
+<style>.as-torso-pc{transform-box:view-box;transform-origin:408.9px 192.3px;transform:rotate(-0.00deg)}.as-arms-pc{transform-box:view-box;transform-origin:423.6px 164.8px;transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}.as-wheel-pc{transform-box:view-box;transform-origin:462.0px 169.9px;transform:rotate(270deg)}@keyframes as-lean-pc{0.00%{transform:rotate(-0.00deg)}1.19%{transform:rotate(6.31deg)}2.38%{transform:rotate(10.93deg)}3.57%{transform:rotate(12.63deg)}4.76%{transform:rotate(10.93deg)}5.95%{transform:rotate(6.31deg)}7.14%{transform:rotate(0.00deg)}8.33%{transform:rotate(-6.31deg)}9.52%{transform:rotate(-10.93deg)}10.71%{transform:rotate(-12.63deg)}11.90%{transform:rotate(-10.93deg)}13.10%{transform:rotate(-6.31deg)}14.29%{transform:rotate(-0.00deg)}15.48%{transform:rotate(6.31deg)}16.67%{transform:rotate(10.93deg)}17.86%{transform:rotate(12.63deg)}19.05%{transform:rotate(10.93deg)}20.24%{transform:rotate(6.31deg)}21.43%{transform:rotate(0.00deg)}22.62%{transform:rotate(-6.31deg)}23.81%{transform:rotate(-10.93deg)}25.00%{transform:rotate(-12.63deg)}26.19%{transform:rotate(-10.93deg)}27.38%{transform:rotate(-6.31deg)}28.57%{transform:rotate(0.00deg)}29.76%{transform:rotate(6.31deg)}30.95%{transform:rotate(10.93deg)}32.14%{transform:rotate(12.63deg)}33.33%{transform:rotate(10.93deg)}34.52%{transform:rotate(6.31deg)}35.71%{transform:rotate(-0.00deg)}36.90%{transform:rotate(-6.31deg)}38.10%{transform:rotate(-10.93deg)}39.29%{transform:rotate(-12.63deg)}40.48%{transform:rotate(-10.93deg)}41.67%{transform:rotate(-6.31deg)}42.86%{transform:rotate(0.00deg)}44.05%{transform:rotate(6.31deg)}45.24%{transform:rotate(10.93deg)}46.43%{transform:rotate(12.63deg)}47.62%{transform:rotate(10.93deg)}48.81%{transform:rotate(6.31deg)}50.00%{transform:rotate(-0.00deg)}51.19%{transform:rotate(-6.31deg)}52.38%{transform:rotate(-10.93deg)}53.57%{transform:rotate(-12.63deg)}54.76%{transform:rotate(-10.93deg)}55.95%{transform:rotate(-6.31deg)}57.14%{transform:rotate(0.00deg)}100%{transform:rotate(-0.00deg)}}@keyframes as-reach-pc{0.00%{transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}1.19%{transform:rotate(-15.45deg) scale(1.077,1) rotate(-7.51deg)}2.38%{transform:rotate(-16.13deg) scale(1.124,1) rotate(-7.51deg)}3.57%{transform:rotate(-11.09deg) scale(1.141,1) rotate(-7.51deg)}4.76%{transform:rotate(-1.13deg) scale(1.136,1) rotate(-7.51deg)}5.95%{transform:rotate(11.44deg) scale(1.117,1) rotate(-7.51deg)}7.14%{transform:rotate(23.26deg) scale(1.079,1) rotate(-7.51deg)}8.33%{transform:rotate(30.96deg) scale(1.017,1) rotate(-7.51deg)}9.52%{transform:rotate(31.99deg) scale(0.940,1) rotate(-7.51deg)}10.71%{transform:rotate(25.50deg) scale(0.882,1) rotate(-7.51deg)}11.90%{transform:rotate(13.69deg) scale(0.878,1) rotate(-7.51deg)}13.10%{transform:rotate(0.90deg) scale(0.928,1) rotate(-7.51deg)}14.29%{transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}15.48%{transform:rotate(-15.45deg) scale(1.077,1) rotate(-7.51deg)}16.67%{transform:rotate(-16.13deg) scale(1.124,1) rotate(-7.51deg)}17.86%{transform:rotate(-11.09deg) scale(1.141,1) rotate(-7.51deg)}19.05%{transform:rotate(-1.13deg) scale(1.136,1) rotate(-7.51deg)}20.24%{transform:rotate(11.44deg) scale(1.117,1) rotate(-7.51deg)}21.43%{transform:rotate(23.26deg) scale(1.079,1) rotate(-7.51deg)}22.62%{transform:rotate(30.96deg) scale(1.017,1) rotate(-7.51deg)}23.81%{transform:rotate(31.99deg) scale(0.940,1) rotate(-7.51deg)}25.00%{transform:rotate(25.50deg) scale(0.882,1) rotate(-7.51deg)}26.19%{transform:rotate(13.69deg) scale(0.878,1) rotate(-7.51deg)}27.38%{transform:rotate(0.90deg) scale(0.928,1) rotate(-7.51deg)}28.57%{transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}29.76%{transform:rotate(-15.45deg) scale(1.077,1) rotate(-7.51deg)}30.95%{transform:rotate(-16.13deg) scale(1.124,1) rotate(-7.51deg)}32.14%{transform:rotate(-11.09deg) scale(1.141,1) rotate(-7.51deg)}33.33%{transform:rotate(-1.13deg) scale(1.136,1) rotate(-7.51deg)}34.52%{transform:rotate(11.44deg) scale(1.117,1) rotate(-7.51deg)}35.71%{transform:rotate(23.26deg) scale(1.079,1) rotate(-7.51deg)}36.90%{transform:rotate(30.96deg) scale(1.017,1) rotate(-7.51deg)}38.10%{transform:rotate(31.99deg) scale(0.940,1) rotate(-7.51deg)}39.29%{transform:rotate(25.50deg) scale(0.882,1) rotate(-7.51deg)}40.48%{transform:rotate(13.69deg) scale(0.878,1) rotate(-7.51deg)}41.67%{transform:rotate(0.90deg) scale(0.928,1) rotate(-7.51deg)}42.86%{transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}44.05%{transform:rotate(-15.45deg) scale(1.077,1) rotate(-7.51deg)}45.24%{transform:rotate(-16.13deg) scale(1.124,1) rotate(-7.51deg)}46.43%{transform:rotate(-11.09deg) scale(1.141,1) rotate(-7.51deg)}47.62%{transform:rotate(-1.13deg) scale(1.136,1) rotate(-7.51deg)}48.81%{transform:rotate(11.44deg) scale(1.117,1) rotate(-7.51deg)}50.00%{transform:rotate(23.26deg) scale(1.079,1) rotate(-7.51deg)}51.19%{transform:rotate(30.96deg) scale(1.017,1) rotate(-7.51deg)}52.38%{transform:rotate(31.99deg) scale(0.940,1) rotate(-7.51deg)}53.57%{transform:rotate(25.50deg) scale(0.882,1) rotate(-7.51deg)}54.76%{transform:rotate(13.69deg) scale(0.878,1) rotate(-7.51deg)}55.95%{transform:rotate(0.90deg) scale(0.928,1) rotate(-7.51deg)}57.14%{transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}100%{transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}}@keyframes as-spin-pc{0%{transform:rotate(270deg)}57.14%,100%{transform:rotate(1710deg)}}@keyframes as-out0-pc{0%{transform:translate(-222px,-115px);opacity:1}7.86%{transform:translate(0px,-115px)}12.14%,76.07%{transform:translate(0px,0px);opacity:1}76.08%,99.9%{transform:translate(0px,0px);opacity:0}100%{transform:translate(-222px,-115px);opacity:0}}@keyframes as-out1-pc{0%,14.29%{transform:translate(-222px,-75px);opacity:1}22.14%{transform:translate(0px,-75px)}26.43%,70.71%{transform:translate(0px,0px);opacity:1}70.72%,99.9%{transform:translate(0px,0px);opacity:0}100%{transform:translate(-222px,-75px);opacity:0}}@keyframes as-out2-pc{0%,28.57%{transform:translate(-222px,-35px);opacity:1}36.43%{transform:translate(0px,-35px)}40.71%,65.36%{transform:translate(0px,0px);opacity:1}65.37%,99.9%{transform:translate(0px,0px);opacity:0}100%{transform:translate(-222px,-35px);opacity:0}}@keyframes as-out3-pc{0%,42.86%{transform:translate(-222px,5px);opacity:1}50.71%{transform:translate(0px,5px)}55.00%,60.00%{transform:translate(0px,0px);opacity:1}60.01%,99.9%{transform:translate(0px,0px);opacity:0}100%{transform:translate(-222px,5px);opacity:0}}@keyframes as-glow3-pc{0%,66.86%{opacity:0}67.86%{opacity:.42}74.86%,100%{opacity:0}}@keyframes as-glow2-pc{0%,72.21%{opacity:0}73.21%{opacity:.42}80.21%,100%{opacity:0}}@keyframes as-glow1-pc{0%,77.57%{opacity:0}78.57%{opacity:.42}85.57%,100%{opacity:0}}@keyframes as-glow0-pc{0%,82.93%{opacity:0}83.93%{opacity:.42}90.93%,100%{opacity:0}}@keyframes as-st30-pc{0%,22.57%{opacity:0;transform:translateY(-14px)}23.52%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st31-pc{0%,55.90%{opacity:0;transform:translateY(-14px)}56.85%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st32-pc{0%,89.24%{opacity:0;transform:translateY(-14px)}90.19%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st20-pc{0%,24.35%{opacity:0;transform:translateY(-14px)}25.30%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st21-pc{0%,57.69%{opacity:0;transform:translateY(-14px)}58.64%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st22-pc{0%,91.02%{opacity:0;transform:translateY(-14px)}91.97%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st10-pc{0%,26.14%{opacity:0;transform:translateY(-14px)}27.09%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st11-pc{0%,59.47%{opacity:0;transform:translateY(-14px)}60.42%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st12-pc{0%,92.81%{opacity:0;transform:translateY(-14px)}93.76%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st00-pc{0%,27.93%{opacity:0;transform:translateY(-14px)}28.88%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st01-pc{0%,61.26%{opacity:0;transform:translateY(-14px)}62.21%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st02-pc{0%,94.59%{opacity:0;transform:translateY(-14px)}95.54%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}.as-fly3-pc{transform-box:view-box;transform-origin:720.0px 135.0px}@keyframes as-fly3-pc{0%,59.99%{opacity:0;transform:none}60.00%{opacity:1.00;transform:translate(0.0px,0.0px) rotate(-0.0deg) scale(1.000)}60.65%{opacity:1.00;transform:translate(-3.7px,-13.8px) rotate(-0.6deg) scale(0.989)}61.31%{opacity:1.00;transform:translate(-14.7px,-53.8px) rotate(-2.4deg) scale(0.954)}61.96%{opacity:1.00;transform:translate(-33.7px,-115.7px) rotate(-5.4deg) scale(0.897)}62.62%{opacity:1.00;transform:translate(-61.2px,-192.5px) rotate(-9.0deg) scale(0.818)}63.27%{opacity:1.00;transform:translate(-98.3px,-274.3px) rotate(-12.4deg) scale(0.715)}63.93%{opacity:1.00;transform:translate(-146.1px,-348.2px) rotate(-14.0deg) scale(0.590)}64.58%{opacity:1.00;transform:translate(-196.7px,-393.7px) rotate(-12.4deg) scale(0.465)}65.24%{opacity:1.00;transform:translate(-240.2px,-409.7px) rotate(-9.0deg) scale(0.362)}65.89%{opacity:1.00;transform:translate(-275.3px,-409.0px) rotate(-5.4deg) scale(0.283)}66.55%{opacity:0.93;transform:translate(-301.1px,-401.3px) rotate(-2.4deg) scale(0.226)}67.20%{opacity:0.46;transform:translate(-316.9px,-393.9px) rotate(-0.6deg) scale(0.191)}67.86%{opacity:0.00;transform:translate(-322.2px,-391.0px) rotate(-0.0deg) scale(0.180)}67.87%,100%{opacity:0;transform:none}}.as-fly2-pc{transform-box:view-box;transform-origin:720.0px 175.0px}@keyframes as-fly2-pc{0%,65.35%{opacity:0;transform:none}65.36%{opacity:1.00;transform:translate(0.0px,0.0px) rotate(-0.0deg) scale(1.000)}66.01%{opacity:1.00;transform:translate(-3.7px,-20.0px) rotate(-0.6deg) scale(0.989)}66.67%{opacity:1.00;transform:translate(-14.7px,-78.0px) rotate(-2.4deg) scale(0.954)}67.32%{opacity:1.00;transform:translate(-33.7px,-168.2px) rotate(-5.4deg) scale(0.897)}67.98%{opacity:1.00;transform:translate(-61.2px,-281.0px) rotate(-9.0deg) scale(0.818)}68.63%{opacity:1.00;transform:translate(-98.3px,-402.8px) rotate(-12.4deg) scale(0.715)}69.29%{opacity:1.00;transform:translate(-146.1px,-516.2px) rotate(-14.0deg) scale(0.590)}69.94%{opacity:1.00;transform:translate(-196.7px,-590.7px) rotate(-12.4deg) scale(0.465)}70.60%{opacity:1.00;transform:translate(-240.2px,-622.7px) rotate(-9.0deg) scale(0.362)}71.25%{opacity:1.00;transform:translate(-275.3px,-629.5px) rotate(-5.4deg) scale(0.283)}71.90%{opacity:0.93;transform:translate(-301.1px,-624.6px) rotate(-2.4deg) scale(0.226)}72.56%{opacity:0.46;transform:translate(-316.9px,-617.9px) rotate(-0.6deg) scale(0.191)}73.21%{opacity:0.00;transform:translate(-322.2px,-615.0px) rotate(-0.0deg) scale(0.180)}73.22%,100%{opacity:0;transform:none}}.as-fly1-pc{transform-box:view-box;transform-origin:720.0px 215.0px}@keyframes as-fly1-pc{0%,70.70%{opacity:0;transform:none}70.71%{opacity:1.00;transform:translate(0.0px,0.0px) rotate(-0.0deg) scale(1.000)}71.37%{opacity:1.00;transform:translate(-0.6px,-17.6px) rotate(-0.6deg) scale(0.989)}72.02%{opacity:1.00;transform:translate(-2.4px,-68.5px) rotate(-2.4deg) scale(0.954)}72.68%{opacity:1.00;transform:translate(-6.0px,-147.6px) rotate(-5.4deg) scale(0.897)}73.33%{opacity:1.00;transform:translate(-12.0px,-246.2px) rotate(-9.0deg) scale(0.818)}73.99%{opacity:1.00;transform:translate(-21.3px,-352.3px) rotate(-12.4deg) scale(0.715)}74.64%{opacity:1.00;transform:translate(-35.2px,-450.2px) rotate(-14.0deg) scale(0.590)}75.30%{opacity:1.00;transform:translate(-52.0px,-513.3px) rotate(-12.4deg) scale(0.465)}75.95%{opacity:1.00;transform:translate(-67.8px,-539.0px) rotate(-9.0deg) scale(0.362)}76.61%{opacity:1.00;transform:translate(-81.3px,-542.8px) rotate(-5.4deg) scale(0.283)}77.26%{opacity:0.93;transform:translate(-91.7px,-536.9px) rotate(-2.4deg) scale(0.226)}77.92%{opacity:0.46;transform:translate(-98.2px,-529.9px) rotate(-0.6deg) scale(0.191)}78.57%{opacity:0.00;transform:translate(-100.5px,-527.0px) rotate(-0.0deg) scale(0.180)}78.58%,100%{opacity:0;transform:none}}.as-fly0-pc{transform-box:view-box;transform-origin:720.0px 255.0px}@keyframes as-fly0-pc{0%,76.06%{opacity:0;transform:none}76.07%{opacity:1.00;transform:translate(0.0px,0.0px) rotate(-0.0deg) scale(1.000)}76.73%{opacity:1.00;transform:translate(-2.1px,-20.4px) rotate(-0.6deg) scale(0.989)}77.38%{opacity:1.00;transform:translate(-8.6px,-79.7px) rotate(-2.4deg) scale(0.954)}78.04%{opacity:1.00;transform:translate(-19.9px,-172.0px) rotate(-5.4deg) scale(0.897)}78.69%{opacity:1.00;transform:translate(-36.6px,-287.3px) rotate(-9.0deg) scale(0.818)}79.35%{opacity:1.00;transform:translate(-59.8px,-412.0px) rotate(-12.4deg) scale(0.715)}80.00%{opacity:1.00;transform:translate(-90.7px,-528.2px) rotate(-14.0deg) scale(0.590)}80.65%{opacity:1.00;transform:translate(-124.3px,-604.8px) rotate(-12.4deg) scale(0.465)}81.31%{opacity:1.00;transform:translate(-154.0px,-637.9px) rotate(-9.0deg) scale(0.362)}81.96%{opacity:1.00;transform:translate(-178.3px,-645.2px) rotate(-5.4deg) scale(0.283)}82.62%{opacity:0.93;transform:translate(-196.4px,-640.6px) rotate(-2.4deg) scale(0.226)}83.27%{opacity:0.46;transform:translate(-207.5px,-633.9px) rotate(-0.6deg) scale(0.191)}83.93%{opacity:0.00;transform:translate(-211.3px,-631.0px) rotate(-0.0deg) scale(0.180)}83.94%,100%{opacity:0;transform:none}}@media (prefers-reduced-motion:no-preference) and (max-width:1px){.as-torso-pc{animation:as-lean-pc 14s linear infinite}.as-arms-pc{animation:as-reach-pc 14s linear infinite}.as-wheel-pc{animation:as-spin-pc 14s linear infinite}.as-pp0-pc{animation:as-out0-pc 14s cubic-bezier(.35,.6,.35,1) infinite}.as-pp1-pc{animation:as-out1-pc 14s cubic-bezier(.35,.6,.35,1) infinite}.as-pp2-pc{animation:as-out2-pc 14s cubic-bezier(.35,.6,.35,1) infinite}.as-pp3-pc{animation:as-out3-pc 14s cubic-bezier(.35,.6,.35,1) infinite}.as-glow3-pc{animation:as-glow3-pc 14s linear infinite}.as-glow2-pc{animation:as-glow2-pc 14s linear infinite}.as-glow1-pc{animation:as-glow1-pc 14s linear infinite}.as-glow0-pc{animation:as-glow0-pc 14s linear infinite}.as-st30-pc{animation:as-st30-pc 42s ease-out infinite}.as-st31-pc{animation:as-st31-pc 42s ease-out infinite}.as-st32-pc{animation:as-st32-pc 42s ease-out infinite}.as-st20-pc{animation:as-st20-pc 42s ease-out infinite}.as-st21-pc{animation:as-st21-pc 42s ease-out infinite}.as-st22-pc{animation:as-st22-pc 42s ease-out infinite}.as-st10-pc{animation:as-st10-pc 42s ease-out infinite}.as-st11-pc{animation:as-st11-pc 42s ease-out infinite}.as-st12-pc{animation:as-st12-pc 42s ease-out infinite}.as-st00-pc{animation:as-st00-pc 42s ease-out infinite}.as-st01-pc{animation:as-st01-pc 42s ease-out infinite}.as-st02-pc{animation:as-st02-pc 42s ease-out infinite}.as-fly3-pc{animation:as-fly3-pc 14s linear infinite}.as-fly2-pc{animation:as-fly2-pc 14s linear infinite}.as-fly1-pc{animation:as-fly1-pc 14s linear infinite}.as-fly0-pc{animation:as-fly0-pc 14s linear infinite}}</style>
+<path d="M507,0 V 74" class="as-cable"/>
+<path d="M507,0 V 74" class="as-flow"/>
+<rect x="540.0" y="48.0" width="51.0" height="34" rx="2" class="as-feed" transform="rotate(-7 565.5 82.0)"/>
+<rect x="552.0" y="48.0" width="51.0" height="34" rx="2" class="as-feed" transform="rotate(-3 577.5 82.0)"/>
+<rect x="462.0" y="74.0" width="150.0" height="206.0" rx="14" class="as-pr"/>
+<path d="M462.0,100.0 V 88.0 Q 462.0,74.0 476.0,74.0 H 598.0 Q 612.0,74.0 612.0,88.0 V 100.0 Z" class="as-pr-lid"/>
+<rect x="474.0" y="114.0" width="126.0" height="34.0" rx="7" class="as-mc-win"/>
+<rect x="482.0" y="120.0" width="110.0" height="22.0" rx="5" class="as-chip"/>
+<text x="537.0" y="136.4" class="as-ai as-ai0" text-anchor="middle">Claude</text>
+<text x="537.0" y="136.4" class="as-ai as-ai1" text-anchor="middle">ChatGPT</text>
+<text x="537.0" y="136.4" class="as-ai as-ai2" text-anchor="middle">Gemini</text>
+<rect x="507.0" y="170.0" width="60.0" height="30.0" rx="4" class="as-plate"/>
+<text x="537.0" y="192.2" class="as-plate-t" text-anchor="middle">AI</text>
+<rect x="476.0" y="254.0" width="122.0" height="6" rx="3" class="as-pr-line"/>
+<rect x="607.0" y="108.0" width="10.0" height="64.0" rx="4" class="as-slot"/>
+<g class="as-wheel as-wheel-pc">
+<circle cx="462.0" cy="169.9" r="20.4" class="as-wheel-rim"/>
+<line x1="462.0" y1="169.9" x2="472.2" y2="187.6" class="as-spoke"/>
+<line x1="462.0" y1="169.9" x2="441.6" y2="169.9" class="as-spoke"/>
+<line x1="462.0" y1="169.9" x2="472.2" y2="152.2" class="as-spoke"/>
+<line x1="462.0" y1="169.9" x2="473.4" y2="169.9" class="as-arm"/>
+<circle cx="473.4" cy="169.9" r="4.8" class="as-grip"/>
+</g>
+<circle cx="462.0" cy="169.9" r="4.0" class="as-hub"/>
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/matt-crank-legs.webp" x="392.6" y="122.0" width="73.7" height="158.0" preserveAspectRatio="none"/>
+<g class="as-torso as-torso-pc">
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/matt-crank-torso.webp" x="392.6" y="122.0" width="73.7" height="158.0" preserveAspectRatio="none"/>
+<g class="as-arms as-arms-pc">
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/matt-crank-arms.webp" x="392.6" y="122.0" width="73.7" height="158.0" preserveAspectRatio="none"/>
+</g>
+</g>
+<rect x="612.0" y="280.0" width="232.0" height="7" rx="3.5" class="as-tray"/>
+<clipPath id="as-clip-pc"><rect x="612.0" y="0" width="558.0" height="1000"/></clipPath>
+<g clip-path="url(#as-clip-pc)">
+<g class="as-paper as-pp0-pc">
+<path d="M620.0,232.0 H 806.0 L 820.0,246.0 V 278.0 H 620.0 Z" class="as-sheet"/>
+<path d="M806.0,232.0 V 246.0 H 820.0" class="as-sheet-fold"/>
+<rect x="632.0" y="245.0" width="4" height="20" rx="2" class="as-sheet-mark"/>
+<text x="644.0" y="261.1" class="as-job-name" text-anchor="start">見積書</text>
+</g>
+<g class="as-paper as-pp1-pc">
+<path d="M620.0,192.0 H 806.0 L 820.0,206.0 V 238.0 H 620.0 Z" class="as-sheet"/>
+<path d="M806.0,192.0 V 206.0 H 820.0" class="as-sheet-fold"/>
+<rect x="632.0" y="205.0" width="4" height="20" rx="2" class="as-sheet-mark"/>
+<text x="644.0" y="221.1" class="as-job-name" text-anchor="start">設計図</text>
+</g>
+<g class="as-paper as-pp2-pc">
+<path d="M620.0,152.0 H 806.0 L 820.0,166.0 V 198.0 H 620.0 Z" class="as-sheet"/>
+<path d="M806.0,152.0 V 166.0 H 820.0" class="as-sheet-fold"/>
+<rect x="632.0" y="165.0" width="4" height="20" rx="2" class="as-sheet-mark"/>
+<text x="644.0" y="181.1" class="as-job-name" text-anchor="start">議事録</text>
+</g>
+<g class="as-paper as-pp3-pc">
+<path d="M620.0,112.0 H 806.0 L 820.0,126.0 V 158.0 H 620.0 Z" class="as-sheet"/>
+<path d="M806.0,112.0 V 126.0 H 820.0" class="as-sheet-fold"/>
+<rect x="632.0" y="125.0" width="4" height="20" rx="2" class="as-sheet-mark"/>
+<text x="644.0" y="141.1" class="as-job-name" text-anchor="start">お客さまへの返事</text>
+</g>
+</g>
+<polygon points="300.9,-212.0 396.1,-157.0 491.4,-212.0 396.1,-267.0" fill="#c8a24a" class="as-glow as-glow3-pc"/>
+<polygon points="300.9,-396.0 396.1,-341.0 491.4,-396.0 396.1,-451.0" fill="#c8a24a" class="as-glow as-glow2-pc"/>
+<polygon points="522.6,-268.0 617.8,-213.0 713.1,-268.0 617.8,-323.0" fill="#c8a24a" class="as-glow as-glow1-pc"/>
+<polygon points="411.7,-332.0 507.0,-277.0 602.2,-332.0 507.0,-387.0" fill="#c8a24a" class="as-glow as-glow0-pc"/>
+<g class="as-stack as-st30-pc"><polygon points="375.3,-253.0 396.1,-241.0 396.1,-237.0 375.3,-249.0" fill="#e6e9ee"/><polygon points="396.1,-241.0 416.9,-253.0 416.9,-249.0 396.1,-237.0" fill="#d4d9e0"/><polygon points="375.3,-253.0 396.1,-241.0 416.9,-253.0 396.1,-265.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st31-pc"><polygon points="377.1,-256.0 397.8,-244.0 397.8,-240.0 377.1,-252.0" fill="#e6e9ee"/><polygon points="397.8,-244.0 418.6,-256.0 418.6,-252.0 397.8,-240.0" fill="#d4d9e0"/><polygon points="377.1,-256.0 397.8,-244.0 418.6,-256.0 397.8,-268.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st32-pc as-st-late"><polygon points="374.5,-260.5 395.2,-248.5 395.2,-244.5 374.5,-256.5" fill="#e6e9ee"/><polygon points="395.2,-248.5 416.0,-260.5 416.0,-256.5 395.2,-244.5" fill="#d4d9e0"/><polygon points="374.5,-260.5 395.2,-248.5 416.0,-260.5 395.2,-272.5" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st20-pc"><polygon points="375.3,-437.0 396.1,-425.0 396.1,-421.0 375.3,-433.0" fill="#e6e9ee"/><polygon points="396.1,-425.0 416.9,-437.0 416.9,-433.0 396.1,-421.0" fill="#d4d9e0"/><polygon points="375.3,-437.0 396.1,-425.0 416.9,-437.0 396.1,-449.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st21-pc"><polygon points="377.1,-440.0 397.8,-428.0 397.8,-424.0 377.1,-436.0" fill="#e6e9ee"/><polygon points="397.8,-428.0 418.6,-440.0 418.6,-436.0 397.8,-424.0" fill="#d4d9e0"/><polygon points="377.1,-440.0 397.8,-428.0 418.6,-440.0 397.8,-452.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st22-pc as-st-late"><polygon points="374.5,-444.5 395.2,-432.5 395.2,-428.5 374.5,-440.5" fill="#e6e9ee"/><polygon points="395.2,-432.5 416.0,-444.5 416.0,-440.5 395.2,-428.5" fill="#d4d9e0"/><polygon points="374.5,-444.5 395.2,-432.5 416.0,-444.5 395.2,-456.5" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st10-pc"><polygon points="597.0,-309.0 617.8,-297.0 617.8,-293.0 597.0,-305.0" fill="#e6e9ee"/><polygon points="617.8,-297.0 638.6,-309.0 638.6,-305.0 617.8,-293.0" fill="#d4d9e0"/><polygon points="597.0,-309.0 617.8,-297.0 638.6,-309.0 617.8,-321.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st11-pc"><polygon points="598.8,-312.0 619.5,-300.0 619.5,-296.0 598.8,-308.0" fill="#e6e9ee"/><polygon points="619.5,-300.0 640.3,-312.0 640.3,-308.0 619.5,-296.0" fill="#d4d9e0"/><polygon points="598.8,-312.0 619.5,-300.0 640.3,-312.0 619.5,-324.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st12-pc as-st-late"><polygon points="596.2,-316.5 617.0,-304.5 617.0,-300.5 596.2,-312.5" fill="#e6e9ee"/><polygon points="617.0,-304.5 637.7,-316.5 637.7,-312.5 617.0,-300.5" fill="#d4d9e0"/><polygon points="596.2,-316.5 617.0,-304.5 637.7,-316.5 617.0,-328.5" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st00-pc"><polygon points="486.2,-373.0 507.0,-361.0 507.0,-357.0 486.2,-369.0" fill="#e6e9ee"/><polygon points="507.0,-361.0 527.7,-373.0 527.7,-369.0 507.0,-357.0" fill="#d4d9e0"/><polygon points="486.2,-373.0 507.0,-361.0 527.7,-373.0 507.0,-385.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st01-pc"><polygon points="487.9,-376.0 508.7,-364.0 508.7,-360.0 487.9,-372.0" fill="#e6e9ee"/><polygon points="508.7,-364.0 529.5,-376.0 529.5,-372.0 508.7,-360.0" fill="#d4d9e0"/><polygon points="487.9,-376.0 508.7,-364.0 529.5,-376.0 508.7,-388.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st02-pc as-st-late"><polygon points="485.3,-380.5 506.1,-368.5 506.1,-364.5 485.3,-376.5" fill="#e6e9ee"/><polygon points="506.1,-368.5 526.9,-380.5 526.9,-376.5 506.1,-364.5" fill="#d4d9e0"/><polygon points="485.3,-380.5 506.1,-368.5 526.9,-380.5 506.1,-392.5" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<path d="M720.0,106.0 Q 617.6,-350.5 395.2,-270.5" class="as-trail"/>
+<polygon points="395.2,-270.5 402.6,-279.5 406.7,-268.2" fill="#c8a24a" class="as-trail-tip"/>
+<g class="as-fly as-fly3-pc">
+<path d="M620.0,112.0 H 806.0 L 820.0,126.0 V 158.0 H 620.0 Z" class="as-sheet"/>
+<path d="M806.0,112.0 V 126.0 H 820.0" class="as-sheet-fold"/>
+<rect x="632.0" y="125.0" width="4" height="20" rx="2" class="as-sheet-mark"/>
+<text x="644.0" y="141.1" class="as-job-name" text-anchor="start">お客さまへの返事</text>
+</g>
+<g class="as-fly as-fly2-pc">
+<path d="M620.0,152.0 H 806.0 L 820.0,166.0 V 198.0 H 620.0 Z" class="as-sheet"/>
+<path d="M806.0,152.0 V 166.0 H 820.0" class="as-sheet-fold"/>
+<rect x="632.0" y="165.0" width="4" height="20" rx="2" class="as-sheet-mark"/>
+<text x="644.0" y="181.1" class="as-job-name" text-anchor="start">議事録</text>
+</g>
+<g class="as-fly as-fly1-pc">
+<path d="M620.0,192.0 H 806.0 L 820.0,206.0 V 238.0 H 620.0 Z" class="as-sheet"/>
+<path d="M806.0,192.0 V 206.0 H 820.0" class="as-sheet-fold"/>
+<rect x="632.0" y="205.0" width="4" height="20" rx="2" class="as-sheet-mark"/>
+<text x="644.0" y="221.1" class="as-job-name" text-anchor="start">設計図</text>
+</g>
+<g class="as-fly as-fly0-pc">
+<path d="M620.0,232.0 H 806.0 L 820.0,246.0 V 278.0 H 620.0 Z" class="as-sheet"/>
+<path d="M806.0,232.0 V 246.0 H 820.0" class="as-sheet-fold"/>
+<rect x="632.0" y="245.0" width="4" height="20" rx="2" class="as-sheet-mark"/>
+<text x="644.0" y="261.1" class="as-job-name" text-anchor="start">見積書</text>
+</g>
+</svg>
+<svg class="as-svg as-sp-svg" viewBox="0 0 980 402" role="img" aria-label="上の記録の箱から線が下りて印刷機につながる図。印刷機の窓の中にAIの札があり Claude ChatGPT Gemini と入れ替わる。マットの小人が横のハンドルを握って回すと 1回転ごとに書類（見積書 設計図 議事録 お客さまへの返事）が出口から1枚ずつ出て 受け皿に積み重なる。受け皿にたまった書類は 1枚ずつ上の記録の箱へ飛んで入り 箱の上に積み上がる。AIが入れ替わっても 同じ記録から同じ書類が出て 記録に戻って会社の資産として貯まっていく">
+<style>.as-torso-sp{transform-box:view-box;transform-origin:346.2px 219.4px;transform:rotate(-0.00deg)}.as-arms-sp{transform-box:view-box;transform-origin:374.1px 167.3px;transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}.as-wheel-sp{transform-box:view-box;transform-origin:447.0px 176.9px;transform:rotate(270deg)}@keyframes as-lean-sp{0.00%{transform:rotate(-0.00deg)}1.19%{transform:rotate(6.31deg)}2.38%{transform:rotate(10.93deg)}3.57%{transform:rotate(12.63deg)}4.76%{transform:rotate(10.93deg)}5.95%{transform:rotate(6.31deg)}7.14%{transform:rotate(0.00deg)}8.33%{transform:rotate(-6.31deg)}9.52%{transform:rotate(-10.93deg)}10.71%{transform:rotate(-12.63deg)}11.90%{transform:rotate(-10.93deg)}13.10%{transform:rotate(-6.31deg)}14.29%{transform:rotate(-0.00deg)}15.48%{transform:rotate(6.31deg)}16.67%{transform:rotate(10.93deg)}17.86%{transform:rotate(12.63deg)}19.05%{transform:rotate(10.93deg)}20.24%{transform:rotate(6.31deg)}21.43%{transform:rotate(0.00deg)}22.62%{transform:rotate(-6.31deg)}23.81%{transform:rotate(-10.93deg)}25.00%{transform:rotate(-12.63deg)}26.19%{transform:rotate(-10.93deg)}27.38%{transform:rotate(-6.31deg)}28.57%{transform:rotate(0.00deg)}29.76%{transform:rotate(6.31deg)}30.95%{transform:rotate(10.93deg)}32.14%{transform:rotate(12.63deg)}33.33%{transform:rotate(10.93deg)}34.52%{transform:rotate(6.31deg)}35.71%{transform:rotate(-0.00deg)}36.90%{transform:rotate(-6.31deg)}38.10%{transform:rotate(-10.93deg)}39.29%{transform:rotate(-12.63deg)}40.48%{transform:rotate(-10.93deg)}41.67%{transform:rotate(-6.31deg)}42.86%{transform:rotate(0.00deg)}44.05%{transform:rotate(6.31deg)}45.24%{transform:rotate(10.93deg)}46.43%{transform:rotate(12.63deg)}47.62%{transform:rotate(10.93deg)}48.81%{transform:rotate(6.31deg)}50.00%{transform:rotate(-0.00deg)}51.19%{transform:rotate(-6.31deg)}52.38%{transform:rotate(-10.93deg)}53.57%{transform:rotate(-12.63deg)}54.76%{transform:rotate(-10.93deg)}55.95%{transform:rotate(-6.31deg)}57.14%{transform:rotate(0.00deg)}100%{transform:rotate(-0.00deg)}}@keyframes as-reach-sp{0.00%{transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}1.19%{transform:rotate(-15.45deg) scale(1.077,1) rotate(-7.51deg)}2.38%{transform:rotate(-16.13deg) scale(1.124,1) rotate(-7.51deg)}3.57%{transform:rotate(-11.09deg) scale(1.141,1) rotate(-7.51deg)}4.76%{transform:rotate(-1.13deg) scale(1.136,1) rotate(-7.51deg)}5.95%{transform:rotate(11.44deg) scale(1.117,1) rotate(-7.51deg)}7.14%{transform:rotate(23.26deg) scale(1.079,1) rotate(-7.51deg)}8.33%{transform:rotate(30.96deg) scale(1.017,1) rotate(-7.51deg)}9.52%{transform:rotate(31.99deg) scale(0.940,1) rotate(-7.51deg)}10.71%{transform:rotate(25.50deg) scale(0.882,1) rotate(-7.51deg)}11.90%{transform:rotate(13.69deg) scale(0.878,1) rotate(-7.51deg)}13.10%{transform:rotate(0.90deg) scale(0.928,1) rotate(-7.51deg)}14.29%{transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}15.48%{transform:rotate(-15.45deg) scale(1.077,1) rotate(-7.51deg)}16.67%{transform:rotate(-16.13deg) scale(1.124,1) rotate(-7.51deg)}17.86%{transform:rotate(-11.09deg) scale(1.141,1) rotate(-7.51deg)}19.05%{transform:rotate(-1.13deg) scale(1.136,1) rotate(-7.51deg)}20.24%{transform:rotate(11.44deg) scale(1.117,1) rotate(-7.51deg)}21.43%{transform:rotate(23.26deg) scale(1.079,1) rotate(-7.51deg)}22.62%{transform:rotate(30.96deg) scale(1.017,1) rotate(-7.51deg)}23.81%{transform:rotate(31.99deg) scale(0.940,1) rotate(-7.51deg)}25.00%{transform:rotate(25.50deg) scale(0.882,1) rotate(-7.51deg)}26.19%{transform:rotate(13.69deg) scale(0.878,1) rotate(-7.51deg)}27.38%{transform:rotate(0.90deg) scale(0.928,1) rotate(-7.51deg)}28.57%{transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}29.76%{transform:rotate(-15.45deg) scale(1.077,1) rotate(-7.51deg)}30.95%{transform:rotate(-16.13deg) scale(1.124,1) rotate(-7.51deg)}32.14%{transform:rotate(-11.09deg) scale(1.141,1) rotate(-7.51deg)}33.33%{transform:rotate(-1.13deg) scale(1.136,1) rotate(-7.51deg)}34.52%{transform:rotate(11.44deg) scale(1.117,1) rotate(-7.51deg)}35.71%{transform:rotate(23.26deg) scale(1.079,1) rotate(-7.51deg)}36.90%{transform:rotate(30.96deg) scale(1.017,1) rotate(-7.51deg)}38.10%{transform:rotate(31.99deg) scale(0.940,1) rotate(-7.51deg)}39.29%{transform:rotate(25.50deg) scale(0.882,1) rotate(-7.51deg)}40.48%{transform:rotate(13.69deg) scale(0.878,1) rotate(-7.51deg)}41.67%{transform:rotate(0.90deg) scale(0.928,1) rotate(-7.51deg)}42.86%{transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}44.05%{transform:rotate(-15.45deg) scale(1.077,1) rotate(-7.51deg)}45.24%{transform:rotate(-16.13deg) scale(1.124,1) rotate(-7.51deg)}46.43%{transform:rotate(-11.09deg) scale(1.141,1) rotate(-7.51deg)}47.62%{transform:rotate(-1.13deg) scale(1.136,1) rotate(-7.51deg)}48.81%{transform:rotate(11.44deg) scale(1.117,1) rotate(-7.51deg)}50.00%{transform:rotate(23.26deg) scale(1.079,1) rotate(-7.51deg)}51.19%{transform:rotate(30.96deg) scale(1.017,1) rotate(-7.51deg)}52.38%{transform:rotate(31.99deg) scale(0.940,1) rotate(-7.51deg)}53.57%{transform:rotate(25.50deg) scale(0.882,1) rotate(-7.51deg)}54.76%{transform:rotate(13.69deg) scale(0.878,1) rotate(-7.51deg)}55.95%{transform:rotate(0.90deg) scale(0.928,1) rotate(-7.51deg)}57.14%{transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}100%{transform:rotate(-9.42deg) scale(1.005,1) rotate(-7.51deg)}}@keyframes as-spin-sp{0%{transform:rotate(270deg)}57.14%,100%{transform:rotate(1710deg)}}@keyframes as-out0-sp{0%{transform:translate(-334px,-169px);opacity:1}7.86%{transform:translate(0px,-169px)}12.14%,76.07%{transform:translate(0px,0px);opacity:1}76.08%,99.9%{transform:translate(0px,0px);opacity:0}100%{transform:translate(-334px,-169px);opacity:0}}@keyframes as-out1-sp{0%,14.29%{transform:translate(-334px,-111px);opacity:1}22.14%{transform:translate(0px,-111px)}26.43%,70.71%{transform:translate(0px,0px);opacity:1}70.72%,99.9%{transform:translate(0px,0px);opacity:0}100%{transform:translate(-334px,-111px);opacity:0}}@keyframes as-out2-sp{0%,28.57%{transform:translate(-334px,-53px);opacity:1}36.43%{transform:translate(0px,-53px)}40.71%,65.36%{transform:translate(0px,0px);opacity:1}65.37%,99.9%{transform:translate(0px,0px);opacity:0}100%{transform:translate(-334px,-53px);opacity:0}}@keyframes as-out3-sp{0%,42.86%{transform:translate(-334px,5px);opacity:1}50.71%{transform:translate(0px,5px)}55.00%,60.00%{transform:translate(0px,0px);opacity:1}60.01%,99.9%{transform:translate(0px,0px);opacity:0}100%{transform:translate(-334px,5px);opacity:0}}@keyframes as-glow3-sp{0%,66.86%{opacity:0}67.86%{opacity:.42}74.86%,100%{opacity:0}}@keyframes as-glow2-sp{0%,72.21%{opacity:0}73.21%{opacity:.42}80.21%,100%{opacity:0}}@keyframes as-glow1-sp{0%,77.57%{opacity:0}78.57%{opacity:.42}85.57%,100%{opacity:0}}@keyframes as-glow0-sp{0%,82.93%{opacity:0}83.93%{opacity:.42}90.93%,100%{opacity:0}}@keyframes as-st30-sp{0%,22.57%{opacity:0;transform:translateY(-14px)}23.52%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st31-sp{0%,55.90%{opacity:0;transform:translateY(-14px)}56.85%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st32-sp{0%,89.24%{opacity:0;transform:translateY(-14px)}90.19%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st20-sp{0%,24.35%{opacity:0;transform:translateY(-14px)}25.30%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st21-sp{0%,57.69%{opacity:0;transform:translateY(-14px)}58.64%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st22-sp{0%,91.02%{opacity:0;transform:translateY(-14px)}91.97%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st10-sp{0%,26.14%{opacity:0;transform:translateY(-14px)}27.09%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st11-sp{0%,59.47%{opacity:0;transform:translateY(-14px)}60.42%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st12-sp{0%,92.81%{opacity:0;transform:translateY(-14px)}93.76%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st00-sp{0%,27.93%{opacity:0;transform:translateY(-14px)}28.88%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st01-sp{0%,61.26%{opacity:0;transform:translateY(-14px)}62.21%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}@keyframes as-st02-sp{0%,94.59%{opacity:0;transform:translateY(-14px)}95.54%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}.as-fly3-sp{transform-box:view-box;transform-origin:812.0px 173.0px}@keyframes as-fly3-sp{0%,59.99%{opacity:0;transform:none}60.00%{opacity:1.00;transform:translate(0.0px,0.0px) rotate(-0.0deg) scale(1.000)}60.65%{opacity:1.00;transform:translate(-4.7px,-19.6px) rotate(-0.6deg) scale(0.989)}61.31%{opacity:1.00;transform:translate(-18.8px,-76.3px) rotate(-2.4deg) scale(0.954)}61.96%{opacity:1.00;transform:translate(-43.0px,-164.3px) rotate(-5.4deg) scale(0.897)}62.62%{opacity:1.00;transform:translate(-78.2px,-273.5px) rotate(-9.0deg) scale(0.818)}63.27%{opacity:1.00;transform:translate(-125.7px,-389.9px) rotate(-12.4deg) scale(0.715)}63.93%{opacity:1.00;transform:translate(-187.1px,-495.8px) rotate(-14.0deg) scale(0.590)}64.58%{opacity:1.00;transform:translate(-252.2px,-561.4px) rotate(-12.4deg) scale(0.465)}65.24%{opacity:1.00;transform:translate(-308.3px,-585.1px) rotate(-9.0deg) scale(0.362)}65.89%{opacity:1.00;transform:translate(-353.6px,-585.0px) rotate(-5.4deg) scale(0.283)}66.55%{opacity:0.93;transform:translate(-386.9px,-575.0px) rotate(-2.4deg) scale(0.226)}67.20%{opacity:0.46;transform:translate(-407.3px,-565.0px) rotate(-0.6deg) scale(0.191)}67.86%{opacity:0.00;transform:translate(-414.2px,-561.0px) rotate(-0.0deg) scale(0.180)}67.87%,100%{opacity:0;transform:none}}.as-fly2-sp{transform-box:view-box;transform-origin:812.0px 231.0px}@keyframes as-fly2-sp{0%,65.35%{opacity:0;transform:none}65.36%{opacity:1.00;transform:translate(0.0px,0.0px) rotate(-0.0deg) scale(1.000)}66.01%{opacity:1.00;transform:translate(-4.7px,-26.3px) rotate(-0.6deg) scale(0.989)}66.67%{opacity:1.00;transform:translate(-18.8px,-102.5px) rotate(-2.4deg) scale(0.954)}67.32%{opacity:1.00;transform:translate(-43.0px,-221.0px) rotate(-5.4deg) scale(0.897)}67.98%{opacity:1.00;transform:translate(-78.2px,-369.1px) rotate(-9.0deg) scale(0.818)}68.63%{opacity:1.00;transform:translate(-125.7px,-528.8px) rotate(-12.4deg) scale(0.715)}69.29%{opacity:1.00;transform:translate(-187.1px,-677.2px) rotate(-14.0deg) scale(0.590)}69.94%{opacity:1.00;transform:translate(-252.2px,-774.2px) rotate(-12.4deg) scale(0.465)}70.60%{opacity:1.00;transform:translate(-308.3px,-815.2px) rotate(-9.0deg) scale(0.362)}71.25%{opacity:1.00;transform:translate(-353.6px,-823.3px) rotate(-5.4deg) scale(0.283)}71.90%{opacity:0.93;transform:translate(-386.9px,-816.3px) rotate(-2.4deg) scale(0.226)}72.56%{opacity:0.46;transform:translate(-407.3px,-807.0px) rotate(-0.6deg) scale(0.191)}73.21%{opacity:0.00;transform:translate(-414.2px,-803.0px) rotate(-0.0deg) scale(0.180)}73.22%,100%{opacity:0;transform:none}}.as-fly1-sp{transform-box:view-box;transform-origin:812.0px 289.0px}@keyframes as-fly1-sp{0%,70.70%{opacity:0;transform:none}70.71%{opacity:1.00;transform:translate(0.0px,0.0px) rotate(-0.0deg) scale(1.000)}71.37%{opacity:1.00;transform:translate(-1.6px,-24.3px) rotate(-0.6deg) scale(0.989)}72.02%{opacity:1.00;transform:translate(-6.5px,-94.9px) rotate(-2.4deg) scale(0.954)}72.68%{opacity:1.00;transform:translate(-15.3px,-204.6px) rotate(-5.4deg) scale(0.897)}73.33%{opacity:1.00;transform:translate(-28.9px,-341.4px) rotate(-9.0deg) scale(0.818)}73.99%{opacity:1.00;transform:translate(-48.7px,-488.7px) rotate(-12.4deg) scale(0.715)}74.64%{opacity:1.00;transform:translate(-76.2px,-624.8px) rotate(-14.0deg) scale(0.590)}75.30%{opacity:1.00;transform:translate(-107.5px,-712.6px) rotate(-12.4deg) scale(0.465)}75.95%{opacity:1.00;transform:translate(-135.9px,-748.7px) rotate(-9.0deg) scale(0.362)}76.61%{opacity:1.00;transform:translate(-159.6px,-754.4px) rotate(-5.4deg) scale(0.283)}77.26%{opacity:0.93;transform:translate(-177.6px,-746.5px) rotate(-2.4deg) scale(0.226)}77.92%{opacity:0.46;transform:translate(-188.7px,-737.0px) rotate(-0.6deg) scale(0.191)}78.57%{opacity:0.00;transform:translate(-192.5px,-733.0px) rotate(-0.0deg) scale(0.180)}78.58%,100%{opacity:0;transform:none}}.as-fly0-sp{transform-box:view-box;transform-origin:812.0px 347.0px}@keyframes as-fly0-sp{0%,76.06%{opacity:0;transform:none}76.07%{opacity:1.00;transform:translate(0.0px,0.0px) rotate(-0.0deg) scale(1.000)}76.73%{opacity:1.00;transform:translate(-3.1px,-27.7px) rotate(-0.6deg) scale(0.989)}77.38%{opacity:1.00;transform:translate(-12.7px,-108.1px) rotate(-2.4deg) scale(0.954)}78.04%{opacity:1.00;transform:translate(-29.2px,-233.2px) rotate(-5.4deg) scale(0.897)}78.69%{opacity:1.00;transform:translate(-53.6px,-389.6px) rotate(-9.0deg) scale(0.818)}79.35%{opacity:1.00;transform:translate(-87.2px,-558.7px) rotate(-12.4deg) scale(0.715)}80.00%{opacity:1.00;transform:translate(-131.7px,-716.2px) rotate(-14.0deg) scale(0.590)}80.65%{opacity:1.00;transform:translate(-179.9px,-819.9px) rotate(-12.4deg) scale(0.465)}81.31%{opacity:1.00;transform:translate(-222.1px,-864.6px) rotate(-9.0deg) scale(0.362)}81.96%{opacity:1.00;transform:translate(-256.6px,-874.5px) rotate(-5.4deg) scale(0.283)}82.62%{opacity:0.93;transform:translate(-282.3px,-868.1px) rotate(-2.4deg) scale(0.226)}83.27%{opacity:0.46;transform:translate(-298.0px,-858.9px) rotate(-0.6deg) scale(0.191)}83.93%{opacity:0.00;transform:translate(-303.3px,-855.0px) rotate(-0.0deg) scale(0.180)}83.94%,100%{opacity:0;transform:none}}@media (prefers-reduced-motion:no-preference) and (max-width:1px){.as-torso-sp{animation:as-lean-sp 14s linear infinite}.as-arms-sp{animation:as-reach-sp 14s linear infinite}.as-wheel-sp{animation:as-spin-sp 14s linear infinite}.as-pp0-sp{animation:as-out0-sp 14s cubic-bezier(.35,.6,.35,1) infinite}.as-pp1-sp{animation:as-out1-sp 14s cubic-bezier(.35,.6,.35,1) infinite}.as-pp2-sp{animation:as-out2-sp 14s cubic-bezier(.35,.6,.35,1) infinite}.as-pp3-sp{animation:as-out3-sp 14s cubic-bezier(.35,.6,.35,1) infinite}.as-glow3-sp{animation:as-glow3-sp 14s linear infinite}.as-glow2-sp{animation:as-glow2-sp 14s linear infinite}.as-glow1-sp{animation:as-glow1-sp 14s linear infinite}.as-glow0-sp{animation:as-glow0-sp 14s linear infinite}.as-st30-sp{animation:as-st30-sp 42s ease-out infinite}.as-st31-sp{animation:as-st31-sp 42s ease-out infinite}.as-st32-sp{animation:as-st32-sp 42s ease-out infinite}.as-st20-sp{animation:as-st20-sp 42s ease-out infinite}.as-st21-sp{animation:as-st21-sp 42s ease-out infinite}.as-st22-sp{animation:as-st22-sp 42s ease-out infinite}.as-st10-sp{animation:as-st10-sp 42s ease-out infinite}.as-st11-sp{animation:as-st11-sp 42s ease-out infinite}.as-st12-sp{animation:as-st12-sp 42s ease-out infinite}.as-st00-sp{animation:as-st00-sp 42s ease-out infinite}.as-st01-sp{animation:as-st01-sp 42s ease-out infinite}.as-st02-sp{animation:as-st02-sp 42s ease-out infinite}.as-fly3-sp{animation:as-fly3-sp 14s linear infinite}.as-fly2-sp{animation:as-fly2-sp 14s linear infinite}.as-fly1-sp{animation:as-fly1-sp 14s linear infinite}.as-fly0-sp{animation:as-fly0-sp 14s linear infinite}}</style>
+<path d="M507,0 V 86" class="as-cable"/>
+<path d="M507,0 V 86" class="as-flow"/>
+<rect x="551.0" y="60.0" width="68.0" height="34" rx="2" class="as-feed" transform="rotate(-7 585.0 94.0)"/>
+<rect x="567.0" y="60.0" width="68.0" height="34" rx="2" class="as-feed" transform="rotate(-3 601.0 94.0)"/>
+<rect x="447.0" y="86.0" width="200.0" height="300.0" rx="14" class="as-pr"/>
+<path d="M447.0,112.0 V 100.0 Q 447.0,86.0 461.0,86.0 H 633.0 Q 647.0,86.0 647.0,100.0 V 112.0 Z" class="as-pr-lid"/>
+<rect x="459.0" y="134.0" width="176.0" height="46.0" rx="7" class="as-mc-win"/>
+<rect x="467.0" y="140.0" width="160.0" height="34.0" rx="5" class="as-chip"/>
+<text x="547.0" y="167.1" class="as-ai as-ai0" text-anchor="middle">Claude</text>
+<text x="547.0" y="167.1" class="as-ai as-ai1" text-anchor="middle">ChatGPT</text>
+<text x="547.0" y="167.1" class="as-ai as-ai2" text-anchor="middle">Gemini</text>
+<rect x="499.0" y="210.0" width="96.0" height="50.0" rx="6" class="as-plate"/>
+<text x="547.0" y="247.2" class="as-plate-t" text-anchor="middle">AI</text>
+<rect x="461.0" y="360.0" width="172.0" height="6" rx="3" class="as-pr-line"/>
+<rect x="642.0" y="146.0" width="10.0" height="64.0" rx="4" class="as-slot"/>
+<g class="as-wheel as-wheel-sp">
+<circle cx="447.0" cy="176.9" r="30.7" class="as-wheel-rim"/>
+<line x1="447.0" y1="176.9" x2="462.4" y2="203.5" class="as-spoke"/>
+<line x1="447.0" y1="176.9" x2="416.3" y2="176.9" class="as-spoke"/>
+<line x1="447.0" y1="176.9" x2="462.4" y2="150.3" class="as-spoke"/>
+<line x1="447.0" y1="176.9" x2="468.7" y2="176.9" class="as-arm"/>
+<circle cx="468.7" cy="176.9" r="9.1" class="as-grip"/>
+</g>
+<circle cx="447.0" cy="176.9" r="7.6" class="as-hub"/>
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/matt-crank-legs.webp" x="315.1" y="86.0" width="139.9" height="300.0" preserveAspectRatio="none"/>
+<g class="as-torso as-torso-sp">
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/matt-crank-torso.webp" x="315.1" y="86.0" width="139.9" height="300.0" preserveAspectRatio="none"/>
+<g class="as-arms as-arms-sp">
+<image href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/matt-crank-arms.webp" x="315.1" y="86.0" width="139.9" height="300.0" preserveAspectRatio="none"/>
+</g>
+</g>
+<rect x="647.0" y="386.0" width="331.0" height="7" rx="3.5" class="as-tray"/>
+<clipPath id="as-clip-sp"><rect x="647.0" y="0" width="333.0" height="1000"/></clipPath>
+<g clip-path="url(#as-clip-sp)">
+<g class="as-paper as-pp0-sp">
+<path d="M657.0,310.0 H 949.0 L 967.0,328.0 V 384.0 H 657.0 Z" class="as-sheet"/>
+<path d="M949.0,310.0 V 328.0 H 967.0" class="as-sheet-fold"/>
+<rect x="677.0" y="334.0" width="5" height="26" rx="2" class="as-sheet-mark"/>
+<text x="693.0" y="358.5" class="as-job-name" text-anchor="start">見積書</text>
+</g>
+<g class="as-paper as-pp1-sp">
+<path d="M657.0,252.0 H 949.0 L 967.0,270.0 V 326.0 H 657.0 Z" class="as-sheet"/>
+<path d="M949.0,252.0 V 270.0 H 967.0" class="as-sheet-fold"/>
+<rect x="677.0" y="276.0" width="5" height="26" rx="2" class="as-sheet-mark"/>
+<text x="693.0" y="300.5" class="as-job-name" text-anchor="start">設計図</text>
+</g>
+<g class="as-paper as-pp2-sp">
+<path d="M657.0,194.0 H 949.0 L 967.0,212.0 V 268.0 H 657.0 Z" class="as-sheet"/>
+<path d="M949.0,194.0 V 212.0 H 967.0" class="as-sheet-fold"/>
+<rect x="677.0" y="218.0" width="5" height="26" rx="2" class="as-sheet-mark"/>
+<text x="693.0" y="242.5" class="as-job-name" text-anchor="start">議事録</text>
+</g>
+<g class="as-paper as-pp3-sp">
+<path d="M657.0,136.0 H 949.0 L 967.0,154.0 V 210.0 H 657.0 Z" class="as-sheet"/>
+<path d="M949.0,136.0 V 154.0 H 967.0" class="as-sheet-fold"/>
+<rect x="677.0" y="160.0" width="5" height="26" rx="2" class="as-sheet-mark"/>
+<text x="693.0" y="184.5" class="as-job-name" text-anchor="start">お客さまへの返事</text>
+</g>
+</g>
+<polygon points="300.9,-342.0 396.1,-287.0 491.4,-342.0 396.1,-397.0" fill="#c8a24a" class="as-glow as-glow3-sp"/>
+<polygon points="300.9,-526.0 396.1,-471.0 491.4,-526.0 396.1,-581.0" fill="#c8a24a" class="as-glow as-glow2-sp"/>
+<polygon points="522.6,-398.0 617.8,-343.0 713.1,-398.0 617.8,-453.0" fill="#c8a24a" class="as-glow as-glow1-sp"/>
+<polygon points="411.7,-462.0 507.0,-407.0 602.2,-462.0 507.0,-517.0" fill="#c8a24a" class="as-glow as-glow0-sp"/>
+<g class="as-stack as-st30-sp"><polygon points="370.1,-383.0 396.1,-368.0 396.1,-362.0 370.1,-377.0" fill="#e6e9ee"/><polygon points="396.1,-368.0 422.1,-383.0 422.1,-377.0 396.1,-362.0" fill="#d4d9e0"/><polygon points="370.1,-383.0 396.1,-368.0 422.1,-383.0 396.1,-398.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st31-sp"><polygon points="371.9,-388.0 397.8,-373.0 397.8,-367.0 371.9,-382.0" fill="#e6e9ee"/><polygon points="397.8,-373.0 423.8,-388.0 423.8,-382.0 397.8,-367.0" fill="#d4d9e0"/><polygon points="371.9,-388.0 397.8,-373.0 423.8,-388.0 397.8,-403.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st32-sp as-st-late"><polygon points="369.3,-394.5 395.2,-379.5 395.2,-373.5 369.3,-388.5" fill="#e6e9ee"/><polygon points="395.2,-379.5 421.2,-394.5 421.2,-388.5 395.2,-373.5" fill="#d4d9e0"/><polygon points="369.3,-394.5 395.2,-379.5 421.2,-394.5 395.2,-409.5" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st20-sp"><polygon points="370.1,-567.0 396.1,-552.0 396.1,-546.0 370.1,-561.0" fill="#e6e9ee"/><polygon points="396.1,-552.0 422.1,-567.0 422.1,-561.0 396.1,-546.0" fill="#d4d9e0"/><polygon points="370.1,-567.0 396.1,-552.0 422.1,-567.0 396.1,-582.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st21-sp"><polygon points="371.9,-572.0 397.8,-557.0 397.8,-551.0 371.9,-566.0" fill="#e6e9ee"/><polygon points="397.8,-557.0 423.8,-572.0 423.8,-566.0 397.8,-551.0" fill="#d4d9e0"/><polygon points="371.9,-572.0 397.8,-557.0 423.8,-572.0 397.8,-587.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st22-sp as-st-late"><polygon points="369.3,-578.5 395.2,-563.5 395.2,-557.5 369.3,-572.5" fill="#e6e9ee"/><polygon points="395.2,-563.5 421.2,-578.5 421.2,-572.5 395.2,-557.5" fill="#d4d9e0"/><polygon points="369.3,-578.5 395.2,-563.5 421.2,-578.5 395.2,-593.5" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st10-sp"><polygon points="591.8,-439.0 617.8,-424.0 617.8,-418.0 591.8,-433.0" fill="#e6e9ee"/><polygon points="617.8,-424.0 643.8,-439.0 643.8,-433.0 617.8,-418.0" fill="#d4d9e0"/><polygon points="591.8,-439.0 617.8,-424.0 643.8,-439.0 617.8,-454.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st11-sp"><polygon points="593.6,-444.0 619.5,-429.0 619.5,-423.0 593.6,-438.0" fill="#e6e9ee"/><polygon points="619.5,-429.0 645.5,-444.0 645.5,-438.0 619.5,-423.0" fill="#d4d9e0"/><polygon points="593.6,-444.0 619.5,-429.0 645.5,-444.0 619.5,-459.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st12-sp as-st-late"><polygon points="591.0,-450.5 617.0,-435.5 617.0,-429.5 591.0,-444.5" fill="#e6e9ee"/><polygon points="617.0,-435.5 642.9,-450.5 642.9,-444.5 617.0,-429.5" fill="#d4d9e0"/><polygon points="591.0,-450.5 617.0,-435.5 642.9,-450.5 617.0,-465.5" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st00-sp"><polygon points="481.0,-503.0 507.0,-488.0 507.0,-482.0 481.0,-497.0" fill="#e6e9ee"/><polygon points="507.0,-488.0 532.9,-503.0 532.9,-497.0 507.0,-482.0" fill="#d4d9e0"/><polygon points="481.0,-503.0 507.0,-488.0 532.9,-503.0 507.0,-518.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st01-sp"><polygon points="482.7,-508.0 508.7,-493.0 508.7,-487.0 482.7,-502.0" fill="#e6e9ee"/><polygon points="508.7,-493.0 534.7,-508.0 534.7,-502.0 508.7,-487.0" fill="#d4d9e0"/><polygon points="482.7,-508.0 508.7,-493.0 534.7,-508.0 508.7,-523.0" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<g class="as-stack as-st02-sp as-st-late"><polygon points="480.1,-514.5 506.1,-499.5 506.1,-493.5 480.1,-508.5" fill="#e6e9ee"/><polygon points="506.1,-499.5 532.1,-514.5 532.1,-508.5 506.1,-493.5" fill="#d4d9e0"/><polygon points="480.1,-514.5 506.1,-499.5 532.1,-514.5 506.1,-529.5" fill="#ffffff" stroke="#b9c0ca" stroke-width="1" stroke-linejoin="round"/></g>
+<path d="M812.0,130.0 Q 663.6,-484.5 395.2,-404.5" class="as-trail"/>
+<polygon points="395.2,-404.5 407.8,-418.3 413.3,-399.9" fill="#c8a24a" class="as-trail-tip"/>
+<g class="as-fly as-fly3-sp">
+<path d="M657.0,136.0 H 949.0 L 967.0,154.0 V 210.0 H 657.0 Z" class="as-sheet"/>
+<path d="M949.0,136.0 V 154.0 H 967.0" class="as-sheet-fold"/>
+<rect x="677.0" y="160.0" width="5" height="26" rx="2" class="as-sheet-mark"/>
+<text x="693.0" y="184.5" class="as-job-name" text-anchor="start">お客さまへの返事</text>
+</g>
+<g class="as-fly as-fly2-sp">
+<path d="M657.0,194.0 H 949.0 L 967.0,212.0 V 268.0 H 657.0 Z" class="as-sheet"/>
+<path d="M949.0,194.0 V 212.0 H 967.0" class="as-sheet-fold"/>
+<rect x="677.0" y="218.0" width="5" height="26" rx="2" class="as-sheet-mark"/>
+<text x="693.0" y="242.5" class="as-job-name" text-anchor="start">議事録</text>
+</g>
+<g class="as-fly as-fly1-sp">
+<path d="M657.0,252.0 H 949.0 L 967.0,270.0 V 326.0 H 657.0 Z" class="as-sheet"/>
+<path d="M949.0,252.0 V 270.0 H 967.0" class="as-sheet-fold"/>
+<rect x="677.0" y="276.0" width="5" height="26" rx="2" class="as-sheet-mark"/>
+<text x="693.0" y="300.5" class="as-job-name" text-anchor="start">設計図</text>
+</g>
+<g class="as-fly as-fly0-sp">
+<path d="M657.0,310.0 H 949.0 L 967.0,328.0 V 384.0 H 657.0 Z" class="as-sheet"/>
+<path d="M949.0,310.0 V 328.0 H 967.0" class="as-sheet-fold"/>
+<rect x="677.0" y="334.0" width="5" height="26" rx="2" class="as-sheet-mark"/>
+<text x="693.0" y="358.5" class="as-job-name" text-anchor="start">見積書</text>
+</g>
+</svg>
+      <!-- /fig:aiswap -->
+      </figure>
+      <p class="ax-note"><b class="nb">箱に入れた記録は会社に残る資産</b><span class="nb">AIは替えても記録はそのまま使える</span></p>
+    </div>
+    <!-- /fig:axes -->
+  </div>
+</section>
+<!-- ── こんなご相談から（2026-11-07） ── -->
+<section class="section" id="consult">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title"><span class="nb">こんなご相談から、</span><span class="nb">始めます。</span></h2>
+    </div>
+    <ul class="cbs reveal">
+      <li class="cb"><p class="cb-q"><span class="cb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></svg></span><span class="cb-t"><span class="nb">ChatGPTを契約したけど、</span><span class="nb">使っているのは</span><span class="nb">一部の人だけ。</span></span></p><a class="cb-go" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/fde/">AI現場実装 <i aria-hidden="true">→</i></a></li>
+      <li class="cb"><p class="cb-q"><span class="cb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M3.5 9h17M3.5 14.5h17M9.5 4v16M15 4v16"/></svg></span><span class="cb-t"><span class="nb">毎月の集計や転記に、</span><span class="nb">人の手が</span><span class="nb">かかりすぎている。</span></span></p><a class="cb-go" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/fde/">AI現場実装 <i aria-hidden="true">→</i></a></li>
+      <li class="cb"><p class="cb-q"><span class="cb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 4h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 20V5.5M8 8h7M8 11.5h5"/></svg></span><span class="cb-t"><span class="nb">社内の決まりや手順を、</span><span class="nb">新人に毎回</span><span class="nb">説明している。</span></span></p><a class="cb-go" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/fde/">AI現場実装 <i aria-hidden="true">→</i></a></li>
+      <li class="cb"><p class="cb-q"><span class="cb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4"/><rect x="9.5" y="13" width="6" height="4.5" rx="1"/><path d="M11 13v-1.5a1.5 1.5 0 0 1 3 0V13"/></svg></span><span class="cb-t"><span class="nb">顧客の情報を</span><span class="nb">AIに入れていいのか、</span><span class="nb">判断できない。</span></span></p><a class="cb-go" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/localai/">Local AI Pack <i aria-hidden="true">→</i></a></li>
+      <li class="cb"><p class="cb-q"><span class="cb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 7.7-7 9.5-4-1.8-7-5.1-7-9.5V6z"/><path d="M12 8v4.5M12 15.8h.01"/></svg></span><span class="cb-t"><span class="nb">うちのサイトやメールが</span><span class="nb">狙われていないか、</span><span class="nb">心配。</span></span></p><a class="cb-go" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/drill/">Cyber Drill <i aria-hidden="true">→</i></a></li>
+      <li class="cb"><p class="cb-q"><span class="cb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="cb-t"><span class="nb">何から始めればいいか、</span><span class="nb">相談できる相手がいない。</span></span></p><a class="cb-go" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/starter/">生成AI導入 初期セット <i aria-hidden="true">→</i></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── 自社プロダクト（2026-11-07） ── -->
+
+<!-- ── 進め方（4つのサービス共通） ── -->
+<section class="section section-alt" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title"><span class="nb">どのサービスも、</span><span class="nb">この順で進めます。</span></h2>
+    </div>
+    <ol class="steps4 reveal">
+      <li class="step"><span class="n">01</span><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/step-1.webp" alt=""><h3>相談</h3><p><span class="nb">困っている業務と、</span><span class="nb">扱う情報を伺います</span></p></li>
+      <li class="step"><span class="n">02</span><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/step-2.webp" alt=""><h3>お見積り</h3><p><span class="nb">範囲と費用、</span><span class="nb">期間をお出しします</span></p></li>
+      <li class="step"><span class="n">03</span><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/step-3.webp" alt=""><h3>小さく始める</h3><p><span class="nb">まず1つの業務から、</span><span class="nb">現場で動かします</span></p></li>
+      <li class="step"><span class="n">04</span><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/ill/step-4.webp" alt=""><h3>引き渡す</h3><p><span class="nb">使い方と記録を</span><span class="nb">お渡しします</span></p></li>
+    </ol>
+  </div>
+</section>
+
+
+
+
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="pi-eyebrow">構造化技術</p>
+      <h2 class="section-title">自社プロダクト</h2>
+    </div>
+    <div class="pds reveal">
+      <a class="pd" href="https://omiseai.com/" target="_blank" rel="noopener">
+        <figure class="pd-shot"><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/prod/omiseai.webp" alt="OMISEAIの画面" loading="lazy" width="960" height="600"></figure>
+        <div class="pd-body"><p class="pd-h"><b>OMISEAI</b><span class="pd-st live">本番運用中</span></p><p class="pd-d"><span class="nb">飲食店の</span><span class="nb">多言語QRメニュー。</span></p></div>
+      </a>
+      <a class="pd" href="https://nicomachos.com/" target="_blank" rel="noopener">
+        <figure class="pd-shot"><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/prod/teles.webp" alt="テレスの画面" loading="lazy" width="960" height="600"></figure>
+        <div class="pd-body"><p class="pd-h"><b>テレス</b><span class="pd-st">公開中</span></p><p class="pd-d"><span class="nb">偉人なら</span><span class="nb">どう判断したかをもとに、</span><span class="nb">迷いの相談に</span><span class="nb">答えるAI。</span></p></div>
+      </a>
+      <a class="pd" href="https://seisaku-tracker.jp/" target="_blank" rel="noopener">
+        <figure class="pd-shot"><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/prod/tracker.webp" alt="国会トラッカーの画面" loading="lazy" width="960" height="600"></figure>
+        <div class="pd-body"><p class="pd-h"><b>国会トラッカー</b><span class="pd-st">公開中</span></p><p class="pd-d"><span class="nb">国の法律・制度を、</span><span class="nb">業種から探せます。</span></p></div>
+      </a>
+      <a class="pd" href="https://seisaku-tracker.jp/fukui" target="_blank" rel="noopener">
+        <figure class="pd-shot"><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/prod/tracker-fukui.webp" alt="福井県 予算トラッカーの画面" loading="lazy" width="960" height="600"></figure>
+        <div class="pd-body"><p class="pd-h"><b>福井県 予算トラッカー</b><span class="pd-st">試作</span></p><p class="pd-d"><span class="nb">福井県の予算から、</span><span class="nb">自分の業種に関係する事業を</span><span class="nb">探せます。</span></p></div>
+      </a>
+      <a class="pd" href="https://autowrite.jp/" target="_blank" rel="noopener">
+        <figure class="pd-shot"><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/prod/autowrite.webp" alt="AutoWriteの画面" loading="lazy" width="960" height="600"></figure>
+        <div class="pd-body"><p class="pd-h"><b>AutoWrite</b><span class="pd-st">公開中</span></p><p class="pd-d"><span class="nb">補助金の書類を、</span><span class="nb">AIが記入します。</span></p></div>
+      </a>
+      <a class="pd" href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/cases/">
+        <figure class="pd-shot"><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/prod/arche.webp" alt="アルケーの画面" loading="lazy" width="960" height="600"></figure>
+        <div class="pd-body"><p class="pd-h"><b>アルケー</b><span class="pd-st">公開中</span></p><p class="pd-d"><span class="nb">世界の企業114社を、</span><span class="nb">同じ物差しで</span><span class="nb">構造分析しています。</span></p></div>
+      </a>
+    </div>
+    <p class="pd-more reveal"><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/company#tech">構造化の技術について <i aria-hidden="true">→</i></a></p>
+  </div>
+</section>
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">TEAM</h2>
+    </div>
+    <!-- fig:team -->
+    <div class="fg fg-team reveal">
+      <div class="tm-person tm-l">
+        <img class="tm-photo" src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/deck/b11e463075.jpg" alt="髙橋 真吾" loading="lazy">
+        <div class="tm-txt">
+          <p class="tm-role">現場・事業</p>
+          <p class="tm-name">髙橋 真吾</p>
+          <p class="tm-en">Shingo Takahashi</p>
+          <p class="tm-title"><span class="nb">CEO /</span> <span class="nb">AIプランナー</span></p>
+          <p class="tm-tag"><span class="nb">現場を聞き、</span><span class="nb">要件にする。</span></p>
+        </div>
+      </div>
+      <div class="tm-center">
+        <div class="tm-link">
+          <span class="tm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 8h14l6 6v22H20z"/><path d="M34 8v6h6"/><path d="M30 22h6M30 27h6M30 32h4"/><circle class="w" cx="16" cy="27" r="9.5"/><path class="w" d="M10.5 34.5L7.5 40.5 14.5 37"/><circle class="dot" cx="12.5" cy="27" r="1.3"/><circle class="dot" cx="16" cy="27" r="1.3"/><circle class="dot" cx="19.5" cy="27" r="1.3"/></svg></span>
+          <span class="tm-line" aria-hidden="true"></span>
+          <span class="tm-ic"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="8" cy="8" r="5"/><circle cx="48" cy="8" r="5"/><circle cx="8" cy="48" r="5"/><circle cx="48" cy="48" r="5"/><path d="M11.6 11.6l7.9 7.9M44.4 11.6l-7.9 7.9M11.6 44.4l7.9-7.9M44.4 44.4l-7.9-7.9"/><circle class="w" cx="28" cy="28" r="12"/><text x="28" y="28" class="ai">AI</text></svg></span>
+        </div>
+        <p class="tm-lead">企画と実装が直結</p>
+        <p class="tm-sub">2名が直接担当</p>
+      </div>
+      <div class="tm-person tm-r">
+        <img class="tm-photo" src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/brain/deck/516913d0d3.jpg" alt="Matt Chana" loading="lazy">
+        <div class="tm-txt">
+          <p class="tm-role">技術・実装</p>
+          <p class="tm-name tm-name-en">Matt Chana</p>
+          <p class="tm-en">Matthew John Chana</p>
+          <p class="tm-title"><span class="nb">CTO /</span> <span class="nb">AIエンジニア</span></p>
+          <p class="tm-tag"><span class="nb">要件を、</span><span class="nb">動くAIにする。</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="fg-statement reveal"><span class="nb">聞いた本人と、</span><span class="nb">作る本人が<em>直接つながる。</em></span></p>
+    <!-- /fig -->
+  </div>
+</section>
+<!-- ── 閉じ ── -->
+<section class="section" id="start">
+  <div class="container">
+    <div class="contact reveal">
+      <h2><span class="nb">最初に決めるのは、</span><span class="nb">対象業務を1つだけ。</span></h2>
+      <p>相談と見積りまでは無料です。</p>
+      <div class="contact-btns">
+        <a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/entry" class="btn btn-ghost">お問い合わせ <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-4-4l4 4-4 4"/></svg></a>
+      </div>
+      <p class="ct-note"><span class="nb">福井・石川・富山は、現場に伺います</span></p>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/" class="footer-brand"><img src="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
+      <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
+      <a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/entry" class="footer-cta">お問い合わせ →</a>
+    </div>
+    <nav class="footer-nav" aria-label="サイトマップ">
+      <div><h4>サービス</h4><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/fde/">AI現場実装（FDE）</a><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/drill/">NGraph Cyber Drill</a><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/localai/">Local AI Pack</a><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/starter/">生成AI導入 初期セット</a></div>
+      <div><h4>プロダクト</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/company#tech">構造化技術</a></div>
+      <div><h4>記事・無料ツール</h4><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/blog/">ブログ</a><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/cases/">企業分析（アルケー）</a><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/film-kit/">AI動画キット（FilmKit）</a></div>
+      <div><h4>会社</h4><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/company">会社概要</a><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/recruit">採用</a><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/entry">お問い合わせ</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="規約"><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/privacy">プライバシーポリシー</a><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/legal">特定商取引法に基づく表記</a><a href="https://raw.githack.com/ngraph-jp/ngraph-lp/0007f8277ceccde369fb2a80ff7101c2757bc3fd/en/">English</a></nav>
+  </div>
+</footer>
+
+<script>
+  // ── Binary Field: ニコマコス倫理学の目次をUTF-8ビット列化した「01」が漂い、
+  //    マウスに引き寄せられ、近接する粒子はシナプスで結ばれる（NGraph=網の世界観）。
+  //    デコードすると倫理学の目次原文が復元される裏設定。
+  (function(){
+    var canvas=document.getElementById('binaryField');
+    if(!canvas)return;
+    if(window.matchMedia&&window.true)return;
+    var ctx=canvas.getContext('2d');
+    if(!ctx)return;
+    var BITS='11100111101011001010110011100100101110001000000011100101101101111011101100100000111001011001011010000100111000111000000110101000111001011011100110111000111001111010011010001111001000001110011110101100101011001110010010111010100011001110010110110111101110110010000011100101101111101011001111100011100000011010101111100011100000011010010011100011100000011000010011100011100000011010011000100000111001111010110010101100111001001011100010001001111001011011011110111011001000001110010110001011100001111110011010110000100101111110001110000001101010001110011110101111100000001110010110001000101101100010000011100111101011001010110011100101100110111001101111100101101101111011101100100000111010001010101110111000111001011011111010110011111000111000000110101011111000111000000110100100111000111000000110000100111000111000000110100110001000001110011110101100101011001110010010111010100101001110010110110111101110110010000011100110101011011010001111100111101111101010100100100000111001111010110010101100111001011000010110101101111001011011011110111011001000001110011110011111101001011110011010000000101001111110011110011010100001001110001110000001101010101110010110111110101100110010000011100111101011001010110011100100101110001000001111100101101101111011101100100000111001101000101010010001111001011000100010110110111000111000000110101000111001011011111110101011111001101010010110111101001000001110011110101100101011001110010110000101101010111110010110110111101110110010000011100101100011111000101111100110100001001001101100100000111001111010110010101100111001001011100110011101111001011011011110111011001000001110010110001111100010111110011010000100100110111110001110000001101011101110011110110110100110101110001110000001100011010010000011100111101011001010110011100101100011011000000111100101101101111011101100100000111001011011111110101011111001101010010110111101111000111000000110101000111010001010011010110011111001101000001110110011111001111001101010000100111001111001010010011111111001101011010010111011';
+    var bi=0,particles=[],pointer={x:-9999,y:-9999,active:false},lastGrow=Date.now();
+    var COUNT_MIN=24,COUNT_MAX=220,GROW_INTERVAL=1500,target=COUNT_MIN;
+
+    // ── 3D形状ジェネレータ：一定時間アイドルで「01」が回転3D形状に集合する ──
+    function project3D(points,w,h,rotY,rotX,zCam,ocx,ocy){
+      zCam=zCam||0;
+      var cosY=Math.cos(rotY),sinY=Math.sin(rotY),cosX=Math.cos(rotX),sinX=Math.sin(rotX);
+      var fov=2.5,scale=Math.min(w,h)*0.4,cx=(ocx==null?w/2:ocx),cy=(ocy==null?h/2:ocy),pts=[],depths=[],scales=[];
+      for(var i=0;i<points.length;i++){
+        var x=points[i][0],y=points[i][1],z=points[i][2];
+        var x1=x*cosY-z*sinY,z1=x*sinY+z*cosY;
+        var y1=y*cosX-z1*sinX,z2=y*sinX+z1*cosX;
+        var d=fov/(fov+z2+zCam);
+        pts.push([cx+x1*d*scale,cy+y1*d*scale]);depths.push(z2);scales.push(d);
+      }
+      return{pts:pts,depths:depths,scales:scales};
+    }
+    // ── 構造化パターン点群：ツリー/放射/順序/階層/集合/円環/循環/ネットワーク ──
+    function _nd(pts,cx,cy,r,n){for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*r;pts.push([cx+Math.cos(a)*d,cy+Math.sin(a)*d,(Math.random()-0.5)*0.12]);}}
+    function _eg(pts,x1,y1,x2,y2,n){for(var i=0;i<=n;i++){var t=i/n;pts.push([x1+(x2-x1)*t,y1+(y2-y1)*t,(Math.random()-0.5)*0.08]);}}
+    function genTreeDown(){var pts=[],L2=[[-0.5,0.1],[0.5,0.1]],L3=[[-0.8,-0.65],[-0.27,-0.65],[0.27,-0.65],[0.8,-0.65]];
+      _nd(pts,0,0.8,0.11,28);
+      L2.forEach(function(p){_nd(pts,p[0],p[1],0.09,20);_eg(pts,0,0.8,p[0],p[1],11);});
+      L3.forEach(function(p,i){var par=L2[i<2?0:1];_nd(pts,p[0],p[1],0.08,15);_eg(pts,par[0],par[1],p[0],p[1],10);});
+      return pts;}
+    function genTreeUp(){return genTreeDown().map(function(p){return [p[0],-p[1],p[2]];});}
+    function genRadial(){var pts=[];_nd(pts,0,0,0.13,32);
+      for(var i=0;i<6;i++){var a=i/6*Math.PI*2+0.3,x=Math.cos(a)*0.78,y=Math.sin(a)*0.78;_nd(pts,x,y,0.1,22);_eg(pts,0,0,x,y,13);}
+      return pts;}
+    function genSequence(){var pts=[],xs=[-0.85,-0.28,0.28,0.85];
+      xs.forEach(function(x){_nd(pts,x,0,0.11,30);});
+      for(var i=0;i<3;i++){_eg(pts,xs[i]+0.14,0,xs[i+1]-0.16,0,9);
+        _eg(pts,xs[i+1]-0.16,0,xs[i+1]-0.26,0.08,3);_eg(pts,xs[i+1]-0.16,0,xs[i+1]-0.26,-0.08,3);}
+      return pts;}
+    function genPyramid(){var pts=[],rows=[[0.72,0.34],[0.28,0.72],[-0.18,1.1],[-0.64,1.5]];
+      rows.forEach(function(r){var y=r[0],hw=r[1]/2,cnt=Math.round(hw*84)+10;
+        for(var i=0;i<cnt;i++){pts.push([-hw+Math.random()*hw*2,y+(Math.random()-0.5)*0.15,(Math.random()-0.5)*0.1]);}});
+      return pts;}
+    function genVenn(){var pts=[],cs=[[-0.33,0.27],[0.33,0.27],[0,-0.4]];
+      cs.forEach(function(c){for(var i=0;i<82;i++){var a=i/82*Math.PI*2;pts.push([c[0]+Math.cos(a)*0.52,c[1]+Math.sin(a)*0.52,(Math.random()-0.5)*0.1]);}});
+      return pts;}
+    function genRing(){var pts=[];
+      for(var i=0;i<6;i++){var a=i/6*Math.PI*2;_nd(pts,Math.cos(a)*0.78,Math.sin(a)*0.78,0.1,26);}
+      for(var j=0;j<84;j++){var b=j/84*Math.PI*2;pts.push([Math.cos(b)*0.78,Math.sin(b)*0.78,(Math.random()-0.5)*0.08]);}
+      return pts;}
+    function genCycle(){var pts=[];
+      for(var s=0;s<3;s++){var st=s/3*Math.PI*2+0.28,en=st+Math.PI*2/3-0.52;
+        for(var i=0;i<=44;i++){var a=st+(en-st)*i/44;pts.push([Math.cos(a)*0.78,Math.sin(a)*0.78,(Math.random()-0.5)*0.08]);}
+        var hx=Math.cos(en)*0.78,hy=Math.sin(en)*0.78,ta=en+Math.PI/2;
+        _eg(pts,hx,hy,hx+Math.cos(ta-2.6)*0.16,hy+Math.sin(ta-2.6)*0.16,4);
+        _eg(pts,hx,hy,hx+Math.cos(ta+2.6)*0.16,hy+Math.sin(ta+2.6)*0.16,4);}
+      return pts;}
+    function genNetwork(){var pts=[],N=[];
+      for(var i=0;i<9;i++){var a=i/9*Math.PI*2,r=0.45+Math.random()*0.4;N.push([Math.cos(a)*r,Math.sin(a)*r]);}
+      N.forEach(function(p){_nd(pts,p[0],p[1],0.08,15);});
+      for(var k=0;k<N.length;k++){var m=(k+1)%N.length;_eg(pts,N[k][0],N[k][1],N[m][0],N[m][1],8);
+        if(k%2===0){var q=(k+3)%N.length;_eg(pts,N[k][0],N[k][1],N[q][0],N[q][1],8);}}
+      return pts;}
+    var GENS=[genTreeDown,genRadial,genPyramid,genVenn,genTreeUp,genRing,genSequence,genCycle,genNetwork],gi=0;
+    function nextPattern(){var g=GENS[gi%GENS.length];gi++;return g();}
+
+    // 収束状態
+    var lastInteraction=Date.now(),conv=false,convStr=0,convFormedAt=0,convDone=false,curPattern=null,rotY=0,rotX=0,zDepths=[],convScales=[],psize=[],convZ=0,convCX=0,convCY=0;
+    function resetIdle(){lastInteraction=Date.now();if(conv){conv=false;curPattern=null;for(var i=0;i<particles.length;i++){particles[i].tx=undefined;particles[i].ty=undefined;}}convDone=false;}
+
+    function spawn(w,h){
+      var a=Math.random()*Math.PI*2,sp=0.15+Math.random()*0.25,sz=9+Math.floor(Math.random()*3)*2;
+      var cx=w/2,cy=h/2,spread=Math.min(w,h)*0.48;
+      return{x:cx+(Math.random()-0.5)*spread*2,y:cy+(Math.random()-0.5)*spread*2,
+        vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,size:sz,alpha:0.08+Math.random()*0.18,
+        char:BITS[bi++%BITS.length],life:0,maxLife:300+Math.random()*400,z:Math.random()};
+    }
+    function resize(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+      particles=[];for(var i=0;i<COUNT_MIN;i++){var p=spawn(canvas.width,canvas.height);p.life=Math.random()*p.maxLife;particles.push(p);}target=COUNT_MIN;}
+    function onMove(e){pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true;resetIdle();}
+    function onTouch(e){var t=e.touches[0];if(t){pointer.x=t.clientX;pointer.y=t.clientY;pointer.active=true;}resetIdle();}
+    document.addEventListener('mousemove',onMove);
+    document.addEventListener('touchmove',onTouch,{passive:true});
+    document.addEventListener('mouseleave',function(){pointer.active=false;});
+    document.addEventListener('keydown',resetIdle);
+    window.addEventListener('resize',resize);
+    resize();
+    var alphas=[],dn=[],order=[];
+    function draw(){
+      var W=canvas.width,H=canvas.height;
+      ctx.clearRect(0,0,W,H);
+      var now=Date.now();
+      if(now-lastGrow>GROW_INTERVAL&&particles.length<COUNT_MAX){lastGrow=now;target=Math.min(target+1,COUNT_MAX);if(particles.length<target)particles.push(spawn(W,H));}
+
+      // 収束トリガー：5秒アイドル→形成→11秒保持(ゆっくり浮遊)→散開→9秒待機の繰り返し
+      var idleMs=now-lastInteraction;
+      if(idleMs>5000&&!conv&&!convDone){conv=true;convStr=0;convFormedAt=0;curPattern=nextPattern();rotY=0;rotX=0;convZ=Math.random()*0.5;convCX=W/2+(Math.random()*2-1)*W*0.06;convCY=H/2+(Math.random()*2-1)*H*0.06;}
+      if(conv&&curPattern){
+        convStr=Math.min(convStr+0.0035,1);
+        var _tt=Date.now()/1000;rotY=Math.sin(_tt*0.42)*0.36;rotX=Math.sin(_tt*0.31)*0.2;
+        var pr=project3D(curPattern,W,H,rotY,rotX,convZ,convCX,convCY);
+        for(var c=0;c<particles.length;c++){var ci=c%pr.pts.length;particles[c].tx=pr.pts[ci][0]+(Math.random()-0.5)*2;particles[c].ty=pr.pts[ci][1]+(Math.random()-0.5)*2;zDepths[c]=pr.depths[ci];convScales[c]=pr.scales[ci];}
+        if(convStr>=0.95&&convFormedAt===0)convFormedAt=now;
+        if(convFormedAt>0&&now-convFormedAt>11000){conv=false;convDone=true;curPattern=null;
+          for(var sc2=0;sc2<particles.length;sc2++){particles[sc2].tx=undefined;particles[sc2].ty=undefined;var sa=Math.random()*Math.PI*2;particles[sc2].vx+=Math.cos(sa)*1.5;particles[sc2].vy+=Math.sin(sa)*1.5;}
+          setTimeout(function(){convDone=false;lastInteraction=Date.now();},9000);}
+      }else{convStr=Math.max(convStr-0.02,0);}
+      var refScale=2.5/(2.5+convZ),farDim=Math.max(1/(1+convZ*0.3),0.45),convK=convStr>1?1:convStr;
+
+      for(var i=0;i<particles.length;i++){
+        var p=particles[i];
+        // 収束ターゲットへの引力
+        if(p.tx!==undefined&&convStr>0){var tdx=p.tx-p.x,tdy=p.ty-p.y,td=Math.sqrt(tdx*tdx+tdy*tdy);
+          if(td>1){var tf=convStr*0.02;p.vx+=tdx/td*tf*Math.min(td,50);p.vy+=tdy/td*tf*Math.min(td,50);}
+          if(td<15){p.vx*=0.92;p.vy*=0.92;}
+          if(p.life>p.maxLife*0.7)p.life=p.maxLife*0.7;}
+        if(pointer.active){var dx=pointer.x-p.x,dy=pointer.y-p.y,d=Math.sqrt(dx*dx+dy*dy);
+          if(d<150&&d>1){var f=0.15*(1-d/150);p.vx+=dx/d*f;p.vy+=dy/d*f;}}
+        p.vx*=0.98;p.vy*=0.98;p.x+=p.vx;p.y+=p.vy;p.life++;
+        var lr=p.life/p.maxLife,lf=lr<0.1?lr/0.1:lr>0.85?(1-lr)/0.15:1;
+        var em=60,efx=Math.min(p.x/em,(W-p.x)/em,1),efy=Math.min(p.y/em,(H-p.y)/em,1),ef=Math.max(0,Math.min(efx,efy));
+        // 奥行き：環境ドリフトは粒子固有のz、収束時は3D形状のz深度でブレンド
+        var depA=0.55+0.45*(1-p.z),dsz=0.7+0.6*(1-p.z),shZ=depA,shS=1;dn[i]=p.z;
+        if(convStr>0.05){var zn=(zDepths[i]+1.5)/3;if(zn<0)zn=0;if(zn>1)zn=1;dn[i]=zn;shZ=(0.35+0.65*(1-zn))*farDim;var sf=convScales[i]?convScales[i]/refScale:1;if(sf<0.5)sf=0.5;if(sf>1.7)sf=1.7;shS=sf;}
+        var depthAlpha=depA+(shZ-depA)*convK;psize[i]=dsz+(shS-dsz)*convK;
+        alphas[i]=p.alpha*lf*ef*depthAlpha;
+        if(p.life>=p.maxLife||p.x<-20||p.x>W+20||p.y<-20||p.y>H+20){particles[i]=spawn(W,H);alphas[i]=0;}
+      }
+      // density boost
+      var DD=60;
+      if(convStr<0.3)for(var i2=0;i2<particles.length;i2++){if(alphas[i2]<0.005)continue;var nb=0;
+        for(var j=0;j<particles.length;j++){if(i2===j||alphas[j]<0.005)continue;var ax=particles[i2].x-particles[j].x,ay=particles[i2].y-particles[j].y;if(ax*ax+ay*ay<DD*DD)nb++;}
+        if(nb>0)alphas[i2]=Math.min(alphas[i2]*(1+nb*0.3),0.7);}
+      if(convStr>=0.3)for(var i2b=0;i2b<particles.length;i2b++)alphas[i2b]=Math.min(alphas[i2b]*(1+convK*1.6),0.55);
+      // synapses（収束時は接続距離を広げて形を強調）
+      var SD=90;
+      for(var i3=0;i3<particles.length;i3++){if(alphas[i3]<0.008)continue;
+        for(var j2=i3+1;j2<particles.length;j2++){if(alphas[j2]<0.008)continue;
+          var sx=particles[i3].x-particles[j2].x,sy=particles[i3].y-particles[j2].y,sd=Math.sqrt(sx*sx+sy*sy);
+          if(sd<SD){var la=Math.min(Math.min(alphas[i3],alphas[j2])*(1-sd/SD)*0.7,0.12)*(1-convK);if(la>0.004){
+            ctx.beginPath();ctx.moveTo(particles[i3].x,particles[i3].y-particles[i3].size*0.3);
+            ctx.lineTo(particles[j2].x,particles[j2].y-particles[j2].size*0.3);
+            ctx.strokeStyle='rgba(90,78,64,'+la+')';ctx.lineWidth=0.5;ctx.stroke();}}}}
+      // chars（収束時：奥行きで色と明るさを変え、手前ほど白cyanで発光。遠→近で描画して立体感）
+      var conY=convStr>0.3;
+      order.length=0;for(var o=0;o<particles.length;o++)order.push(o);
+      if(conY)order.sort(function(a,b){return zDepths[b]-zDepths[a];});
+      var aMax=conY?0.6:0.22,mult=conY?1.0:0.6;
+      if(conY){ctx.shadowColor='rgba(26,46,82,'+(0.55*convK)+')';ctx.shadowBlur=6*convK;}
+      for(var oi=0;oi<order.length;oi++){var i4=order[oi];if(alphas[i4]<0.005)continue;var p4=particles[i4];
+        var ca=Math.min(alphas[i4]*mult,aMax);
+        if(conY){var t4=dn[i4];if(t4<0)t4=0;if(t4>1)t4=1;var nf=1-t4;
+          ctx.fillStyle='rgba('+Math.round(150+16*nf)+','+Math.round(140-82*nf)+','+Math.round(124-88*nf)+','+ca+')';}
+        else ctx.fillStyle='rgba(80,70,58,'+ca+')';
+        var fs=Math.max(6,Math.round(p4.size*(psize[i4]||1)));
+        ctx.font=fs+"px 'SF Mono','Fira Code',monospace";
+        ctx.fillText(p4.char,p4.x,p4.y);}
+      ctx.shadowBlur=0;
+      ctx.font="11px 'SF Mono','Fira Code',monospace";
+    }
+    draw();
+    setInterval(draw,33);
+  })();
+
+
+  // ヒーロービジュアル: ファーストビュー専用（スクロールで可逆フェード・PCのみ）
+  (function(){var hv=document.querySelector('.hero-visual');
+    if(!hv||!window.matchMedia('(min-width:901px)').matches)return;
+    function fade(){var o=1-Math.min(Math.max((window.scrollY-200)/420,0),1);hv.style.opacity=(o*0.95).toFixed(2);}
+    window.addEventListener('scroll',fade,{passive:true});fade();
+  })();
+
+  // header: transparent at top, blurred bg on scroll
+  var hd=document.querySelector('.header');
+  function onScroll(){if(window.scrollY>20)hd.classList.add('scrolled');else hd.classList.remove('scrolled');}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // mobile nav
+  var t=document.getElementById('navToggle'),n=document.getElementById('nav');
+  t.addEventListener('click',function(){n.classList.toggle('open')});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A')n.classList.remove('open')});
+  // reveal on scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){if(location.search.indexOf('noreveal')>-1){el.classList.add('in');return}io.observe(el)});
+
+  // ── FDE体制図: エンジニア→各現場を実測座標で1本ずつ直結 ──
+  (function(){
+    var map=document.querySelector('.agentic-map');
+    if(!map)return;
+    var path=map.querySelector('.am-wire-path'),svg=map.querySelector('.am-wires svg');
+    var hub=map.querySelector('.am-node-person'),nodes=map.querySelectorAll('.am-node-store');
+    if(!path||!svg||!hub||!nodes.length)return;
+    function draw(){
+      var mr=map.getBoundingClientRect();if(!mr.width)return;
+      svg.setAttribute('viewBox','0 0 '+mr.width+' '+mr.height);
+      var hr=hub.getBoundingClientRect(),sx=hr.right-mr.left,sy=hr.top-mr.top+hr.height/2,d='';
+      nodes.forEach(function(n){var nr=n.getBoundingClientRect(),ex=nr.left-mr.left,ey=nr.top-mr.top+nr.height/2,mx=sx+(ex-sx)*0.5;
+        d+='M'+sx+' '+sy+' C'+mx+' '+sy+' '+mx+' '+ey+' '+ex+' '+ey+' ';});
+      path.setAttribute('d',d.trim());
+    }
+    draw();
+    if(window.ResizeObserver)new ResizeObserver(draw).observe(map);
+    window.addEventListener('resize',draw);
+    window.addEventListener('load',draw);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  })();
+</script>
+<script>
+// こだま: 構造化パターンが時々こちらに気づく
+(function(){
+if(window.matchMedia&&window.true)return;
+var pats=Array.prototype.slice.call(document.querySelectorAll('.pat'));
+pats=pats.filter(function(p){return !p.className.match(/pat-etc/)});
+if(!pats.length)return;
+var last=-1;
+setInterval(function(){
+  var i;do{i=Math.floor(Math.random()*pats.length)}while(i===last&&pats.length>1);last=i;
+  var el=pats[i];el.classList.add('kodama');
+  setTimeout(function(){el.classList.remove('kodama')},1750);
+},4200);
+})();
+</script>
+
+<script>
+// 会社の脳に聞く
+(function(){
+  var f=document.getElementById('askForm'),inp=document.getElementById('askInput'),btn=document.getElementById('askBtn');
+  var out=document.getElementById('askOut'),qEl=document.getElementById('askQ'),aEl=document.getElementById('askA'),sEl=document.getElementById('askSrc');
+  if(!f)return;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+  function render(t){
+    var h=esc(t).replace(/(https?:\/\/[^\s）)]+)/g,'<a href="$1" rel="noopener">$1</a>');
+    h=h.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+    return h.split(/\n+/).map(function(l){return '<p>'+l.replace(/^\s*[-*・]\s*/,'・')+'</p>';}).join('');
+  }
+  function ask(q){
+    q=(q||'').trim(); if(q.length<2)return;
+    out.hidden=false; qEl.textContent=q; aEl.innerHTML='<p class="ask-wait">記録を読んでいます…</p>'; sEl.innerHTML=''; btn.disabled=true;
+    fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:q})})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(!j.ok){aEl.innerHTML='<p>'+esc(j.error||'いまは答えられません')+'</p>';return;}
+        aEl.innerHTML=render(j.answer);
+        if(j.sources&&j.sources.length){sEl.innerHTML='<span>読んだ記録：</span>'+j.sources.map(function(s){return '<span class="ask-tag">'+esc(s.title)+(s.date?'（'+esc(s.date)+'）':'')+'</span>';}).join('');}
+        if(window.gtag)gtag('event','ask_brain',{q:q.slice(0,80)});
+      })
+      .catch(function(){aEl.innerHTML='<p>通信に失敗しました。時間をおいてお試しください。</p>';})
+      .finally(function(){btn.disabled=false;});
+  }
+  f.addEventListener('submit',function(e){e.preventDefault();ask(inp.value);});
+  document.querySelectorAll('.ask-chips button').forEach(function(b){b.addEventListener('click',function(){inp.value=b.getAttribute('data-q');ask(inp.value);});});
+})();
+</script>
+<script>
+// 脳（Brain）の線画を墨地に置き、脳幹から朱の信号が波のように大脳へ広がる。線画は自社イラスト（assets/brain/ill/brain-hero.png）を白線と朱線に分けたもの
+(function(){
+  var c=document.getElementById('tzSky');if(!c)return;var ctx=c.getContext('2d');if(!ctx)return;
+  var reduce=window.matchMedia&&true;
+  var W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+  function mobile(){return innerWidth<900}
+  var imL=new Image(),imR=new Image(),ready=0,SP=[];
+  imL.onload=imR.onload=function(){if(++ready===2){size();requestAnimationFrame(draw);}};
+  imL.src='/assets/brain/ill/brain-line-light.png';imR.src='/assets/brain/ill/brain-line-red.png';
+  fetch('/assets/brain/ill/brain-line-sparks.json').then(function(r){return r.json()}).then(function(a){SP=a}).catch(function(){});
+  var tmp=document.createElement('canvas'),tc=tmp.getContext('2d');
+  var STEM=[0.61,0.99];  // 脳幹の付け根（画像内の比率）
+  function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);tmp.width=c.width;tmp.height=c.height;}
+  function draw(t){
+    var T=reduce?9000:t,m=mobile();
+    ctx.clearRect(0,0,W,H);
+    var ih=m?Math.min(H*0.40,W*0.78):Math.min(H*0.64,W*0.42),iw=ih*imL.width/imL.height;
+    var fl=Math.sin(T*0.0006)*6;
+    var x0=(m?W*0.55:W*0.68)-iw/2,y0=(m?H*0.25:H*0.49)-ih/2+fl;
+    // 白い線（ゆっくり呼吸）
+    ctx.globalAlpha=0.34+0.05*Math.sin(T*0.0009);ctx.drawImage(imL,x0,y0,iw,ih);
+    // 朱の線（下地）
+    ctx.globalAlpha=0.24;ctx.drawImage(imR,x0,y0,iw,ih);
+    ctx.globalAlpha=1;
+    // 脳幹から広がる信号の波
+    var sx=x0+iw*STEM[0],sy=y0+ih*STEM[1],maxR=Math.hypot(iw,ih)*1.05;
+    tc.setTransform(dpr,0,0,dpr,0,0);tc.globalCompositeOperation='source-over';tc.clearRect(0,0,W,H);
+    tc.drawImage(imR,x0,y0,iw,ih);tc.drawImage(imL,x0,y0,iw,ih);
+    tc.globalCompositeOperation='destination-in';
+    var g=tc.createRadialGradient(sx,sy,0,sx,sy,maxR);
+    for(var w=0;w<3;w++){
+      var ph=((T*0.00012)+w/3)%1,r=ph,bw=0.07;
+      var a0=Math.max(0,r-bw),a1=Math.min(1,r+bw),amp=(1-ph)*0.95;
+      if(a0>0)g.addColorStop(a0,'rgba(0,0,0,0)');
+      g.addColorStop(r,'rgba(0,0,0,'+amp.toFixed(3)+')');
+      if(a1<1)g.addColorStop(a1,'rgba(0,0,0,0)');
+    }
+    tc.fillStyle=g;tc.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';ctx.drawImage(tmp,0,0,W,H);
+    ctx.globalCompositeOperation='source-over';
+    // 朱の点の明滅
+    for(var i=0;i<SP.length;i++){
+      var tw=0.5+0.5*Math.sin(T*0.0014+i*2.3);if(tw<0.72)continue;
+      var px=x0+SP[i][0]*iw,py=y0+SP[i][1]*ih;
+      ctx.fillStyle='rgba(222,96,62,'+((tw-0.72)/0.28*0.9).toFixed(3)+')';
+      ctx.beginPath();ctx.arc(px,py,1.8,0,6.28);ctx.fill();
+    }
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',size,{passive:true});
+})();
+</script>
+<script>
+// 動きの試作（motion-trial）：上端の進み具合の線／炎を絵の位置に合わせる／「昨日を覚えていない」の図は半分見えてから始める
+(function(){
+  var bar=document.getElementById('moProgress'),wait=false;
+  function upd(){var max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(scrollY/max,1):0)+')';wait=false;}
+  if(bar){addEventListener('scroll',function(){if(!wait){wait=true;requestAnimationFrame(upd);}},{passive:true});upd();}
+  // 炎：絵の中の炎の座標（px）から、いまの表示の大きさに合わせて描画枠を置き、WebGL で揺らす
+  var fl=document.querySelector('.tz-flame'),cv=fl&&fl.querySelector('.mo-flame');
+  if(cv&&matchMedia('(prefers-reduced-motion:no-preference) and (max-width:1px)').matches){(function(){
+    var FLAME={pc:{src:'/assets/concept-visual.webp',iw:1600,ih:845,x:843.6,y:455},sp:{src:'/assets/concept-visual-center.webp',iw:1500,ih:845,x:743.6,y:455}};
+    var gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false});if(!gl)return;
+    var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    var FS=[
+      '#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
+      'uniform sampler2D T;uniform vec2 R,I,F;uniform float t;',
+      'float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}',
+      'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}',
+      `float bell(float x){return exp(-x*x);}
+float noise2(vec2 p){return n(p)*2.-1.;}
+float flow(vec2 p){
+ return noise2(p)*.59+noise2(p*2.08+9.)*.28+noise2(p*4.25-6.)*.13;
+}
+vec3 hearth(vec2 q,vec3 src){
+ float x=q.x,y=q.y,r=length(q);
+ if(r>161.) return src;
+ float u=t*(.83);
+ float breath=.6*sin(2.4*u)+.4*noise2(vec2(3.1*u,8.));
+ // Reconstruct the inner glass, leaving the perimeter and filaments intact.
+ float mask=max(1.-smoothstep(52.,72.,r), (1.-smoothstep(23.,47.,abs(x-1.)))*smoothstep(22.,49.,-y)*(1.-smoothstep(107.,132.,-y)));
+ vec3 amber=vec3(1.,.692,.42);
+ vec3 glass=vec3(.098,.076,.068)+vec3(.47,.325,.215)*bell(r/103.)+vec3(.15,.11,.085)*bell((y-38.)/52.);
+ vec3 c=mix(src,glass,mask);
+ float z=(59.-y)/166.;
+ float lift=clamp(z,0.,1.25);
+ float rise=z*3.3-u*2.02;
+ float bend=sin(rise*2.32+.8*sin(u*1.3))*.56+flow(vec2(3.7,rise*.94))*.95;
+ float dx=x-(16.)*lift*bend;
+ float f=flow(vec2(dx*.031,rise)+vec2(1.7,8.));
+ float g=flow(vec2(dx*.061+8.,rise*1.55+u*.51));
+ float X=dx-6.*sin(z*8.-u*2.)*smoothstep(.0,.48,z)-(f*15.+g*(4.))*smoothstep(.01,.76,z);
+ float a=z+.095*f+.055*g;
+ float root=smoothstep(-.022,.118,z-.105*pow(abs(x)/32.,2.));
+ float width=35.*pow(max(.001,1.-a),.89)*(1.+.35*f+.14*g);
+ float d=abs(X)-width;
+ float body=root*(1.-smoothstep(.72,1.09,a))*(1.-smoothstep(-4.,2.,d));
+ float core=root*bell((X+4.*f)/(3.+20.*max(0.,1.-z*1.5)))*(1.-smoothstep(.19,.62,z+.12*g));
+ float edge=bell((d+2.)/1.65)*root*(1.-smoothstep(.33,1.,a));
+ float silky=bell((X-13.*sin(6.*z-u*2.)-g*6.)/4.)*root*(1.-smoothstep(.28,1.,a));
+ float heat=bell(length(vec2(x*.92,y-23.))/63.);
+ float halo=bell(length(vec2(dx,y*.68))/69.)*(1.-smoothstep(100.,160.,r));
+ c*=1.-.15*mask*(1.-smoothstep(46.,85.,-y));
+ c+=vec3(.099,.079,.058)*bell((r-74.)/11.)*smoothstep(28.,71.,-y)*mask;
+ c+=vec3(.14,.11,.079)*bell(length(vec2(x,y-42.))/32.);
+ c+=amber*(halo*(.093+.039*breath)+heat*.18);
+ c+=amber*bell((r-74.)/7.)*(.05+.048*breath)*(.6+.4*sin(x*.06+u));
+ vec3 fire=vec3(1.,.705,.39)*body*(.42+.23*f)*(1.-.39*lift);
+ fire+=vec3(1.,.89,.69)*(core*.43+edge*.31+silky*(.14));
+ fire+=vec3(1.,.58,.21)*root*bell(d/13.)*(1.-smoothstep(.25,1.,a))*.12;
+ // secondary tongues rise separately and dissolve
+ for(int i=0;i<2;i++){
+  float side=float(i)*2.-1.;
+  float phase=u*(1.7+side*.29)+side*2.5;
+  float h=.52+.16*sin(phase)+.08*g;
+  float strand=X-side*(22.+12.*sin(phase-6.*z)-14.*z)-8.*g;
+  fire+=vec3(1.,.72,.37)*(.32)*bell(strand/(1.2+9.*max(0.,h-z)))*root*(1.-smoothstep(h-.23,h+.06,z));
+ }
+ vec3 v=c+fire;
+ return min(v,vec3(.89)+.11*(1.-exp(-max(v-.89,0.)*9.)));
+}`,
+      'void main(){',
+      '  vec2 uv=vec2(gl_FragCoord.x/R.x,1.-gl_FragCoord.y/R.y);',
+      '  vec2 q=(uv-.5)*340.;',
+      '  vec3 c=hearth(q,texture2D(T,(F+q)/I).rgb);',
+      '  vec2 e=min(uv,1.-uv);float al=smoothstep(0.,.05,min(e.x,e.y));',
+      '  gl_FragColor=vec4(c*al,al);',
+      '}'].join('\n');
+    function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;}
+    var v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS);if(!v||!f)return;
+    var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    var uR=gl.getUniformLocation(pr,'R'),uI=gl.getUniformLocation(pr,'I'),uF=gl.getUniformLocation(pr,'F'),uT=gl.getUniformLocation(pr,'t');
+    var tex=gl.createTexture(),cur=null,loaded=false,onScreen=true,raf=0;
+    cv.addEventListener('webglcontextlost',function(){loaded=false;fl.classList.remove('mo-ready');});
+    function load(fm){
+      loaded=false;fl.classList.remove("mo-ready");var im=new Image();
+      im.onload=function(){if(cur!==fm)return;gl.bindTexture(gl.TEXTURE_2D,tex);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+        gl.uniform2f(uI,fm.iw,fm.ih);gl.uniform2f(uF,fm.x,fm.y);loaded=true;fl.classList.add('mo-ready');start();};
+      im.src=fm.src;
+    }
+    function place(){
+      var fm=matchMedia('(max-width:900px)').matches?FLAME.sp:FLAME.pc,W=fl.clientWidth,H=fl.clientHeight;if(!W||!H)return;
+      var sc=Math.max(W/fm.iw,H/fm.ih),ox=(W-fm.iw*sc)/2,oy=(H-fm.ih*sc)/2,st=fl.style;
+      st.setProperty('--mo-s',sc.toFixed(4));
+      st.setProperty('--mo-x',(ox+fm.x*sc).toFixed(1)+'px');st.setProperty('--mo-y',(oy+fm.y*sc).toFixed(1)+'px');
+      var px=Math.min(384,Math.round(340*sc*Math.min(window.devicePixelRatio||1,2)));
+      if(cv.width!==px){cv.width=cv.height=px;gl.viewport(0,0,px,px);gl.uniform2f(uR,px,px);}
+      if(cur!==fm){cur=fm;load(fm);}
+    }
+    var elapsed=0,last=0;
+    var nextDraw=0;
+    function frame(ms){
+      raf=0;
+      if(!loaded||!onScreen||document.hidden)return;
+      // Limit GPU draws to 30 fps even on high-refresh displays.
+      if(ms+1<nextDraw){start();return;}
+      nextDraw=(nextDraw && ms-nextDraw<32 ? nextDraw : ms)+1000/30;
+      elapsed+=Math.min(75,ms-last)*.001;last=ms;gl.uniform1f(uT,elapsed);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      start();
+    }
+    function start(){if(!raf)raf=requestAnimationFrame(frame);}
+    place();addEventListener('resize',place,{passive:true});
+    if(window.ResizeObserver)new ResizeObserver(place).observe(fl);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){onScreen=es[0].isIntersecting;if(onScreen)start();}).observe(fl);
+    document.addEventListener('visibilitychange',start);
+  })();}
+  // 枝を走る光：型紙（まっすぐ外へ伸びる線だけ）の上を、炎から外へ光の頭と尾が走る。束ごとに出る時刻をずらす
+  var lf=document.querySelector('.tz-flame'),lc=lf&&lf.querySelector('.mo-lines');
+  if(lc&&matchMedia('(prefers-reduced-motion:no-preference) and (max-width:1px)').matches){(function(){
+    var gl=lc.getContext('webgl',{premultipliedAlpha:true,antialias:false,alpha:true});if(!gl)return;
+    var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    var FS=[
+      '#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
+      'uniform sampler2D T;uniform vec2 R;uniform vec4 G;uniform float t,X;',   // G=(ox,oy,倍率,画素/CSS) X=スマホ用の絵の横ずれ
+      'float h(float x){return fract(sin(x*91.345)*47453.5453);}',
+      'float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h(i),h(i+1.),f);}',
+      'void main(){',
+      '  vec2 css=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/G.w;',
+      '  vec2 p=(css-G.xy)/G.z;p.x+=X;',                       // PC用の絵の座標（px）
+      '  float m=texture2D(T,p/vec2(1600.,845.)).r;',
+      '  if(m<.02||p.x<0.||p.x>1600.||p.y<0.||p.y>845.){gl_FragColor=vec4(0.);return;}',
+      '  vec2 v=p-vec2(843.6,485.);float d=length(v),a=atan(v.y,v.x);',
+      '  float ph=n1(a*1.3+5.)*3.+n1(a*4.+1.)*.6;',            // 向きごとに出る時刻をずらす
+      '  float s=t*.42-d/430.+ph;',
+      '  float f=fract(s),k=floor(s);',
+      '  float on=step(.45,h(k*7.+floor(a*2.)*3.));',          // 毎回は走らせない（間を作る）
+      '  float head=smoothstep(0.,.025,f)*exp(-f*9.);',        // 光の頭と、中心側へ伸びる尾
+      '  float fade=(1.-smoothstep(380.,760.,d))*smoothstep(95.,150.,d);',
+      '  float I=m*head*on*fade*1.9;',
+      '  gl_FragColor=vec4(vec3(1.,.86,.62)*I,0.);',            // 足し算で光らせる
+      '}'].join('\n');
+    function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;}
+    var v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS);if(!v||!f)return;
+    var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    var uR=gl.getUniformLocation(pr,'R'),uG=gl.getUniformLocation(pr,'G'),uT=gl.getUniformLocation(pr,'t'),uX=gl.getUniformLocation(pr,'X');
+    var loaded=false,onScreen=true,raf=0,im=new Image();
+    im.onload=function(){var tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,im);loaded=true;lf.classList.add('mo-lit');place();start();};
+    im.src='/assets/concept-visual-lines.webp';
+    function place(){
+      var sp=matchMedia('(max-width:900px)').matches,iw=sp?1500:1600,ih=845,W=lf.clientWidth,H=lf.clientHeight;if(!W||!H)return;
+      var sc=Math.max(W/iw,H/ih),k=Math.min(window.devicePixelRatio||1,1.5,Math.sqrt(960000/(W*H))),pw=Math.round(W*k),phh=Math.round(H*k);
+      if(lc.width!==pw||lc.height!==phh){lc.width=pw;lc.height=phh;gl.viewport(0,0,pw,phh);}
+      gl.uniform2f(uR,pw,phh);gl.uniform4f(uG,(W-iw*sc)/2,(H-ih*sc)/2,sc,k);gl.uniform1f(uX,sp?100:0);
+    }
+    var nextDraw=0;
+    function frame(ms){
+      raf=0;
+      if(!loaded||!onScreen||document.hidden)return;
+      // Limit GPU draws to 30 fps even on high-refresh displays.
+      if(ms+1<nextDraw){start();return;}
+      nextDraw=(nextDraw && ms-nextDraw<32 ? nextDraw : ms)+1000/30;
+      gl.uniform1f(uT,(ms/1000)%3600);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      start();
+    }
+    function start(){if(!raf)raf=requestAnimationFrame(frame);}
+    addEventListener('resize',place,{passive:true});
+    if(window.ResizeObserver)new ResizeObserver(place).observe(lf);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){onScreen=es[0].isIntersecting;if(onScreen)start();}).observe(lf);
+    document.addEventListener('visibilitychange',start);
+  })();}
+  var fg=document.querySelector('.fg-problem');
+  if(fg){
+    if(!('IntersectionObserver' in window)||location.search.indexOf('noreveal')>-1){fg.classList.add('mo-go');}
+    else{var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fg.classList.add('mo-go');o.disconnect();}});},{threshold:.45});o.observe(fg);}
+  }
+})();
+</script>
+</body>
+</html>
