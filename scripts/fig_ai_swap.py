@@ -20,7 +20,7 @@
 #     止めた絵では 箱の上に紙が2枚ずつ積まれ 受け皿から箱へ点線の弧が1本
 # 同日の直し（本人 音声）「書類が出てくるパターンが3つか4つぐらいしかないから 全部のマスにそれぞれ入るぐらい あと権限とかも含めて」
 #   → 書類を9種類にして 9つの箱に1枚ずつ入る。ハンドル1回転で1枚出て 受け皿で少し止まり 自分の箱へ飛ぶ（9回転で一回り）
-#     紙の左の帯は「何の情報か」の色（A 紺 B 灰 C 金。上の図の箱と同じ） 紙の下の段に「見る人」と権限の札（本人だけ その部署の人 全員が見る。上の図の軸の言葉と同じ）
+#     紙の左の帯は「何の情報か」の色（A 紺 B 灰 C 金。上の図の箱と同じ） 紙の下の段に目の印と権限の札（本人だけ その部署の人 全員が見る。上の図の軸の言葉と同じ）
 #     止めた絵では 受け皿の横に3枚（権限の3段階が1枚ずつ）
 # 使い方: python3 -I scripts/fig_ai_swap.py pc  /  python3 -I scripts/fig_ai_swap.py sp
 #   index.html の fig:axes の中 2つの軸の図のすぐ下に貼る。他社AIはロゴを使わず名前の文字だけ。
@@ -154,18 +154,21 @@ def paper(n, x, y, w, h, job, fs, cls=None):
     o.append(f'<path d="{d}" class="as-sheet"/>')
     o.append(f'<path d="M{x + w - f:.1f},{y:.1f} V {y + f:.1f} H {x + w:.1f}" class="as-sheet-fold"/>')
     if SP:
-        lx, bw, pad, nb, sfs, cy0, ch, gap = x + 20, 5, 14, 46, 22, 64, 36, 10
+        lx, bw, pad, nb, sfs, cy0, ch, ew = x + 20, 5, 14, 46, 26, 62, 38, 26
     else:
-        lx, bw, pad, nb, sfs, cy0, ch, gap = x + 12, 4, 10, 26, 12, 36, 19, 6
+        lx, bw, pad, nb, sfs, cy0, ch, ew = x + 12, 4, 10, 26, 13, 36, 20, 14
     o.append(f'<rect x="{lx:.1f}" y="{y + pad:.1f}" width="{bw}" height="{h - 2 * pad:.1f}" rx="2" class="as-sheet-mark as-mk{i}"/>')
     tx = lx + bw + (12 if SP else 9)
     o.append(text(tx, y + nb, name, "as-job-name", "start"))
-    # 権限：「見る人」と札
-    o.append(text(tx, y + cy0 + ch / 2 + sfs * 0.36, "見る人", "as-see-l", "start"))
-    cx = tx + 3 * sfs + gap
-    cw = len(SEE[j]) * sfs + (24 if SP else 14)
-    o.append(rrect(cx, y + cy0, cw, ch, ch / 2, f"as-see as-see{j}"))
-    o.append(text(cx + cw / 2, y + cy0 + ch / 2 + sfs * 0.36, SEE[j], "as-see-t"))
+    # 権限の札：目の印（見る人）と 見られる人の言葉
+    pd = 12 if SP else 7
+    cw = pd + ew + pd * 0.6 + len(SEE[j]) * sfs + pd
+    cyc = y + cy0 + ch / 2
+    o.append(rrect(tx, y + cy0, cw, ch, ch / 2, "as-see"))
+    ex, eh = tx + pd + ew / 2, ew * 0.56
+    o.append(f'<path d="M{ex - ew / 2:.1f},{cyc:.1f} Q {ex:.1f},{cyc - eh:.1f} {ex + ew / 2:.1f},{cyc:.1f} Q {ex:.1f},{cyc + eh:.1f} {ex - ew / 2:.1f},{cyc:.1f} Z" class="as-eye"/>')
+    o.append(f'<circle cx="{ex:.1f}" cy="{cyc:.1f}" r="{eh * 0.42:.1f}" class="as-see"/>')
+    o.append(text(tx + pd + ew + pd * 0.6, cyc + sfs * 0.36, SEE[j], "as-see-t", "start"))
     o.append("</g>")
     return o
 
