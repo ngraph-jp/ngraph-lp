@@ -132,7 +132,7 @@ else:
     out.append(text(rx - 12, tops[2] - 32, "閲覧の権限", "ax-cap2", "end"))
 
 
-# 小人の2人（グラフの周り）と吹き出し
+# 小人の髙橋（グラフの左）。腕組みのマットは外した（本人 12-15 下の図でマットがハンドルを回しているので重複）
 def person(name, x, foot, hgt, w_over_h):
     w = hgt * w_over_h
     return f'<image href="/assets/brain/ill/mini-{name}.webp" x="{x:.1f}" y="{foot - hgt:.1f}" width="{w:.1f}" height="{hgt:.1f}"/>'
@@ -141,12 +141,9 @@ def person(name, x, foot, hgt, w_over_h):
 SH_R, MT_R = 105 / 330, 111 / 330
 if SP:
     out.append(person("shingo", 40, 300, 170, SH_R))
-    out.append(person("matt", 790, 190, 160, MT_R))
 else:
     out.append(person("shingo", 52, 452, 172, SH_R))
     out.append(text(52 + 172 * SH_R / 2, 474, "髙橋", "ax-name", "middle"))
-    out.append(person("matt", 990, 452, 178, MT_R))
-    out.append(text(990 + 178 * MT_R / 2, 474, "Matt", "ax-name", "middle"))
 
 vb = "0 30 980 760" if SP else "0 60 1170 600"
 label = "だれが見るか（Z 個人・Y 部署・X 全社）と何の情報か（A 自社・B 相手・C 一般）の2つの軸で9つの箱に分けた図。箱の高さは閲覧の権限で 高いほど見られる人が広い"
