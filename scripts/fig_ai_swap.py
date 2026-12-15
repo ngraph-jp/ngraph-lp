@@ -102,7 +102,7 @@ def dial(dcx, dcy, RB, RK, RL, LY, POS, arc):
 def printer(x, y, w, h, slot_cy):
     """印刷機：上に紙の差し込み 上の窓に光る点 右の側面に紙の出口 その先に受け皿"""
     o = []
-    for k, (dx, ang) in enumerate([(w * 0.30, -7), (w * 0.42, -3)]):
+    for k, (dx, ang) in enumerate([(w * 0.40, -7), (w * 0.50, -3)]):
         sx, sy = x + dx, y - 26
         o.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{w * 0.40:.1f}" height="34" rx="2" class="as-feed" transform="rotate({ang} {sx + w * 0.2:.1f} {sy + 34:.1f})"/>')
     o.append(rrect(x, y, w, h, 14, "as-pr"))
@@ -301,8 +301,8 @@ else:
     cy = floor + 54
     out.append(text(150, cy, "印刷機", "as-cap"))
     out.append(text(150, cy + 34, "マットが回す", "as-cap2"))
-    out.append(text(sx + sw / 2, cy, "出てくる書類", "as-cap"))
-    out.append(text(sx + sw / 2, cy + 34, "どのAIでも同じ正本から", "as-cap2"))
+    out.append(text(440, cy, "出てくる書類", "as-cap"))
+    out.append(text(440, cy + 34, "どのAIでも同じ正本から", "as-cap2"))
     knob = (36, 72, 108, 142)
     vb = f"0 0 600 {cy + 60:.0f}"
 
