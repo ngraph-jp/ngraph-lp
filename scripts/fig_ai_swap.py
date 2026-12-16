@@ -22,6 +22,8 @@
 #   → 書類を9種類にして 9つの箱に1枚ずつ入る。ハンドル1回転で1枚出て 受け皿で少し止まり 自分の箱へ飛ぶ（9回転で一回り）
 #     紙の左の帯は「何の情報か」の色（A 紺 B 灰 C 金。上の図の箱と同じ） 紙の下の段に目の印と権限の札（本人だけ その部署の人 全員が見る。上の図の軸の言葉と同じ）
 #     止めた絵では 受け皿の横に3枚（権限の3段階が1枚ずつ）
+# 2026-12-16 スマホ幅390で札の文字が11pxを割り公開前の検査で止まった（AIの札 10.0px 見る人の札 9.3px）
+#   → sp の AIの札 28→32 見る人の札 26→32（札の高さ 38→42 窓の高さ 46→52）。index.html の .as-sp-svg の大きさも同じ値に
 # 使い方: python3 -I scripts/fig_ai_swap.py pc  /  python3 -I scripts/fig_ai_swap.py sp
 #   index.html の fig:axes の中 2つの軸の図のすぐ下に貼る。他社AIはロゴを使わず名前の文字だけ。
 import math
@@ -80,12 +82,12 @@ def printer(x, y, w, h, slot_cy, slot_h):
         o.append(f'<rect x="{sx:.1f}" y="{sy:.1f}" width="{w * 0.34:.1f}" height="34" rx="2" class="as-feed" transform="rotate({ang} {sx + w * 0.17:.1f} {sy + 34:.1f})"/>')
     o.append(rrect(x, y, w, h, 14, "as-pr"))
     o.append(f'<path d="M{x:.1f},{y + 26:.1f} V {y + 14:.1f} Q {x:.1f},{y:.1f} {x + 14:.1f},{y:.1f} H {x + w - 14:.1f} Q {x + w:.1f},{y:.1f} {x + w:.1f},{y + 14:.1f} V {y + 26:.1f} Z" class="as-pr-lid"/>')
-    wh = 46 if SP else 34
+    wh = 52 if SP else 34
     wy = y + (48 if SP else 40)
     o.append(rrect(x + 12, wy, w - 24, wh, 7, "as-mc-win"))
     cx, cw, ch = x + 20, w - 40, wh - 12
     o.append(rrect(cx, wy + 6, cw, ch, 5, "as-chip"))
-    fs = 28 if SP else 15
+    fs = 32 if SP else 15
     for n, name in enumerate(AIS):
         o.append(text(cx + cw / 2, wy + 6 + ch / 2 + fs * 0.36, name, f"as-ai as-ai{n}"))
     # 箱の前に「AI」のプレート（本人 12-15「印刷機の箱にAIってプレート付けよう」）
@@ -154,7 +156,7 @@ def paper(n, x, y, w, h, job, fs, cls=None):
     o.append(f'<path d="{d}" class="as-sheet"/>')
     o.append(f'<path d="M{x + w - f:.1f},{y:.1f} V {y + f:.1f} H {x + w:.1f}" class="as-sheet-fold"/>')
     if SP:
-        lx, bw, pad, nb, sfs, cy0, ch, ew = x + 20, 5, 14, 46, 26, 62, 38, 26
+        lx, bw, pad, nb, sfs, cy0, ch, ew = x + 20, 5, 14, 46, 32, 60, 42, 26
     else:
         lx, bw, pad, nb, sfs, cy0, ch, ew = x + 12, 4, 10, 26, 13, 36, 20, 14
     o.append(f'<rect x="{lx:.1f}" y="{y + pad:.1f}" width="{bw}" height="{h - 2 * pad:.1f}" rx="2" class="as-sheet-mark as-mk{i}"/>')
