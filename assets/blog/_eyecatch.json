@@ -755,6 +755,13 @@
   "sub": "人の承認をどこに置くか",
   "title": "OpenAIのSkydiveは送信の前に数秒止まり、Nubankは支払いの承認を銀行のアプリに残した"
  },
+ "20261216-gemini-decision-2-kakushindo-shikiichi": {
+  "article_h1": "Gemini Decision 2は点数を13上げたが、8割台の確率を付けた答えの正解は84%から75%に下がった",
+  "fs": 78,
+  "pattern": "c7-terminal",
+  "sub": "確率0.8〜0.9を付けた答えが当たった割合",
+  "title": "Gemini Decision 2は、同じ確率でも当たる割合が違う"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,

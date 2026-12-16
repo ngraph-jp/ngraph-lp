@@ -19,6 +19,7 @@
 
 ## ブログ（AI導入の実践知）
 
+- [Gemini Decision 2は点数を13上げたが、8割台の確率を付けた答えの正解は84%から75%に下がった](https://ngraph.jp/blog/20261216-gemini-decision-2-kakushindo-shikiichi)
 - [OpenAIのSkydiveは送信の前に数秒止まり、Nubankは支払いの承認を銀行のアプリに残した](https://ngraph.jp/blog/20261215-skydive-nubank-shonin-okiba)
 - [2,045件のうち465件が「使用しない」、金沢市のAIチャットボットの回答データを監査が数えていた](https://ngraph.jp/blog/20261214-kanazawa-ai-chatbot-kansa)
 - [考える量を上げたAIほど、先に決めた答えで検索していた](https://ngraph.jp/blog/20261213-search-smuggling-ai-chosa)
