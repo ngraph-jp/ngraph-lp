@@ -286,6 +286,8 @@ html[lang="en"] body,html[lang="en"] body *{overflow-wrap:break-word}
 .footer-brand img{height:26px;width:26px;border-radius:50%;filter:invert(1)}
 .footer .footer-brand span{font-family:var(--mincho);font-size:1.25rem;letter-spacing:.08em;color:#f3efe6}
 .footer-tag{font-family:var(--mincho);font-size:1rem;color:#f3efe6;letter-spacing:.06em;line-height:1.9}
+/* 日本語の1行はどの幅でも1行に収める（PCの左の列は最小240px・スマホは320pxまで。2026-12-16 本人「PCでもスマホでも1行に収まるよう文字を少し小さく」）。英語は文が長いので今までどおり */
+:lang(ja) .footer-tag{font-size:.8125rem;letter-spacing:.04em;white-space:nowrap}
 .biz{display:block}
 .footer-addr{font-size:.8125rem;line-height:1.9;margin-top:14px;color:rgba(243,239,230,.6)}
 .footer .footer-cta{display:inline-block;margin-top:22px;font-size:.875rem;letter-spacing:.1em;color:#f3efe6;border:1px solid rgba(245,246,247,.32);padding:10px 18px;border-radius:2px}
