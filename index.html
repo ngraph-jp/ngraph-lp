@@ -631,6 +631,13 @@
   :is(.pi-grid,.svc-row,.cbs,.steps4,.pds).reveal:not(.in)>*{opacity:0}
   :is(.pi-grid,.svc-row,.cbs,.steps4,.pds).reveal.in>*{animation:moStag .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--sd,0s)}
   @keyframes moStag{from{opacity:0;transform:translateY(20px)}}
+  /* 2つの軸の図：画面に入ったら 9つの箱が順にすとんと立つ（2026-12-16 本人「箱が順に立つ」。ふくい銀行さまの資料の動きと同じ値） */
+  .axes.reveal:not(.in) .ax-box{opacity:0}
+  .axes.reveal.in .ax-box{animation:axBoxUp .55s cubic-bezier(.2,.9,.3,1.15) backwards}
+  @keyframes axBoxUp{from{opacity:0;transform:translateY(-46px)}}
+  .axes.reveal.in .ax-box:nth-of-type(1){animation-delay:1.10s}.axes.reveal.in .ax-box:nth-of-type(2),.axes.reveal.in .ax-box:nth-of-type(3){animation-delay:.95s}
+  .axes.reveal.in .ax-box:nth-of-type(4),.axes.reveal.in .ax-box:nth-of-type(5),.axes.reveal.in .ax-box:nth-of-type(6){animation-delay:.70s}
+  .axes.reveal.in .ax-box:nth-of-type(7),.axes.reveal.in .ax-box:nth-of-type(8){animation-delay:.45s}.axes.reveal.in .ax-box:nth-of-type(9){animation-delay:.30s}
   :is(.pi-grid,.svc-row,.cbs,.steps4,.pds)>:nth-child(2){--sd:.12s}
   :is(.pi-grid,.svc-row,.cbs,.steps4,.pds)>:nth-child(3){--sd:.24s}
   :is(.pi-grid,.svc-row,.cbs,.steps4,.pds)>:nth-child(4){--sd:.36s}
