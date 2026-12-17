@@ -762,6 +762,13 @@
   "sub": "確率0.8〜0.9を付けた答えが当たった割合",
   "title": "Gemini Decision 2は、同じ確率でも当たる割合が違う"
  },
+ "20261217-gemini-titanium-shinsa-koushin": {
+  "article_h1": "48時間で100件超のゼロデイ発見に使われたGemini Titaniumは、審査に通った組織にしか渡されない",
+  "fs": 46,
+  "pattern": "c7-bignumber",
+  "sub": "研究者5組が48時間で報告したゼロデイ（Google・2026年12月16日）",
+  "title": "Gemini Titaniumは審査を通った組織だけに渡る"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,
