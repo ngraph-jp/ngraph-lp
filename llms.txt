@@ -19,6 +19,7 @@
 
 ## ブログ（AI導入の実践知）
 
+- [Mistral 5 Nanoの重みは無料だが、1枚で足りるというGPUは借りて1時間3.79ドルだった](https://ngraph.jp/blog/20261218-mistral-5-nano-gpu-ichimai)
 - [48時間で100件超のゼロデイ発見に使われたGemini Titaniumは、審査に通った組織にしか渡されない](https://ngraph.jp/blog/20261217-gemini-titanium-shinsa-koushin)
 - [Gemini Decision 2は点数を13上げたが、8割台の確率を付けた答えの正解は84%から75%に下がった](https://ngraph.jp/blog/20261216-gemini-decision-2-kakushindo-shikiichi)
 - [OpenAIのSkydiveは送信の前に数秒止まり、Nubankは支払いの承認を銀行のアプリに残した](https://ngraph.jp/blog/20261215-skydive-nubank-shonin-okiba)

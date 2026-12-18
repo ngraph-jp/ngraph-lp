@@ -769,6 +769,14 @@
   "sub": "研究者5組が48時間で報告したゼロデイ（Google・2026年12月16日）",
   "title": "Gemini Titaniumは審査を通った組織だけに渡る"
  },
+ "20261218-mistral-5-nano-gpu-ichimai": {
+  "article_h1": "Mistral 5 Nanoの重みは無料だが、1枚で足りるというGPUは借りて1時間3.79ドルだった",
+  "fs": 56,
+  "pattern": "c7-chara",
+  "scene": "o11_meeting_table",
+  "sub": "Lambdaで見た12月18日の値段",
+  "title": "Mistral 5 Nanoの重みは無料。1枚のGPUは借りて1時間3.79ドル"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,

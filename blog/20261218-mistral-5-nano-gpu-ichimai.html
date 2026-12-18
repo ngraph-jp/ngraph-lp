@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+
+
+<title>Mistral 5 Nanoの重みは無料だが、1枚で足りるというGPUは借りて1時間3.79ドルだった | NGraphブログ</title>
+<meta name="description" content="Mistral 5 Nanoは重みが無料で公開され、1枚のGPUで動くとされています。そのGPUはLambdaで借りると1時間3.79ドル。無料で使える会社の条件とAPIの3つの口の違いを整理しました。">
+<meta property="og:title" content="Mistral 5 Nanoの重みは無料だが、1枚で足りるというGPUは借りて1時間3.79ドルだった | NGraphブログ">
+<meta property="og:description" content="Mistral 5 Nanoは重みが無料で公開され、1枚のGPUで動くとされています。そのGPUはLambdaで借りると1時間3.79ドル。無料で使える会社の条件とAPIの3つの口の違いを整理しました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ngraph.jp/blog/20261218-mistral-5-nano-gpu-ichimai">
+<meta property="og:site_name" content="株式会社NGraph">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ngraph.jp/assets/blog/20261218-mistral-5-nano-gpu-ichimai.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ngraph.jp/blog/20261218-mistral-5-nano-gpu-ichimai">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ngraph-zen.css?v=26">
+<style>.a-faq details{border:1px solid var(--border);border-radius:3px;background:var(--bg-card);margin-bottom:10px;padding:0 18px}.a-faq summary{font-family:var(--serif);font-size:.92rem;font-weight:700;line-height:1.7;padding:14px 0;cursor:pointer;list-style:none;position:relative;padding-right:26px}.a-faq summary::after{content:"＋";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--accent)}.a-faq details[open] summary::after{content:"−"}.a-faq details p{font-size:.86rem;color:var(--text-2);line-height:2;padding:0 0 16px}.a-note{background:rgba(166,58,36,.05);border-left:2.5px solid var(--accent);padding:16px 20px;border-radius:0 3px 3px 0;font-size:.88rem;color:var(--text-2);line-height:2.1;margin:26px 0}.a-note strong{color:var(--text)}.a-table-wrap{overflow-x:auto;margin:18px 0}.a-table{width:100%;border-collapse:collapse;font-size:.84rem}.a-table th,.a-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;line-height:1.8;color:var(--text-2)}.a-table th{background:rgba(166,58,36,.05);color:var(--text);font-weight:700;white-space:nowrap}.a-eyecatch{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;margin:24px 0 8px}.a-fig-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:22px 18px 14px;margin:26px 0;overflow-x:auto}.a-fig-title{font-family:var(--serif);font-size:.95rem;font-weight:700;text-align:center;margin-bottom:10px;color:var(--text)}.a-fig-cap{font-size:.8rem;color:var(--text-3);line-height:1.95;margin-top:10px}.a-src{border-top:1px solid var(--border);margin-top:34px;padding-top:16px;font-size:.78rem;color:var(--text-3);line-height:2}.a-src a{color:var(--text-3);text-decoration:underline}.a-toc{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:16px 20px;margin:20px 0;font-size:.86rem;color:var(--text-2);line-height:2}.a-toc strong{color:var(--text)}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Mistral 5 Nanoの重みは無料だが、1枚で足りるというGPUは借りて1時間3.79ドルだった",
+ "image": "https://ngraph.jp/assets/blog/20261218-mistral-5-nano-gpu-ichimai.jpg",
+ "description": "Mistral 5 Nanoは重みが無料で公開され、1枚のGPUで動くとされています。そのGPUはLambdaで借りると1時間3.79ドル。無料で使える会社の条件とAPIの3つの口の違いを整理しました。",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "ja",
+ "mainEntityOfPage": "https://ngraph.jp/blog/20261218-mistral-5-nano-gpu-ichimai",
+ "author": {
+  "@type": "Person",
+  "name": "髙橋 真吾",
+  "jobTitle": "代表取締役",
+  "url": "https://ngraph.jp/company#team",
+  "worksFor": {
+   "@type": "Organization",
+   "name": "株式会社NGraph",
+   "url": "https://ngraph.jp/"
+  }
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "株式会社NGraph",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://ngraph.jp/assets/ngraph-logo-circle.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "中小企業は Mistral 5 Nano を無料で使えますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "私たちの読みでは、連続する12か月の売上が10億米ドル以下で、モデルを第三者に貸す事業をしていなければ、条件2には当たりません。動かす機械の費用は別に掛かります。法律の助言ではありません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "普通のパソコンで動きますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "モデルカードの必要なハードウェアは、H100かH200を1枚です。重みは4つのファイルで合計約63.3GBで、うちの作業用パソコンでは、動かす前に置く場所が足りませんでした。ほかのパソコンについては確かめていません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "日本語は使えますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "モデルカードの対応言語の一覧に、日本語が入っています。精度は当社では確かめていません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "自分で動かすのと API ではどちらが安いですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "使う量によります。例えば、H100 PCIeを720時間借りると2,728.80ドルで、APIの入力の定価0.105ドルなら約260億トークンぶんです。1枚で月に何トークン処理できるかは確かめていないので、言い切りません。"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="header scrolled">
+  <div class="header-inner">
+    <a href="/" class="brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span><small class="brand-kana">エヌグラフ</small></a>
+    <button class="nav-toggle" aria-label="メニュー" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="/fde/">AI現場実装</a>
+      <a href="/drill/">セキュリティ</a>
+      <a href="/blog/" aria-current="page">ブログ</a>
+      <a href="/company">会社概要</a>
+      <a href="/entry" class="nav-cta">お問い合わせ</a>
+      <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/">EN</a></span>
+    </nav>
+  </div>
+</header>
+<script data-chrome="navjs">(function(){var h=document.querySelector(".header"),t=document.getElementById("navToggle"),n=document.getElementById("nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})}if(h&&!h.classList.contains("scrolled")){var f=function(){h.classList.toggle("scrolled",window.scrollY>20)};window.addEventListener("scroll",f,{passive:true});f()}})();</script>
+
+<article class="article-wrap">
+  <div class="a-label">Evening Deep Dive</div>
+  <h1>Mistral 5 Nanoの重みは無料だが、1枚で足りるというGPUは借りて1時間3.79ドルだった</h1>
+  <span class="a-date">2026.12.18 夕 ｜ 株式会社NGraph</span>
+  <img class="a-eyecatch" src="/assets/blog/20261218-mistral-5-nano-gpu-ichimai.jpg" alt="薄い地色の表紙。題字「Mistral 5 Nanoの重みは無料。1枚のGPUは借りて1時間3.79ドル」。青い椅子2脚と木の机">
+
+<p>Mistral 5 Nanoは、重みが無料で公開されました。</p>
+<p>出したのはMistral AIで、2026年12月17日です。発表では「1枚のGPUで動く」とされています。結論から言うと、無料なのは重みを使う権利です。動かす場所には、別にお金がかかります。その「1枚」はデータセンター用のGPUで、借りると、Lambdaでは1時間3.79ドルでした。12月18日に見た値段です。</p>
+<p>API（ソフト同士をつなぐ窓口）で借りる道もあります。同じ会社の同じモデルなのに、値段の違う口が3つあり、安い口には、入力が学習に使われうるという印が付いていました。</p>
+<div class="a-toc"><strong>この記事でわかること</strong><br>
+1. 無料で使える会社の条件<br>
+2. 「1枚のGPU」の中身と、借りる値段<br>
+3. APIで借りるときの3つの口と、データの扱い</div>
+
+<h2>Mistral 5 Nanoは何が公開されたのか</h2>
+<p>Mistral AIは、フランスのAI開発会社です。12月17日に、重みを公開したモデルのMistral 5 NanoとMistral 5 Flashを、プレビュー版として出しました。プレビュー版は正式版の前の公開で、仕様や値段が変わりえます。Mistralの記事も、今後さらに改良すると書いています。</p>
+<p>重みは、学習を終えたAIの中身の数値データです。公開されていると、自分の機械にダウンロードして動かせます。この記事では「オープンソース」とは書きません。Mistral自身の発表は、重みを公開したモデルという言い方をしていて、使うにはライセンスの条件があるからです。</p>
+<p>Nanoの大きさは、発表記事では95Bパラメータで、そのうち7Bがアクティブです。Bは10億、パラメータは重みを作る数値の個数のことです。アクティブは、1回の計算で実際に使われる分で、専門の部品を多数持ち、入力ごとに一部だけ使う作りのモデルでは、全体が大きくても毎回動くのは一部になります。モデルカードは、アクティブが少ないので、大量に処理するときの推論費用が低く保たれる、と書いています。</p>
+<p>Flashは422Bで、24Bがアクティブです。発表は、Nanoを平均的な最先端モデルの約10分の1の大きさだとし、一般的な知能で先頭にいるモデルは1兆パラメータを超えると書いています。</p>
+<p>重みはHugging Face（モデルを配るサイト）からダウンロードでき、OpenRouterとMistralの基盤でも使えます。</p>
+<p>モデルカードの使い方の目安も見ておきます。文脈の長さは100万トークンで、トークンはAIが文章を数える単位です。対応言語は約50で、日本語が入っています。用途はチャットや要約、翻訳、コード生成などです。医療の診断のような重大な判断を、人の確認なしに行う用途向けには設計していない、との断り書きがあります。作り話を出すことがあるという限界も、カードは認めています。</p>
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>項目</th><th>発表記事</th><th>モデルカード・公式ドキュメント</th></tr></thead>
+<tbody>
+<tr><td>パラメータ</td><td>95B</td><td>95.2B</td></tr>
+<tr><td>アクティブ</td><td>7B</td><td>6.7B</td></tr>
+<tr><td>動かす機械</td><td>1枚のNVIDIA Hopper GPU</td><td>1x H100 or 1x H200 (FP8)</td></tr>
+<tr><td>必要なGPUメモリの目安</td><td>—</td><td>N/A（公式ドキュメントの欄）</td></tr>
+<tr><td>状態</td><td>プレビュー版</td><td>Public Preview</td></tr>
+</tbody></table></div>
+<p class="a-fig-cap">表1　発表記事とモデルカードで、同じ項目の書き方が違う</p>
+
+<h2>数字が食い違って見える3か所と、その理由</h2>
+<p>なぜ数字が合わないのでしょうか。発表記事、モデルカード、公式ドキュメント、OpenRouterを並べると、合わない所が3つありました。</p>
+<h3>1. 95Bと95.2B、7Bと6.7B</h3>
+<p>発表記事は丸めた数字、モデルカードは細かい数字を使っているとみられます。差は小さいです。判断は変わりません。</p>
+<h3>2. 「1枚のGPU」は、どのGPUの1枚か</h3>
+<p>発表は「1枚のNVIDIA Hopper GPU」と書きます。モデルカードの必要なハードウェアは、H100かH200を1枚です。Hopperは、NVIDIAがデータセンター用のGPUに付けた世代名で、H100とH200がこの世代に入ります。パソコン用のグラフィックボードではありません。</p>
+<p>重みの大きさも見ておきます。Hugging Faceのファイル一覧で数えると、重みは4つのファイルで合計約63.3GBです。Lambdaの料金表で、H100のメモリは80GBです。</p>
+<p>この2つの数字は並べられます。けれども、動かすときに重み以外に何がどれだけ要るかは、私たちは確かめていません。公式ドキュメントの「必要なGPUメモリの目安」の欄は、N/Aのままです。</p>
+<h3>3. 知能の点数は35.7、36.0、40.4</h3>
+<p>Artificial Analysisの指数で、モデルカードが載せているNano（推論の強さがMax）の点数は35.7です。OpenRouterの表示は36.0で、同じ指数を丸めて出しているとみられます。発表記事の40.4はFlashの点数で、Nanoではありません。さらに、OpenRouterの表示では、82モデル中29位でした。</p>
+<p>モデルカードの同じ表では、ほかに並ぶモデルより、Nanoの総合点が上です。ただ、別の指標では見え方が変わります。同じ表のAA-Omniscienceで、Nanoの正答率は19.7で、Inkling 2 Smallの33.8より低いです。一方で、誤答のうち作り話を避けた割合は82.4で、Inkling 2 Smallの73.3より高くなっています。総合点だけで選ぶと、この差は見えません。</p>
+
+<h2>無料で使えるのはどんな会社か</h2>
+<p>ライセンスは「Mistral 5 Ecosystem Open-Weight License」です。冒頭に、MITライセンスを直した版だと書かれています。モデルの使用、複製、改変、配布、販売、動かすこと、追加で学習させること、派生物を作ることを、無償で認めています。</p>
+<p>ここから先は、私たちの読みです。法律の助言ではありません。</p>
+<p>無償の許可には、条件2が付いています。次のどちらかに当たる者は、どんな目的でも使う前に、Mistralと別の商用ライセンスを結ばなければなりません。</p>
+<ol>
+<li>本人か関連会社が、Model as a Serviceの事業を営んでいる</li>
+<li>本人と関連会社の売上の合計が、連続する12か月で10億米ドル（または他の通貨で同等額）を超える</li>
+</ol>
+<p>Model as a Serviceは、モデルやその派生物を、APIやホストした窓口などで第三者に推論や追加学習のために使わせ、その第三者が入力、パラメータ、学習データを実質的に操作できる形にすることです。条文は、含まれないものも挙げています。特定の機能や仕組みの中にだけモデルの能力を組み込んだ、エンドユーザー向けの製品と、他者がホストするモデルへ要求を中継するだけのものです。</p>
+<p>自社の製品に組み込んで顧客に出す場合は、前者に当たるかどうかが分かれ目になります。当たるかは、製品の作りしだいです。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">条件2に当たらないのは、4つのうち1つ</p>
+<svg viewBox="0 0 1200 630" width="100%" style="min-width:640px" role="img" aria-label="条件2に当たらないのは、4つのうち1つ"><rect x="300" y="50" width="620" height="424" fill="none" stroke="#8a8172" stroke-width="1"/><rect x="300" y="50" width="310.0" height="212.0" fill="rgba(166,58,36,.08)"/><text x="455.0" y="163.14" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#a63a24" font-weight="700" text-anchor="middle">別の契約なしで使える</text><rect x="610.0" y="50" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="163.14" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">商用ライセンスが要る</text><rect x="300" y="262.0" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="455.0" y="375.14" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">商用ライセンスが要る</text><rect x="610.0" y="262.0" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="375.14" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">商用ライセンスが要る</text><line x1="610.0" y1="50" x2="610.0" y2="474" stroke="#2b2620" stroke-width="1.4"/><line x1="300" y1="262.0" x2="920" y2="262.0" stroke="#2b2620" stroke-width="1.4"/><text x="610.0" y="512" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="middle">連続12か月の売上　左＝10億ドル以下　右＝超</text><text x="278" y="262.0" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="end">上＝貸さない 下＝貸す</text><text x="600.0" y="572.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">試験・評価だけの一時的な社内利用と、Mistral の公式製品を通じた利用は、条件の外</text><text x="8" y="614" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：Mistral 5 Ecosystem Open-Weight License（2026年12月）</text></svg>
+</div>
+<p class="a-fig-cap">図1　条件2を、売上と、モデルを第三者に貸す事業の有無で4つに分けた</p>
+<p>私たちの読みでは、言えるのは、連続12か月の売上が10億ドル以下で、モデルを第三者に貸す事業をしていなければ、条件2には当たらない、というところまでです。「中小企業なら必ず無料」とまでは言いません。</p>
+<p>条文には、条件3もあります。試験、評価、ベンチマークだけを目的とした一時的な社内利用で第三者に使わせないものと、Mistralの公式の製品を通じた利用が挙げられています。条文は、この2つには条件2の求めが掛からないと書いています。</p>
+<p>最後に、モデルは現状のまま提供される無保証で、Mistralは責任を負いません。</p>
+
+<h2>「1枚のGPU」を借りると月いくらか</h2>
+<p>では、その1枚を借りると、月いくらになるのでしょうか。Lambdaは、GPUを時間貸しする米国のクラウド会社です。料金ページのGPU1枚の構成には、NVIDIA H100 PCIe（メモリ80GB）が1時間3.79ドル、H100 SXM（80GB）が1時間4.89ドルと載っています。税別です。</p>
+<p>例えば、安い方のH100 PCIeを、30日、720時間借りっぱなしにすると、3.79ドル × 24時間 × 30日で2,728.80ドルです。MistralのAPIで入力の定価0.105ドルなら、入力だけで数えて、この金額で約260億トークンぶんになります。</p>
+<p>ただし、1枚のH100で1か月に何トークン処理できるかは、確かめていません。だから、借りた方が得か損かは言いません。言えるのは、GPUは使っても使わなくても、時間で料金が掛かる、ということです。重みが無料であることと、動かすのに費用が掛からないことは、別の話です。3.79ドルはLambda1社の、12月18日に見た値段で、相場ではありません。</p>
+<div class="a-note"><strong>NGraphの視点：</strong>2026年12月18日、この記事を書いている作業用のパソコン1台で確かめました。グラフィックはCPU内蔵のもので、NVIDIAのGPUは載っていません。メモリは16GB、内蔵ドライブの空きは46.8GBでした。Nanoの重みは合計約63.3GBなので、動かす以前に、ダウンロードして置く場所が足りませんでした。うちの作業用パソコンでは、という1台の話です。</div>
+<p>自分で動かす場合と、APIで借りる場合を並べます。</p>
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>比べる点</th><th>自分で動かす</th><th>MistralのAPIで借りる</th></tr></thead>
+<tbody>
+<tr><td>要るもの</td><td>H100かH200を1枚。買うか借りる</td><td>契約とAPIキー</td></tr>
+<tr><td>費用の形</td><td>使っても使わなくても時間で掛かる。例：LambdaのH100 PCIe 1枚で1時間3.79ドル</td><td>使った分だけ。入力100万トークンあたり0.105ドル</td></tr>
+<tr><td>データの置き場</td><td>自分で用意した機械の中</td><td>Mistralのサーバー</td></tr>
+<tr><td>面倒を見る人</td><td>自社。カードは、動かし方を参照実装で、最速ではないと断っている</td><td>Mistral</td></tr>
+</tbody></table></div>
+<p class="a-fig-cap">表2　自分で動かす場合と、APIで借りる場合</p>
+<p>もう1点あります。自分で動かせば、入力はMistralのサーバーには送られません。ただ、借りたGPUはクラウド会社の機械の上にあるので、「データが外に出ない」とまでは言えません。</p>
+
+<h2>APIで借りるときは、同じモデルに値段の違う口が3つある</h2>
+<p>OpenRouterは、いろいろな会社のAIを、1つの窓口から呼べる中継サービスです。12月18日の18時ごろ、Mistral 5 Nanoのページを開くと、提供元の行は3つ並んでいました。3行とも、Mistral自身です。他社がこのモデルをホストしている行は、見た時点ではありませんでした。</p>
+<p>この3つは、何が違うのでしょうか。行の名前は、Mistral、Mistral Contributor、欧州内で処理するMistralの口です。OpenRouterは提供元ごとに、プライバシーの印を付けています。Mistralと欧州の口は「Private」で、Mistral Contributorは「Trains」でした。Trainsについて、OpenRouterの画面は、この提供元がプロンプトを学習に使うことがあり、プロンプトのデータを保持することがある、と説明しています。</p>
+<p>定価どうしを比べると、Trainsの口はPrivateの口より2割安く、欧州の口は1割高くなります。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">同じ Mistral 5 Nano でも、入力が学習に使われうる口は定価で2割安い</p>
+<svg viewBox="0 0 1200 328" width="100%" style="min-width:640px" role="img" aria-label="同じ Mistral 5 Nano でも、入力が学習に使われうる口は定価で2割安い"><text x="600.0" y="44" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#5c544a" font-weight="500" text-anchor="middle">入力100万トークンあたりの定価・ドル</text><text x="462" y="101" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Mistral Contributor（Trains）</text><rect x="480" y="76" width="378" height="34" rx="2" fill="#a63a24"/><text x="870" y="102" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#a63a24" font-weight="900" text-anchor="start">0.084ドル</text><text x="462" y="153" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Mistral（Private）</text><rect x="480" y="128" width="472" height="34" rx="2" fill="#cfc5b4"/><text x="964" y="154" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">0.105ドル</text><text x="462" y="205" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Mistral（欧州内・Private）</text><rect x="480" y="180" width="520" height="34" rx="2" fill="#cfc5b4"/><text x="1012" y="206" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">0.1155ドル</text><text x="600.0" y="270.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">安い口には「プロンプトを学習に使うことがある」の印が付いている</text><text x="8" y="312" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：OpenRouter「Mistral 5 Nano」2026年12月18日閲覧。3行とも表示は50%引き</text></svg>
+</div>
+<p class="a-fig-cap">図2　入力の定価の比較。3行とも、見た時点では50%引きと表示されていました。いつまでかは、確かめていません。</p>
+<p>私たちの読みでは、2割の差は、入力を学習に使わせるかどうかの値段として読めます。</p>
+<p>ただ、実際に払われている値段は、定価よりずっと低いです。OpenRouterが示す、実際に払われた値段の加重平均は、入力が0.008315ドル、出力が0.1431ドルでした。入力の定価0.105ドルに対して、約13分の1です。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">定価0.105ドルに対し、実際に払われた平均は0.0083ドル</p>
+<svg viewBox="0 0 1200 460" width="100%" style="min-width:640px" role="img" aria-label="定価0.105ドルに対し、実際に払われた平均は0.0083ドル"><rect x="220" y="99" width="220" height="210" rx="3" fill="#a63a24"/><text x="330" y="81" font-family="'Zen Kaku Gothic New',sans-serif" font-size="46" fill="#a63a24" font-weight="900" text-anchor="middle">0.105ドル</text><text x="330" y="343" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">入力の定価（Private の口）</text><rect x="700" y="289" width="220" height="20" rx="3" fill="#cfc5b4"/><text x="810" y="271" font-family="'Zen Kaku Gothic New',sans-serif" font-size="46" fill="#5c544a" font-weight="900" text-anchor="middle">0.008315ドル</text><text x="810" y="343" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">実際に払われた入力の加重平均</text><line x1="570" y1="50" x2="570" y2="358" stroke="#8a8172" stroke-width="1" stroke-dasharray="4 4"/><text x="600.0" y="402.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">キャッシュに当たった割合は、3つの口で87.7〜95.1%</text><text x="8" y="444" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：OpenRouter 2026年12月18日閲覧。OpenRouter を通った利用の平均</text></svg>
+</div>
+<p class="a-fig-cap">図3　入力の定価と、実際に払われた平均。OpenRouterを通った利用の平均です。</p>
+<p>OpenRouterの説明では、キャッシュと割引があるので、定価よりかなり低くなることが多いそうです。キャッシュ読みは、前に送ったのと同じ入力の部分を、安い値段で読み直す仕組みです。キャッシュに当たった割合は、Privateの口が94.1%、Trainsの口が95.1%、欧州の口が87.7%でした。</p>
+<p>直近1日のトークンは、Privateの口が67.0%、Trainsの口が32.2%、欧州の口が0.8%でした。OpenRouterを通った分だけで、世の中全体の利用ではありません。</p>
+<p>単価が下がる仕組みは、<a href="/blog/20261209-ai-tanka-84-cache">単価84%減の内訳</a>でも書いています。</p>
+
+<h2>読み違えやすい3つと、決める順番</h2>
+<h3>読み違えやすい3つ</h3>
+<p><strong>1. 「1枚のGPU」を、手元のパソコンのGPUだと読む。</strong>モデルカードの必要なハードウェアは、H100かH200です。重みだけで約63.3GBあります。</p>
+<p><strong>2. 「無料」を、動かす費用まで無料だと読む。</strong>例えば、LambdaでH100 PCIeを720時間借りると、2,728.80ドルです。無料なのは重みを使う権利で、機械の費用は別に掛かります。</p>
+<p><strong>3. OpenRouterで一番安い行を選び、Trainsの印に気づかない。</strong>定価で2割安い口は、入力が学習に使われうる口でした。</p>
+<h3>決める順番</h3>
+<p>公開されたモデルを、自社で持つか、借りるか。次の順番で決めます。</p>
+<ol>
+<li>AIに渡すデータのうち、外の会社に学習されては困るものがあるか。</li>
+<li>あるなら、Privateの口、欧州の口、自分で動かす、のどれで足りるか。</li>
+<li>そのうえで、費用の比較です。</li>
+</ol>
+<p>なお、Nanoはプレビュー版です。値段も仕様も変わりえます。</p>
+<p>重みを公開したAIの位置づけは、<a href="/blog/20261204-open-weight-93nichi-okure">重みを公開したAIの首位は、有料AIの93日前の点数にいる</a>にあります。</p>
+<p>手元で動く小型モデルの話は、<a href="/blog/20260817-qwen-27b-local">Qwenの最強モデルより手元で動く27Bが32倍ダウンロードされた</a>で書きました。</p>
+<h3>よくある質問</h3>
+<div class="a-faq">
+  <details><summary>中小企業は Mistral 5 Nano を無料で使えますか？</summary><p>私たちの読みでは、連続する12か月の売上が10億米ドル以下で、モデルを第三者に貸す事業をしていなければ、条件2には当たりません。動かす機械の費用は別に掛かります。法律の助言ではありません。</p></details>
+  <details><summary>普通のパソコンで動きますか？</summary><p>モデルカードの必要なハードウェアは、H100かH200を1枚です。重みは4つのファイルで合計約63.3GBで、うちの作業用パソコンでは、動かす前に置く場所が足りませんでした。ほかのパソコンについては確かめていません。</p></details>
+  <details><summary>日本語は使えますか？</summary><p>モデルカードの対応言語の一覧に、日本語が入っています。精度は当社では確かめていません。</p></details>
+  <details><summary>自分で動かすのと API ではどちらが安いですか？</summary><p>使う量によります。例えば、H100 PCIeを720時間借りると2,728.80ドルで、APIの入力の定価0.105ドルなら約260億トークンぶんです。1枚で月に何トークン処理できるかは確かめていないので、言い切りません。</p></details>
+</div>
+
+<div class="a-src">参考（一次情報）<br>
+・Mistral AI「<a href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener">Mistral 5. Nano and Flash</a>」（2026年12月17日）<br>
+・Hugging Face「<a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" target="_blank" rel="noopener">mistralai/NemoChonk-Nano-95B-A7B-Preview · Hugging Face</a>」（2026年12月17日初版・12月18日閲覧）<br>
+・Hugging Face「<a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md" target="_blank" rel="noopener">LICENSE.md · mistralai/NemoChonk-Nano-95B-A7B-Preview at main</a>」（2026年12月18日閲覧）<br>
+・Mistral「<a href="https://docs.mistral.ai/models/mistral-5-nano" target="_blank" rel="noopener">Mistral 5 Nano | Mistral documentation</a>」（2026年12月18日閲覧）<br>
+・OpenRouter「<a href="https://openrouter.ai/mistralai/mistral-5-nano" target="_blank" rel="noopener">Mistral 5 Nano - API Pricing &amp; Benchmarks | OpenRouter</a>」（2026年12月18日閲覧）<br>
+・Lambda「<a href="https://lambda.ai/pricing" target="_blank" rel="noopener">GPU cloud pricing: rent NVIDIA H100, H200, and B200 | Lambda</a>」（2026年12月18日閲覧）</div>
+
+<div class="a-cta">
+  <p style="font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--text)">AIを現場の仕事に入れる相談は、こちらからどうぞ。</p>
+  <a href="/entry" class="btn btn-primary">無料で相談する</a>
+  <p style="margin-top:14px;font-size:.78rem"><a href="/fde/" style="color:var(--accent);border-bottom:1px solid var(--accent)">AI現場実装（FDE）のサービス詳細はこちら →</a></p>
+</div>
+  <a href="/blog/" class="a-back">← ブログ一覧に戻る</a>
+
+</article>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
+      <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
+      <a href="/entry" class="footer-cta">お問い合わせ →</a>
+    </div>
+    <nav class="footer-nav" aria-label="サイトマップ">
+      <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>
+      <div><h4>プロダクト</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="/company#tech">構造化技術</a></div>
+      <div><h4>記事・無料ツール</h4><a href="/blog/">ブログ</a><a href="/cases/">企業分析（アルケー）</a><a href="/film-kit/">AI動画キット（FilmKit）</a></div>
+      <div><h4>会社</h4><a href="/company">会社概要</a><a href="/recruit">採用</a><a href="/entry">お問い合わせ</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="規約"><a href="/privacy">プライバシーポリシー</a><a href="/legal">特定商取引法に基づく表記</a><a href="/en/">English</a></nav>
+  </div>
+</footer>
+<script>
+</script>
+</body>
+</html>
