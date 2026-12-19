@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://ngraph.jp/blog/20261219-claude-kotowari-200ok</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ngraph.jp/blog/20261218-mistral-5-nano-gpu-ichimai</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://ngraph.jp/blog/20261217-gemini-titanium-shinsa-koushin</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ngraph.jp/blog/20261216-gemini-decision-2-kakushindo-shikiichi</loc><lastmod>2026-12-16</lastmod></url>
@@ -154,7 +155,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ngraph.jp/en/fde/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ngraph.jp/fde/"/>
   </url>
-  <url><loc>https://ngraph.jp/blog/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://ngraph.jp/blog/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ngraph.jp/blog/20260824-openai-sol-price</loc><lastmod>2026-08-24</lastmod></url>
   <url><loc>https://ngraph.jp/blog/20260824-gyomu-kaizen-joseikin</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ngraph.jp/blog/20260822-deepseek-gazou-token</loc><lastmod>2026-08-22</lastmod></url>
