@@ -19,6 +19,7 @@
 
 ## ブログ（AI導入の実践知）
 
+- [AIの攻撃役が本物のサイトへ送った4,707回は、おとりを置くと27回になった](https://ngraph.jp/blog/20261220-ai-kogeki-otori-chicane)
 - [Claudeは仕事を断ってもエラーを返さず、「200 OK」のまま答えを空にする](https://ngraph.jp/blog/20261219-claude-kotowari-200ok)
 - [Mistral 5 Nanoの重みは無料だが、1枚で足りるというGPUは借りて1時間3.79ドルだった](https://ngraph.jp/blog/20261218-mistral-5-nano-gpu-ichimai)
 - [48時間で100件超のゼロデイ発見に使われたGemini Titaniumは、審査に通った組織にしか渡されない](https://ngraph.jp/blog/20261217-gemini-titanium-shinsa-koushin)

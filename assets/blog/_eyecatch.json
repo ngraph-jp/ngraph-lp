@@ -784,6 +784,13 @@
   "sub": "断りは、エラーでなく成功の番号で届く",
   "title": "Claudeは、断っても200 OK"
  },
+ "20261220-ai-kogeki-otori-chicane": {
+  "article_h1": "AIの攻撃役が本物のサイトへ送った4,707回は、おとりを置くと27回になった",
+  "fs": 61,
+  "pattern": "c7-terminal",
+  "sub": "chicane ― origin requests",
+  "title": "AIの攻撃役が本物のサイトへ送った4,707回は、おとりを置くと27回になった"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,
