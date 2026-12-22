@@ -19,6 +19,7 @@
 
 ## ブログ（AI導入の実践知）
 
+- [AIのスキル配布サイトskills.shの人気順位は、約9,100件の偽スキルに上位を埋められていた](https://ngraph.jp/blog/20261222-skills-sh-nise-skill-ninki-juni)
 - [富山県庁の生成AI「利用率83.5%」は、職員ではなく所属を数えた割合だった](https://ngraph.jp/blog/20261221-toyama-kencho-ai-riyouritsu-shozoku)
 - [AIの攻撃役が本物のサイトへ送った4,707回は、おとりを置くと27回になった](https://ngraph.jp/blog/20261220-ai-kogeki-otori-chicane)
 - [Claudeは仕事を断ってもエラーを返さず、「200 OK」のまま答えを空にする](https://ngraph.jp/blog/20261219-claude-kotowari-200ok)

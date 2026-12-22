@@ -798,6 +798,14 @@
   "sub": "職員ではなく所属を数えた割合だった",
   "title": "富山県庁の生成AI利用率は"
  },
+ "20261222-skills-sh-nise-skill-ninki-juni": {
+  "article_h1": "AIのスキル配布サイトskills.shの人気順位は、約9,100件の偽スキルに上位を埋められていた",
+  "fs": 42,
+  "pattern": "c7-chara",
+  "sub": "約9,100件・3社の監査も止められなかった",
+  "title": "skills.shの人気順位は、偽スキルで埋まっていた",
+  "scene": "o05_security_shield"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,
