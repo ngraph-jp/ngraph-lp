@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+<title>AIの承認依頼が多すぎると、人は中身を読まずに許可を押す | NGraphブログ</title>
+<meta name="description" content="AIや道具が何度も許可を求めてくると、何を許すのか分からないまま押す形に近づきます。承認をやり直せないものに絞る設計の5つの原則と、4段階の実践パスをまとめました。">
+<meta property="og:title" content="AIの承認依頼が多すぎると、人は中身を読まずに許可を押す | NGraphブログ">
+<meta property="og:description" content="AIや道具が何度も許可を求めてくると、何を許すのか分からないまま押す形に近づきます。承認をやり直せないものに絞る設計の5つの原則と、4段階の実践パスをまとめました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ngraph.jp/blog/k-approval-flood">
+<meta property="og:site_name" content="株式会社NGraph">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ngraph.jp/assets/blog/k-approval-flood.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ngraph.jp/blog/k-approval-flood">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ngraph-zen.css?v=26">
+<style>.a-faq details{border:1px solid var(--border);border-radius:3px;background:var(--bg-card);margin-bottom:10px;padding:0 18px}.a-faq summary{font-family:var(--serif);font-size:.92rem;font-weight:700;line-height:1.7;padding:14px 0;cursor:pointer;list-style:none;position:relative;padding-right:26px}.a-faq summary::after{content:"＋";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--accent)}.a-faq details[open] summary::after{content:"−"}.a-faq details p{font-size:.86rem;color:var(--text-2);line-height:2;padding:0 0 16px}.a-note{background:rgba(166,58,36,.05);border-left:2.5px solid var(--accent);padding:16px 20px;border-radius:0 3px 3px 0;font-size:.88rem;color:var(--text-2);line-height:2.1;margin:26px 0}.a-note strong{color:var(--text)}.a-table-wrap{overflow-x:auto;margin:18px 0}.a-table{width:100%;border-collapse:collapse;font-size:.84rem}.a-table th,.a-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;line-height:1.8;color:var(--text-2)}.a-table th{background:rgba(166,58,36,.05);color:var(--text);font-weight:700;white-space:nowrap}.a-eyecatch{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;margin:24px 0 8px}.a-fig-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:22px 18px 14px;margin:26px 0;overflow-x:auto}.a-fig-title{font-family:var(--serif);font-size:.95rem;font-weight:700;text-align:center;margin-bottom:10px;color:var(--text)}.a-fig-cap{font-size:.8rem;color:var(--text-3);line-height:1.95;margin-top:10px}.a-src{border-top:1px solid var(--border);margin-top:34px;padding-top:16px;font-size:.78rem;color:var(--text-3);line-height:2}.a-src a{color:var(--text-3);text-decoration:underline}.a-toc{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:16px 20px;margin:20px 0;font-size:.86rem;color:var(--text-2);line-height:2}.a-toc strong{color:var(--text)}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AIの承認依頼が多すぎると、人は中身を読まずに許可を押す",
+  "image": "https://ngraph.jp/assets/blog/k-approval-flood.jpg",
+  "description": "AIや道具が何度も許可を求めてくると、何を許すのか分からないまま押す形に近づきます。承認をやり直せないものに絞る設計の5つの原則と、4段階の実践パスをまとめました。",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "ja",
+  "mainEntityOfPage": "https://ngraph.jp/blog/k-approval-flood",
+  "author": { "@type": "Person", "name": "髙橋 真吾", "jobTitle": "代表取締役", "url": "https://ngraph.jp/company#team", "worksFor": { "@type": "Organization", "name": "株式会社NGraph", "url": "https://ngraph.jp/" } },
+  "publisher": { "@type": "Organization", "name": "株式会社NGraph", "logo": { "@type": "ImageObject", "url": "https://ngraph.jp/assets/ngraph-logo-circle.png" } }
+}
+</script>
+</head>
+<body>
+
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="header scrolled">
+  <div class="header-inner">
+    <a href="/" class="brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span><small class="brand-kana">エヌグラフ</small></a>
+    <button class="nav-toggle" aria-label="メニュー" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="/fde/">AI現場実装</a>
+      <a href="/drill/">セキュリティ</a>
+      <a href="/blog/" aria-current="page">ブログ</a>
+      <a href="/company">会社概要</a>
+      <a href="/entry" class="nav-cta">お問い合わせ</a>
+      <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/">EN</a></span>
+    </nav>
+  </div>
+</header>
+<script data-chrome="navjs">(function(){var h=document.querySelector(".header"),t=document.getElementById("navToggle"),n=document.getElementById("nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})}if(h&&!h.classList.contains("scrolled")){var f=function(){h.classList.toggle("scrolled",window.scrollY>20)};window.addEventListener("scroll",f,{passive:true});f()}})();</script>
+
+<article class="article-wrap">
+  <div class="a-label">N-KNOWLEDGE</div>
+  <h1>AIの承認依頼が多すぎると、人は中身を読まずに許可を押す</h1>
+  <span class="a-date">2026.12.23 ナレッジ ｜ 株式会社NGraph</span>
+  <img class="a-eyecatch" src="/assets/blog/k-approval-flood.jpg" alt="AIの承認依頼が多すぎると、人は中身を読まずに許可を押す">
+<p>AIが「実行してよいですか」と何度も聞いてくるときの話です。AIに作業を任せ始めた会社の、導入担当の方と経営者の方に向けて書いた記事です。承認とは、AIや道具が「これを実行してよいか」と人に許可を求めることです。承認が増えると、何を許すのか分からないまま、許可を押す形に近づきます。私たちも、承認が続くときに当たりました。そこで、承認を人が判断できるものに絞る設計をまとめました。</p>
+<div class="a-toc"><strong>この記事でわかること</strong><br>
+・承認の依頼が増えると、承認の意味がどう変わるのか<br>
+・設計「承認は、人が判断できるものだけに絞る」の5つの原則<br>
+・承認にするものと、報告で足りるものを2つの軸で分ける方法<br>
+・AIへの頼み方の1文と、その1文で減らせない承認の扱い<br>
+・明日から始める4段階の実践パス</div>
+
+<h2>承認の依頼が増えると、何を許したのか分からなくなる</h2>
+<p>AIに作業を任せると、確認や承認の依頼が増えます。ファイルを書き換える。外に送る。設定を変える。AIや道具は、動く前に人へ許可を求めることがあります。作業が増えれば、回数も増えます。</p>
+<p>最初の数回は、画面を読んで判断できます。ところが回数が増えると、読む時間が足りなくなることがあります。何を許すのかを言えないまま、先へ進めるために押す。そんな形になります。</p>
+<p>押した記録は、「承認済み」として残ります。ただし、中身を確かめた証拠にはなりません。確かめたかどうかは、記録からは分からないからです。</p>
+<p>題名の「中身を読まずに許可を押す」は、そうなりかねない状態を指しています。ここに書くのは、私たちの社内で起きたことと、そこから作った設計です。どの会社でも起きる、と言い切るものではありません。</p>
+
+<h2>設計「承認は、人が判断できるものだけに絞る」の全体像</h2>
+<p>承認を減らすと安全が下がる、と考える方もいます。そこで、数を減らす前に、承認を置く場所を決めます。決めるときは、次の2つを見ます。</p>
+<ol>
+<li>やり直せるか。間違えたとき、元に戻せるかどうか</li>
+<li>人が中身を見て判断できるか。画面を見て、何を許すのかを自分の言葉で言えるかどうか</li>
+</ol>
+<p>この2つで分けると、操作は4つに分かれる、ということです。次の図に、全体を描きました。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">承認を求めるのは、やり直せないものだけ</p>
+<svg viewBox="0 0 1200 630" width="100%" style="min-width:640px" role="img" aria-label="承認を求めるのは、やり直せないものだけ"><text x="600.0" y="44" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#5c544a" font-weight="500" text-anchor="middle">やり直せるかと、人が中身を見て判断できるかで分ける</text><rect x="300" y="76" width="620" height="398" fill="none" stroke="#8a8172" stroke-width="1"/><rect x="300" y="76" width="310.0" height="199.0" fill="rgba(92,84,74,.05)"/><text x="455.0" y="182.64" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">作り替えてから承認</text><rect x="610.0" y="76" width="310.0" height="199.0" fill="rgba(166,58,36,.08)"/><text x="765.0" y="182.64" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#a63a24" font-weight="700" text-anchor="middle">承認を求める</text><rect x="300" y="275.0" width="310.0" height="199.0" fill="rgba(92,84,74,.05)"/><text x="455.0" y="381.64" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">まとめて報告</text><rect x="610.0" y="275.0" width="310.0" height="199.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="381.64" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">終わったら報告</text><line x1="610.0" y1="76" x2="610.0" y2="474" stroke="#2b2620" stroke-width="1.4"/><line x1="300" y1="275.0" x2="920" y2="275.0" stroke="#2b2620" stroke-width="1.4"/><text x="610.0" y="512" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="middle">人が中身を見て判断できるか（左：できない　右：できる）</text><text x="278" y="275.0" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="end">やり直し 上：不可／下：可</text><text x="600.0" y="572.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">承認は、人が判断できるものだけに絞る</text><text x="8" y="614" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：NGraph作成（設計の整理）</text></svg>
+</div>
+<p class="a-fig-cap">右の列は、人が中身を見て判断できるもの。左の列は、量が多い、細かいなどで判断できないものです。上の段は、やり直せないもの。下の段は、やり直せるものです。この分け方は、私たちが決めた設計の提案です。調査で確かめた分類ではありません。</p>
+<p>右上の「やり直せない×判断できる」が、承認を求める枠です。右下と左下の「やり直せる」枠は、承認にしません。右下は終わったら報告し、左下はまとめて報告します。左上は少し違います。やり直せないのに、人が判断できる形になっていません。そのまま承認を求めても、中身は読めないのです。件数、一覧、変わる所の形に作り替えてから、承認を求めます。</p>
+<p>設計は、5つの原則に分けています。</p>
+<ul>
+<li>承認は、人が中身を見て判断したときに、守りになる。まず数える</li>
+<li>承認を求めるのは、やり直せないものだけ。公開、社外への送信、削除、お金、残り続ける設定</li>
+<li>それ以外は、始める前に一行書き、終わったら報告する</li>
+<li>同じ種類の操作は、1回にまとめる</li>
+<li>承認の依頼に、何を許すことになるのかを一行で書かせる</li>
+</ul>
+
+<h2>原則1：承認は、人が中身を見て判断したときに守りになる</h2>
+<p>承認は、人が確かめる場所を作る仕組みです。確かめる人がいなければ、画面を進めるだけの操作になってしまいます。最初に見るのは、承認の数と、そのうち中身を言えた数です。</p>
+<div class="a-note"><strong>2026年10月19日の出来事</strong>　私たちは、社内の作業を見張る自動検査の仕組みを、AIのコーディング道具に直させていました。道具は、設定の置き場にあるファイルを編集するたびに、承認を求めました。さらに、直した後の試験が小さな処理を大量に起動し、そのたびに承認が出て、連発しました。作業を見ていた私たちの代表は、次のように言いました。「何を許可してるか分からないほど承認を求めてくるのは意味がない」。続けて「あと何回続くんだよ」。そして「正しく動いてるときはいいが、それは偶然であって意図してうまく行ってるわけじゃない。人間の認知を超えてる確認は無意味。むしろ危険」と言いました。</div>
+<p>代表の最後の言葉が、この設計のはじまりです。承認が通って作業が進んでも、人が判断した結果とは限りません。たまたま正しく動いただけかもしれず、そのときの承認は守りになっていません。</p>
+<p>読者の方は、次の2つを数えてみてください。1つの作業の中で、承認が何回出たか。そのうち、押す前に「何を許すのか」を自分の言葉で言えた回数はいくつか。前者に比べて後者が少なければ、その承認は判断として働いていないかもしれません。</p>
+<p>この日の承認が何回出たかは、記録に残っていません。次からは、数えることから始めます。</p>
+
+<h2>原則2：承認を求めるのは、やり直せないものだけ</h2>
+<p>承認を置く場所は、やり直せないものです。私たちは、次の5つに決めました。</p>
+<div class="a-table-wrap"><table class="a-table">
+<tr><th>承認を求めるもの</th><th>意味</th><th>やり直せない理由</th></tr>
+<tr><td>公開</td><td>ホームページや記事を、社外から見える形にする</td><td>見られたあとは、見られなかった状態に戻せない</td></tr>
+<tr><td>社外への送信</td><td>メールやメッセージを、会社の外へ送る</td><td>送ったものは、相手の手元に残る</td></tr>
+<tr><td>削除</td><td>データやファイルを消す</td><td>消したものが戻せないことがある</td></tr>
+<tr><td>お金</td><td>支払い、購入、契約をする</td><td>支払ったお金は、戻すのに手間がかかる</td></tr>
+<tr><td>残り続ける設定</td><td>一度変えると、あとからずっと効く設定を変える</td><td>変えたことを忘れると、あとで気づけない</td></tr>
+</table></div>
+<p>この5つは、私たちの会社で決めた線です。世の中の正解ではありません。読者の会社では、数が増えても減っても構いません。大事なのは、5つを書き出して、AIにも人にも同じ線を見えるようにすることです。</p>
+<p>この5つ以外は、承認から外れます。数が減ったぶん、残った承認には、人が読む時間を回せます。</p>
+
+<h2>原則3：それ以外は、始める前に一行、終わったら報告する</h2>
+<p>承認から外した操作は、AIが黙ってやるわけではありません。代わりに、2つのことをさせます。</p>
+<ol>
+<li>始める前に、一行書く。これから何をするか、どこを触るか、なぜか</li>
+<li>終わったら、結果を報告する</li>
+</ol>
+<p>始める前の一行には、3つの要素を入れます。何をするのか。どこを触るのか。なぜそれが要るのか。たとえば「記事の表紙を作り直します。触るのは表紙の画像です。文字が枠から出ていたためです」という形です。</p>
+<p>この一行は、許可を求めるものではありません。読めば、AIが何をしようとしているか分かります。おかしければ止められますし、読まなくても作業は進みます。</p>
+<div class="a-note"><strong>同じ日に決めたこと</strong>　私たちは、承認を求めるのを、本人が中身を見て判断できる粒度に限ると決めました。本番公開、対外送信、削除、お金、恒久的な設定です。細かい操作は、始める前に一行で、これからやること、どこを触るか、なぜかを書きます。終わったら結果を報告します。</div>
+<p>報告の形は、先に決めておくのが大事です。「終わりました」の一言では、確かめられません。何を変えたか、どこが変わったかを、件数や一覧で見せてもらいます。</p>
+
+<h2>原則4：同じ種類の操作は、1回にまとめる</h2>
+<p>この日は、小さな処理が大量に起動して、そのたびに承認が出ました。一つ一つは軽い操作でも、続くと人は読めなくなります。</p>
+<p>そこで、同じ種類の操作は1回にまとめます。やり方は2つあります。1つ目は、AIに、まとめて1回で実行する形で作業させることです。2つ目は、まとめられないときに、まとめた一覧を先に見せることです。</p>
+<p>この日に決めたことの1つが、この「同じ種類の操作は1回にまとめる」です。決めたあとに承認が減ったかどうかは、私たちはまだ測っていません。</p>
+<p>ここで、限界も書いておきます。道具そのものが出す確認画面は、AIへの依頼文で減るとは限りません。この日の件も、道具が出す承認がきっかけでした。この部分は、作業のまとめ方で減らします。道具の設定で変えられるかどうかは、その道具の説明書で確かめてください。</p>
+
+<h2>原則5：承認の依頼に、何を許すことになるのかを1行で書かせる</h2>
+<p>承認を求める操作にも、読めない承認があります。画面に「実行してよいですか」とだけ出る形です。何を実行するのか、読む側には分かりません。</p>
+<p>そこで、承認を求めるときに、AIへ1行で書かせます。何を許すことになるのかを書く1行です。たとえば「お客さまに、見積書を添付したメールを送ります」。この1行が書けるなら、人は読んで判断できます。</p>
+<p>書けない承認は、判断できる形に作り替えます。判断できる形とは、件数、一覧、変わる所のどれかです。「ファイルを削除します」ではなく、「削除するのは、この一覧の項目です」。「設定を変えます」ではなく、「この設定の、この値を、AからBに変えます」。</p>
+<p>私たちも、この決めに従います。承認の画面が出る操作の直前には、その承認が何を許すものかを、1行書く。これも、この日に決めた内容です。決めただけで、運用での効果はまだ見ていません。</p>
+
+<h2>明日から始める4段階の実践パス</h2>
+<p>5つの原則は、一度に作らなくて構いません。次の4段階なら、小さく始められます。</p>
+<div class="a-table-wrap"><table class="a-table">
+<tr><th>段階</th><th>時期</th><th>やること</th></tr>
+<tr><td>段階1</td><td>今日</td><td>次の作業で、承認が何回出たかを数える。押す前に、何を許すのかを自分の言葉で言えた回数も数える</td></tr>
+<tr><td>段階2</td><td>今週</td><td>承認にするものを、5つ書いた1枚にまとめて共有する。自社で増減したいものがあれば、この時点で足し引きする</td></tr>
+<tr><td>段階3</td><td>今月</td><td>AIへの依頼文に、下の1文を入れる。報告の形も決める。件数と一覧で見せてもらう</td></tr>
+<tr><td>段階4</td><td>毎回</td><td>承認が続けて出たら、押し続けずに止める。そして、まとめ方を変える</td></tr>
+</table></div>
+<p>段階4は、承認が続けて出たときの動き方です。数が多いこと自体が、見直しの合図です。押し続けずに止めて、まとめ方を見直してください。</p>
+
+<h2>AIへの頼み方の1文</h2>
+<p>段階3で入れる1文です。そのまま写して使えます。</p>
+<div class="a-note">承認を求めるのは、公開、社外への送信、削除、お金、残り続ける設定の5つだけにしてください。それ以外は、始める前に何をするかを1行で書き、終わったら結果を報告してください。承認を求めるときは、何を許すことになるのかを1行で書いてください。</div>
+<p>この1文を入れても、AIがいつも守るとは限りません。出てきた報告は、段階1で数えた承認の回数と見比べて、確かめてください。</p>
+<p>前の章で書いたとおり、道具が出す確認画面は、この1文で変わるとは限りません。そこは、作業のまとめ方で減らします。道具の設定で変えられるかは、その道具の説明書で確かめてください。この記事では、具体的な設定は扱いません。</p>
+
+<h2>よくある失敗</h2>
+<p><strong>①承認を増やせば安全になると考える</strong>　承認が増えると、一つ一つを読む時間が減ります。代表が言った「人間の認知を超えてる確認は無意味」のとおり、判断できない量の確認は守りになりません。増やす前に、数を数えてください。</p>
+<p><strong>②全部を承認なしにする</strong>　承認を減らす話を、5つの承認まで外す話と読んでしまう形です。公開、社外への送信、削除、お金、残り続ける設定は、やり直せません。この5つは、承認に残します。</p>
+<p><strong>③「承認済み」の記録を、確かめた証拠として扱う</strong>　記録に残るのは、押したことです。確かめたことは、記録に残りません。確かめた証拠が要るときは、何を許すのかを1行で書いた記録と、結果の一覧を、セットで残します。</p>
+
+<h2>まとめ</h2>
+<ul>
+<li>AIや道具が承認を何度も求めると、何を許すのか分からないまま押す形に近づく。押した記録だけが「承認済み」として残る</li>
+<li>設計は「承認は、人が判断できるものだけに絞る」。分け方は、やり直せるかと、人が中身を見て判断できるかの2軸</li>
+<li>承認は、人が中身を見て判断したときに守りになる。承認の回数と、中身を言えた回数を数える</li>
+<li>承認を求めるのは、公開、社外への送信、削除、お金、残り続ける設定の5つ</li>
+<li>それ以外は、始める前に1行、終わったら報告する</li>
+<li>同じ種類の操作は、1回にまとめる</li>
+<li>承認の依頼に、何を許すことになるのかを1行で書かせる。書けなければ、件数、一覧、変わる所の形に作り替える</li>
+<li>実践は4段階。今日は数え、今週は5つを共有し、今月は依頼文と報告の形を決め、毎回、続けて出たら止める</li>
+</ul>
+
+
+<div class="a-cta">
+  <p style="font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--text)">AIに任せる作業の中で、人に承認を求めるときと、報告で足りるときを分け、承認が判断として働く形にするところまで含めて、AIを業務に組み込む設計を、現場に入って構築します。</p>
+  <p><strong>NGraphでは、AI現場実装（FDE）を承っております。ご依頼は随時募集しています。</strong></p>
+  <a href="/entry" class="btn btn-ghost">お問い合わせ</a>
+  <p style="margin-top:14px;font-size:.78rem">お気軽にDMください。XのDMでも受け付けています：<a href="https://x.com/japan19840824" target="_blank" rel="noopener" style="color:var(--accent);border-bottom:1px solid var(--accent)">@japan19840824</a></p>
+  <p style="margin-top:10px;font-size:.82rem">くわしくは<a href="/fde/" style="color:var(--accent);border-bottom:1px solid var(--accent)">AI現場実装（FDE）</a>のページへ。あわせて読みたい記事：<a href="/blog/k-default-not-ask" style="color:var(--accent);border-bottom:1px solid var(--accent)">AIに確認の質問を作らせると、聞かなくていいことまで聞いてしまう</a>／<a href="/blog/k-task-done" style="color:var(--accent);border-bottom:1px solid var(--accent)">AIの「できました」は、終わったという意味ではない——任せた仕事の完了を、人の側で決める設計</a></p>
+</div>
+
+<div class="a-src">補足：<br>
+・ここに書いた出来事は、自社の社内記録によるもので、他社の状況を示すものではありません<br>
+・2026年10月19日の承認の回数は、記録に残っていません<br>
+・この記事の形は決めた内容を書いたもので、決めたあとに承認や事故が減ったかどうかは測っていません<br>
+・図の分け方は、設計の提案です。調査で確かめた分類ではありません</div>
+
+
+
+  <a href="/blog/" class="a-back">← ブログ一覧に戻る</a>
+</article>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
+      <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
+      <a href="/entry" class="footer-cta">お問い合わせ →</a>
+    </div>
+    <nav class="footer-nav" aria-label="サイトマップ">
+      <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>
+      <div><h4>プロダクト</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="/company#tech">構造化技術</a></div>
+      <div><h4>記事・無料ツール</h4><a href="/blog/">ブログ</a><a href="/cases/">企業分析（アルケー）</a><a href="/film-kit/">AI動画キット（FilmKit）</a></div>
+      <div><h4>会社</h4><a href="/company">会社概要</a><a href="/recruit">採用</a><a href="/entry">お問い合わせ</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="規約"><a href="/privacy">プライバシーポリシー</a><a href="/legal">特定商取引法に基づく表記</a><a href="/en/">English</a></nav>
+  </div>
+</footer>
+<script>
+</script>
+</body>
+</html>
