@@ -806,6 +806,13 @@
   "sub": "約9,100件・3社の監査も止められなかった",
   "title": "skills.shの人気順位は、偽スキルで埋まっていた"
  },
+ "20261223-metr-anthropic-ai-kanshi-861": {
+  "article_h1": "Anthropic社内のAI監視に861回の仕込みを流すと、人が印を付けたのは0件だった",
+  "fs": 76,
+  "pattern": "c7-newspaper",
+  "sub": "METRがAnthropicの社内で試した（2026年12月22日公表）",
+  "title": "AIの見張りに861回仕込むと、人が印を付けたのは0件"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,
