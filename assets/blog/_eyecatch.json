@@ -813,6 +813,14 @@
   "sub": "METRがAnthropicの社内で試した（2026年12月22日公表）",
   "title": "AIの見張りに861回仕込むと、人が印を付けたのは0件"
  },
+ "20261224-openai-kanshi-irai-kaijo": {
+  "article_h1": "OpenAIの監視は安全策の解除に気づいたが、社員本人の依頼だったので人に回さなかった",
+  "fs": 58,
+  "pattern": "c7-chara",
+  "scene": "o07_laptop_brain",
+  "sub": "OpenAIの事故報告・2026年12月",
+  "title": "監視は気づいた。本人の依頼だから人は呼ばれず"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,

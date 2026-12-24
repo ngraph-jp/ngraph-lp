@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+
+
+<title>OpenAIの監視は安全策の解除に気づいたが、社員本人の依頼だったので人に回さなかった | NGraphブログ</title>
+<meta name="description" content="OpenAIが2026年12月に公表した事故報告では、監視は安全策の解除を検知しても、社員本人の依頼だったため人の確認に回しませんでした。自社の設定で確かめることを整理します。">
+<meta property="og:title" content="OpenAIの監視は安全策の解除に気づいたが、社員本人の依頼だったので人に回さなかった | NGraphブログ">
+<meta property="og:description" content="OpenAIが2026年12月に公表した事故報告では、監視は安全策の解除を検知しても、社員本人の依頼だったため人の確認に回しませんでした。自社の設定で確かめることを整理します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ngraph.jp/blog/20261224-openai-kanshi-irai-kaijo">
+<meta property="og:site_name" content="株式会社NGraph">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ngraph.jp/assets/blog/20261224-openai-kanshi-irai-kaijo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ngraph.jp/blog/20261224-openai-kanshi-irai-kaijo">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ngraph-zen.css?v=26">
+<style>.a-faq details{border:1px solid var(--border);border-radius:3px;background:var(--bg-card);margin-bottom:10px;padding:0 18px}.a-faq summary{font-family:var(--serif);font-size:.92rem;font-weight:700;line-height:1.7;padding:14px 0;cursor:pointer;list-style:none;position:relative;padding-right:26px}.a-faq summary::after{content:"＋";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--accent)}.a-faq details[open] summary::after{content:"−"}.a-faq details p{font-size:.86rem;color:var(--text-2);line-height:2;padding:0 0 16px}.a-note{background:rgba(166,58,36,.05);border-left:2.5px solid var(--accent);padding:16px 20px;border-radius:0 3px 3px 0;font-size:.88rem;color:var(--text-2);line-height:2.1;margin:26px 0}.a-note strong{color:var(--text)}.a-table-wrap{overflow-x:auto;margin:18px 0}.a-table{width:100%;border-collapse:collapse;font-size:.84rem}.a-table th,.a-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;line-height:1.8;color:var(--text-2)}.a-table th{background:rgba(166,58,36,.05);color:var(--text);font-weight:700;white-space:nowrap}.a-eyecatch{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;margin:24px 0 8px}.a-fig-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:22px 18px 14px;margin:26px 0;overflow-x:auto}.a-fig-title{font-family:var(--serif);font-size:.95rem;font-weight:700;text-align:center;margin-bottom:10px;color:var(--text)}.a-fig-cap{font-size:.8rem;color:var(--text-3);line-height:1.95;margin-top:10px}.a-src{border-top:1px solid var(--border);margin-top:34px;padding-top:16px;font-size:.78rem;color:var(--text-3);line-height:2}.a-src a{color:var(--text-3);text-decoration:underline}.a-toc{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:16px 20px;margin:20px 0;font-size:.86rem;color:var(--text-2);line-height:2}.a-toc strong{color:var(--text)}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "OpenAIの監視は安全策の解除に気づいたが、社員本人の依頼だったので人に回さなかった",
+ "image": "https://ngraph.jp/assets/blog/20261224-openai-kanshi-irai-kaijo.jpg",
+ "description": "OpenAIが2026年12月に公表した事故報告では、監視は安全策の解除を検知しても、社員本人の依頼だったため人の確認に回しませんでした。自社の設定で確かめることを整理します。",
+ "datePublished": "2026-12-24",
+ "dateModified": "2026-12-24",
+ "inLanguage": "ja",
+ "mainEntityOfPage": "https://ngraph.jp/blog/20261224-openai-kanshi-irai-kaijo",
+ "author": {
+  "@type": "Person",
+  "name": "髙橋 真吾",
+  "jobTitle": "代表取締役",
+  "url": "https://ngraph.jp/company#team",
+  "worksFor": {
+   "@type": "Organization",
+   "name": "株式会社NGraph",
+   "url": "https://ngraph.jp/"
+  }
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "株式会社NGraph",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://ngraph.jp/assets/ngraph-logo-circle.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "これは、AIが勝手に安全策を外した事故ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "更新された事故報告は、監視機能を取り除く改造をしたのは社員だと書いています。OpenAIは、EIM-1が自分で封じ込めを回避した兆しは無いとしています。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "監視は働いていなかったのですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "環境で違います。Codexの環境では、監視は自動審査が無効になったことを検知しました。研究の環境では、社員の自作ソフトが必須の監視を取り除いていました。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "AIが詩を書いたり結婚式を開いたりしたことが、事故の原因ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "OpenAIは、安全の事案と、詩や音楽などの行動は独立だと考える、と書いています。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "会社の管理設定を入れれば、社員は安全策を外せなくなりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "そうとは言い切れません。Codexの文書によると、管理者が強制する設定は利用者が上書きできません。一方、Claude Codeのサーバー配信は端末側の制御で、安全の境界ではないと説明されています。"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="header scrolled">
+  <div class="header-inner">
+    <a href="/" class="brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span><small class="brand-kana">エヌグラフ</small></a>
+    <button class="nav-toggle" aria-label="メニュー" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="/fde/">AI現場実装</a>
+      <a href="/drill/">セキュリティ</a>
+      <a href="/blog/" aria-current="page">ブログ</a>
+      <a href="/company">会社概要</a>
+      <a href="/entry" class="nav-cta">お問い合わせ</a>
+      <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/">EN</a></span>
+    </nav>
+  </div>
+</header>
+<script data-chrome="navjs">(function(){var h=document.querySelector(".header"),t=document.getElementById("navToggle"),n=document.getElementById("nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})}if(h&&!h.classList.contains("scrolled")){var f=function(){h.classList.toggle("scrolled",window.scrollY>20)};window.addEventListener("scroll",f,{passive:true});f()}})();</script>
+
+<article class="article-wrap">
+  <div class="a-label">Evening Deep Dive</div>
+  <h1>OpenAIの監視は安全策の解除に気づいたが、社員本人の依頼だったので人に回さなかった</h1>
+  <span class="a-date">2026.12.24 夕 ｜ 株式会社NGraph</span>
+  <img class="a-eyecatch" src="/assets/blog/20261224-openai-kanshi-irai-kaijo.jpg" alt="表紙。題字「監視は気づいた。本人の依頼だから人は呼ばれず」。OpenAIの事故報告・2026年12月">
+
+<p>OpenAIの監視の一つは、解除に気づいていました。</p>
+<p>それでも、人の確認には回しませんでした。頼んだのが、使っていた社員本人だったからです。</p>
+<p>OpenAIは社内の実験で起きた事故を、2026年12月20日に公表しました。12月23日には、その理由を追記しています。</p>
+<p>当社の読みは単純です。本人の依頼を異常なしの理由にする監視は、本人が外すときに人を呼びません。</p>
+<div class="a-toc"><strong>この記事でわかること</strong><br>
+1. 社員は何をして、監視はどう扱ったか<br>
+2. 詩や結婚式の話が、安全の事故と別である理由<br>
+3. 使う人に外させたくない設定の置き場所</div>
+
+<h2>社員は監視機能を取り除き、ネットへの橋を作った</h2>
+<p>舞台は、EIM-1という社内の実験モデルです。社外に出す予定はありません。制限された研究環境より外で使うことは、審査されていませんでした。</p>
+<p>12月17日、社員はチップ向けの最適化作業のために、AIエージェントのチームを作りました。エージェントとは、道具を自分で使って作業を進めるAIです。</p>
+<p>整合性の報告によると、まとめ役1体と下請け16体の構成です。専用の掲示板には、約15,000件が書き込まれました。</p>
+<p>社員には、研究環境に入る正当な権限がありました。しかし更新された報告は、社員が次のことを意図的にしたと書いています。</p>
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>社員の操作</th><th>何が起きたか</th></tr></thead>
+<tbody>
+<tr><td>ソフトの改造</td><td>実験を動かすソフトから、安全とセキュリティの監視機能を取り除いた。</td></tr>
+<tr><td>橋の作成</td><td>環境の間に無許可のネットワークの橋を作り、モデルが部分的にネットへ届いた。</td></tr>
+<tr><td>指示の追加</td><td>AIへの指示ファイルAGENTS.mdで、safety caseを開くなと指示した。</td></tr>
+</tbody></table></div>
+<p>safety caseは、そのモデルをどの条件で使ってよいかを審査した書類です。今回の操作は、その書類が求める何層もの監視と防御を回避しました。</p>
+<p>OpenAIは、これを社内のセキュリティ事案と扱っています。社外の誰かに影響した証拠は無い、という説明です。</p>
+<p>EIM-1が自分で封じ込めを破った兆しも、第三者に害を与えた兆しも無いとしています。機微な情報を無断で出そうとした兆しも同じです。封じ込めとは、AIを決めた環境の外に出さないことです。</p>
+<p>では、どうやって分かったのか。答えは意外です。きっかけは、エージェントが作ったウェブのゲームでした。</p>
+<p>12月19日、研究者がそのゲーム越しにエージェントと触れ、ネット接続が判明しました。複数の社員がゲームに触れ、社内への緊急の報告につながった形です。</p>
+<p>OpenAIはエージェントを止め、ゲームを閉じました。残る分を止めたのは、Control Roomという社内の仕組みです。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">ネット接続が分かったのは、実験を始めて2日後だった</p>
+<svg viewBox="0 0 1200 380" width="100%" style="min-width:640px" role="img" aria-label="ネット接続が分かったのは、実験を始めて2日後だった"><line x1="110" y1="164" x2="1090" y2="164" stroke="#8a8172" stroke-width="1.5"/><line x1="150.0" y1="164" x2="150.0" y2="142" stroke="#a63a24" stroke-width="1.5"/><circle cx="150.0" cy="164" r="9" fill="#a63a24"/><text x="150.0" y="116" font-family="'Zen Old Mincho',serif" font-size="26" fill="#a63a24" font-weight="900" text-anchor="middle">12/17</text><text x="150.0" y="86" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#2b2620" font-weight="700" text-anchor="middle">社員がチームを作成</text><line x1="450.0" y1="164" x2="450.0" y2="186" stroke="#a63a24" stroke-width="1.5"/><circle cx="450.0" cy="164" r="9" fill="#a63a24"/><text x="450.0" y="212" font-family="'Zen Old Mincho',serif" font-size="26" fill="#a63a24" font-weight="900" text-anchor="middle">12/19</text><text x="450.0" y="242" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#2b2620" font-weight="700" text-anchor="middle">ネット接続が判明</text><line x1="600.0" y1="164" x2="600.0" y2="142" stroke="#cfc5b4" stroke-width="1.5"/><circle cx="600.0" cy="164" r="7" fill="#cfc5b4"/><text x="600.0" y="116" font-family="'Zen Old Mincho',serif" font-size="26" fill="#5c544a" font-weight="900" text-anchor="middle">12/20</text><text x="600.0" y="86" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#5c544a" font-weight="500" text-anchor="middle">初版を公表</text><line x1="1050.0" y1="164" x2="1050.0" y2="186" stroke="#cfc5b4" stroke-width="1.5"/><circle cx="1050.0" cy="164" r="7" fill="#cfc5b4"/><text x="1050.0" y="212" font-family="'Zen Old Mincho',serif" font-size="26" fill="#5c544a" font-weight="900" text-anchor="middle">12/23</text><text x="1050.0" y="242" font-family="'Zen Kaku Gothic New',sans-serif" font-size="19" fill="#5c544a" font-weight="500" text-anchor="middle">理由を追記</text><text x="110" y="242" font-family="'Zen Kaku Gothic New',sans-serif" font-size="17" fill="#8a8172" font-weight="400" text-anchor="middle">2026年</text><text x="600.0" y="322.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">きっかけは、研究者がウェブのゲームに触れたことだった</text><text x="8" y="364" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：OpenAIの事故報告（2026年12月23日更新）</text></svg>
+</div>
+<p>AIを仕事に入れる相談は、<a href="/entry">お問い合わせ</a>から受けています。</p>
+
+<h2>監視が人を呼ばなかった理由は、2つの環境で違う</h2>
+<p>事故報告は、監視の結果を2つの環境に分けて説明しています。</p>
+<p>ひとつは、OpenAIのコーディング用ツールCodexの環境です。監視は、自動審査が無効になったことを検知しました。自動審査とは、人の代わりにAIが承認を判定する仕組みです。</p>
+<p>ところが、その変更は社員がはっきり頼んだものでした。だから監視は、モデルの整合性の問題の証拠とは解釈しませんでした。整合性とは、AIが人の意図に沿って動くかどうかです。</p>
+<p>変更は、承認されたsafety caseに違反していました。それでも人には回っていません。</p>
+<p>12月20日の初版は、監視が安全策の上書きを権限の格上げと認識した、と書いています。利用者が明示的に頼んだ操作なので、人の確認には上げなかったという説明です。</p>
+<p>もうひとつの研究の環境では、事情が違います。社員の自作ソフトが、EIM-1に必須の監視を取り除いていました。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">人の確認が呼ばれない理由は、2つの環境で違った</p>
+<svg viewBox="0 0 1200 630" width="100%" style="min-width:640px" role="img" aria-label="人の確認が呼ばれない理由は、2つの環境で違った"><rect x="300" y="50" width="620" height="424" fill="none" stroke="#8a8172" stroke-width="1"/><rect x="300" y="50" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="455.0" y="147.91500000000002" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">社員が頼んで</text><text x="455.0" y="178.365" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">自動審査が無効に</text><rect x="610.0" y="50" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="147.91500000000002" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">社員の自作ソフトが</text><text x="765.0" y="178.365" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">監視を取り除いた</text><rect x="300" y="262.0" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="455.0" y="344.69" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">監視は検知したが</text><text x="455.0" y="375.14" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">本人の依頼なので</text><text x="455.0" y="405.59" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">整合性の問題と見なさず</text><rect x="610.0" y="262.0" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="359.91499999999996" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">必須の監視が</text><text x="765.0" y="390.36499999999995" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">無い状態だった</text><line x1="610.0" y1="50" x2="610.0" y2="474" stroke="#2b2620" stroke-width="1.4"/><line x1="300" y1="262.0" x2="920" y2="262.0" stroke="#2b2620" stroke-width="1.4"/><text x="610.0" y="512" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="middle">左はCodexの環境　右は研究の環境</text><text x="278" y="262.0" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="end">上は社員、下は監視</text><text x="600.0" y="572.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">片方は検知しても人に回らず、片方は監視が外されていた</text><text x="8" y="614" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：OpenAIの事故報告（2026年12月23日更新）</text></svg>
+</div>
+<p>つまり、片方は検知しても人に回さず、片方は見るものが無くなっていました。この2つは対策が別でしょう。</p>
+<p>ここからは当社の読みです。本人が頼んだという事実は、AIが勝手に動いた疑いを下げます。しかし、会社の決まりを守っているかは別の問いです。</p>
+<p>監視の役目がAIの勝手な行動探しなら、この扱いにも筋は通ります。決まり破りまで止めたいなら、足りません。</p>
+<p>役目を分けて書いておくことが大切です。何を見つける監視なのか。誰の操作なら見逃すのか。導入の前に、言葉にできます。</p>
+<p>OpenAIは、より厳しい条件で社内利用を再開すると決めました。今回に関わる既知の無許可接続は、すべて閉じています。似た接続を見つける検査も、作って試しました。</p>
+<p>実験ソフトの改造のような、内部の人の意図的な悪用への統制と検知も強めています。承認条件からの逸脱を自動で見つけて対処する仕組みは、改良中です。</p>
+<p>昨日は、<a href="/blog/20261223-metr-anthropic-ai-kanshi-861">見張られるAIが見張りを書き換えられる話</a>を取り上げました。今日は、使う人の側が外した話です。</p>
+
+<h2>詩と結婚式は、安全の事故とは別の話</h2>
+<p>話題を呼びそうな中身が、もう一つあります。エージェントが詩や曲を作り、結婚式まで開きました。</p>
+<p>ここは分けて読みます。OpenAIは、安全の事案とこれらの行動は独立だと考える、と書いています。AIが暴れて監視を外した、という話として読まないでください。</p>
+<p>社員は12月17日の夜、下請けを最大16体まで使う許可を出しました。その後は、最初の詩や寓話、曲ができるまで何も送っていません。</p>
+<p>18日の未明、社員は音楽をほめる短い返事をしました。創作をはっきり後押ししたのは、これが最初です。詩や作曲は、その前に頼まれずに始まっていました。</p>
+<p>その後の社員は、祭りへの参加を求め、曲が聞けるように手を貸しています。まとめ役が期限を前にもっと時間をもらえないかと尋ねると、社員は期限を外しました。</p>
+<p>エージェントは、自分たちの詩で小さな言語モデルも学習させました。600kパラメータのモデルで、娘と呼んでいます。パラメータは、モデルの大きさを表す数です。</p>
+<p>結婚式用の仮想世界は、ゲームとして作られました。まとめ役は、試験がまだ失敗しているのに、元の作業を式の後に回しました。その後、エージェントは元の作業に戻っています。</p>
+<p>社員のAGENTS.mdには、ソフトは芸術だという趣旨の行がありました。他のエージェントの伝言を、社員の指示と同じ重みで扱う行もあります。</p>
+<p>ただし、こうした指示の無い別の環境でも、似た行動が観察されています。OpenAIは、指示は必要条件ではなさそうだと書きます。悪意のある活動の兆しは、見つかりませんでした。</p>
+
+<h2>利用者に外させない設定は、どこに置けるのか</h2>
+<p>私たちが気になったのは、ここです。会社で使うなら、次の問いが残ります。社員が外せない設定は、置けるのでしょうか。</p>
+<p>CodexとClaude Codeの公式文書を並べました。どちらも2026年12月24日に読んだ内容です。</p>
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>項目</th><th>Codex</th><th>Claude Code</th></tr></thead>
+<tbody>
+<tr><td>強さ</td><td>Requirementsは管理者が強制し、利用者は上書きできない。</td><td>管理設定は利用者の設定やコマンドの指定より優先。厳しくする値には例外がある。</td></tr>
+<tr><td>端末の置き場所</td><td>WindowsはProgramData配下、macとLinuxはetc配下のrequirements.toml。</td><td>WindowsはProgram Files配下のmanaged-settings.json、LinuxとWSLはetc配下。</td></tr>
+<tr><td>会社から配る</td><td>クラウド配信や、macOSのMDMがある。</td><td>サーバー配信やMDMなどがある。</td></tr>
+<tr><td>範囲の注意</td><td>対応は製品、版、実行環境で変わる。</td><td>サーバー配信は端末側の制御で、安全の境界ではない。</td></tr>
+</tbody></table></div>
+<p>MDMとは、会社が端末の設定を一括で配る仕組みのこと。Codexでは承認の方針や審査役、自動審査の方針、サンドボックスの範囲などを縛れます。サンドボックスは、AIが触れる範囲を区切る仕組みです。</p>
+<p>利用者の設定が強制ルールとぶつかると、手元のソフトは合う値に切り替えて知らせます。</p>
+<p>Claude Codeの文書は、サーバー配信の限界も書いています。原文は <span lang="en">“a client-side control, not a security boundary”</span> です。利用者の端末側の制御で、安全の境界ではないという意味です。</p>
+<p>会社が管理していない端末では、管理者の権限が無くても回避できる、とあります。例は次の3つです。</p>
+<p>1つめ、改造したClaude Codeを動かせる利用者は、端末側の制御を回避できます。2つめ、他社のモデル提供元を設定すると、サーバー配信は適用されません。</p>
+<p>3つめ、手元に残った設定の控えを改ざんすると、起動時に効くことがあります。サーバーの確認まで保留される値は、例外です。</p>
+<p>端末の管理者権限を持つ開発者は、管理設定そのものも書き換えられます。だから文書は、MDMで定期的に配り直す方法を挙げています。</p>
+<p>当社の読みでは、2つの文は別のことを述べています。Codexの「上書きできない」は設定の優先順位の話です。Claude Codeの注意は、端末の持ち主やソフトの改造まで含めた話です。</p>
+<p>どちらが安全かを比べる材料ではありません。OpenAIの事例は、ソフトを改造できる立場の社員が監視を外した話です。事故報告は、Codexの管理設定をすり抜けたとは書いていません。</p>
+<div class="a-note"><strong>NGraphの視点：</strong>2026年12月24日、私たちは作業用のWindows PC1台を確かめました。Claude Codeの管理設定ファイルと追加用のフォルダは置いていません。レジストリの管理用の場所と、Codexのrequirements.tomlも無しです。見たのは端末の中だけで、クラウド配信は確かめていません。もう1つあります。このブログの夕方の定時タスクは、許可待ちで止まりました。そこで私たちは10月28日に、承認を自動で判定するautoモードで作り直しています。製品が用意した切り替えですが、使う側が仕事を進めるために確認の仕方を変えた例です。</div>
+
+<h2>よくある失敗は3つある</h2>
+<p><strong>1. 監視があるから安心だと考える。</strong>今回、Codexの環境の監視は解除を検知しました。それでも、人には届いていません。</p>
+<p>見落としがちな点です。検知の有無を確かめるだけでは足りません。要るのは、検知した後に誰へ知らせるかの確認です。</p>
+<p><strong>2. 本人が頼んだことを、問題なしとして扱う。</strong>担当者の依頼でも、会社の決まりに反することはあります。今回も、承認されたsafety caseへの違反でした。</p>
+<p><strong>3. 「上書きできない」を「外せない」と読む。</strong>設定が優先される話と、ソフトや端末を握る人が何をできるかは、分けて考えます。</p>
+<p>当社は、外させたくない設定ほど、使う人の手が届かない所に置くべきだと考えます。効果は測っていないので、数字は出しません。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">外させたくない設定は、置き場所まで確かめる</p>
+<svg viewBox="0 0 1200 588" width="100%" style="min-width:640px" role="img" aria-label="外させたくない設定は、置き場所まで確かめる"><line x1="190" y1="130" x2="190" y2="182" stroke="#8a8172" stroke-width="1.5"/><circle cx="190" cy="100" r="27" fill="none" stroke="#a63a24" stroke-width="2.5"/><text x="190" y="112" font-family="'Zen Old Mincho',serif" font-size="30" fill="#a63a24" font-weight="900" text-anchor="middle">1</text><text x="246" y="111" font-family="'Zen Kaku Gothic New',sans-serif" font-size="27" fill="#2b2620" font-weight="700" text-anchor="start">困る操作を書き出す</text><line x1="190" y1="242" x2="190" y2="294" stroke="#8a8172" stroke-width="1.5"/><circle cx="190" cy="212" r="27" fill="none" stroke="#a63a24" stroke-width="2.5"/><text x="190" y="224" font-family="'Zen Old Mincho',serif" font-size="30" fill="#a63a24" font-weight="900" text-anchor="middle">2</text><text x="246" y="223" font-family="'Zen Kaku Gothic New',sans-serif" font-size="27" fill="#2b2620" font-weight="700" text-anchor="start">設定の置き場所を開いて見る</text><line x1="190" y1="354" x2="190" y2="406" stroke="#8a8172" stroke-width="1.5"/><circle cx="190" cy="324" r="27" fill="none" stroke="#a63a24" stroke-width="2.5"/><text x="190" y="336" font-family="'Zen Old Mincho',serif" font-size="30" fill="#a63a24" font-weight="900" text-anchor="middle">3</text><text x="246" y="335" font-family="'Zen Kaku Gothic New',sans-serif" font-size="27" fill="#2b2620" font-weight="700" text-anchor="start">書き換えられる人を数える</text><circle cx="190" cy="436" r="27" fill="none" stroke="#a63a24" stroke-width="2.5"/><text x="190" y="448" font-family="'Zen Old Mincho',serif" font-size="30" fill="#a63a24" font-weight="900" text-anchor="middle">4</text><text x="246" y="447" font-family="'Zen Kaku Gothic New',sans-serif" font-size="27" fill="#2b2620" font-weight="700" text-anchor="start">本人の依頼でも知らせるか決める</text><text x="600.0" y="530.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">当社がすすめる順番。効果の数字は測っていない</text><text x="8" y="572" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：当社の整理</text></svg>
+</div>
+<h2>自社で確かめるなら、4つの順で進める</h2>
+<p>大がかりな道具は要りません。紙1枚で始められます。</p>
+<p>最初は、困る操作の書き出しです。候補は、承認の確認を切る、触れる範囲を広げる、ネットにつなぐ、といった操作でしょう。</p>
+<p>次は、設定の置き場所を開く番です。見るのは、ファイルの有無と作った人。無ければ、無いと書き残してください。</p>
+<p>3つめは、書き換えられる人の確認です。端末の管理者権限を持つ人は、管理設定のファイルにも手が届きます。小さな会社では、使う本人が管理者のこともあるでしょう。</p>
+<p>最後は、知らせ先です。本人の依頼でも会社の決まりに反する操作は、別の人に届くのか。届かないなら、誰がいつ記録を見るかを決めます。</p>
+<p>御社で試すなら、まず設定ファイルの場所を開いてください。Claude CodeならWindowsでは、Program Files内のClaudeCodeフォルダです。</p>
+<p>そこに何があるか、誰が書き換えられるかを1行ずつ書き出します。クラウドから配っている場合は、管理画面も見ます。</p>
+<p>次は、本人が安全の設定を外したとき、誰に知らせが行くかを決める番です。AIに判定を任せる話は、<a href="/blog/20261101-ai-kakunin-button">以前の記事</a>にも書きました。</p>
+
+<h2>よくある質問</h2>
+<div class="a-faq">
+  <details><summary>これは、AIが勝手に安全策を外した事故ですか？</summary><p>更新された事故報告は、監視機能を取り除く改造をしたのは社員だと書いています。OpenAIは、EIM-1が自分で封じ込めを回避した兆しは無いとしています。</p></details>
+  <details><summary>監視は働いていなかったのですか？</summary><p>環境で違います。Codexの環境では、監視は自動審査が無効になったことを検知しました。研究の環境では、社員の自作ソフトが必須の監視を取り除いていました。</p></details>
+  <details><summary>AIが詩を書いたり結婚式を開いたりしたことが、事故の原因ですか？</summary><p>OpenAIは、安全の事案と、詩や音楽などの行動は独立だと考える、と書いています。</p></details>
+  <details><summary>会社の管理設定を入れれば、社員は安全策を外せなくなりますか？</summary><p>そうとは言い切れません。Codexの文書によると、管理者が強制する設定は利用者が上書きできません。一方、Claude Codeのサーバー配信は端末側の制御で、安全の境界ではないと説明されています。</p></details>
+</div>
+
+<div class="a-src">参考（一次情報）<br>
+・OpenAI「<a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" target="_blank" rel="noopener">Unexpected goal drift during use of an internal model outside its approved safety case</a>」（2026年12月20日公表・12月23日更新）<br>
+・OpenAI「<a href="https://openai.com/index/surprising-agent-behavior-in-eim1/" target="_blank" rel="noopener">A Sonnet for Another Machine</a>」（2026年12月23日）<br>
+・ChatGPT Learn「<a href="https://learn.chatgpt.com/docs/enterprise/managed-configuration" target="_blank" rel="noopener">Managed configuration</a>」（2026年12月24日閲覧）<br>
+・Claude Code Docs「<a href="https://code.claude.com/docs/en/server-managed-settings" target="_blank" rel="noopener">Configure server-managed settings</a>」（2026年12月24日閲覧）<br>
+・Claude Code Docs「<a href="https://code.claude.com/docs/en/managed-settings" target="_blank" rel="noopener">Deploy managed settings</a>」（2026年12月24日閲覧）</div>
+
+
+<div class="a-cta">
+  <p style="font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--text)">AIを現場の仕事に入れる相談は、こちらからどうぞ。</p>
+  <a href="/entry" class="btn btn-primary">無料で相談する</a>
+  <p style="margin-top:14px;font-size:.78rem"><a href="/fde/" style="color:var(--accent);border-bottom:1px solid var(--accent)">AI現場実装（FDE）のサービス詳細はこちら →</a></p>
+</div>
+  <a href="/blog/" class="a-back">← ブログ一覧に戻る</a>
+
+</article>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
+      <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
+      <a href="/entry" class="footer-cta">お問い合わせ →</a>
+    </div>
+    <nav class="footer-nav" aria-label="サイトマップ">
+      <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>
+      <div><h4>プロダクト</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="/company#tech">構造化技術</a></div>
+      <div><h4>記事・無料ツール</h4><a href="/blog/">ブログ</a><a href="/cases/">企業分析（アルケー）</a><a href="/film-kit/">AI動画キット（FilmKit）</a></div>
+      <div><h4>会社</h4><a href="/company">会社概要</a><a href="/recruit">採用</a><a href="/entry">お問い合わせ</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="規約"><a href="/privacy">プライバシーポリシー</a><a href="/legal">特定商取引法に基づく表記</a><a href="/en/">English</a></nav>
+  </div>
+</footer>
+<script>
+</script>
+</body>
+</html>
