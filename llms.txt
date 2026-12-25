@@ -19,6 +19,7 @@
 
 ## ブログ（AI導入の実践知）
 
+- [保存しない契約があっても、Claude Opus 5.6は30日の保存を求めることがある](https://ngraph.jp/blog/20261225-claude-opus-56-hozon-30nichi)
 - [OpenAIの監視は安全策の解除に気づいたが、社員本人の依頼だったので人に回さなかった](https://ngraph.jp/blog/20261224-openai-kanshi-irai-kaijo)
 - [Anthropic社内のAI監視に861回の仕込みを流すと、人が印を付けたのは0件だった](https://ngraph.jp/blog/20261223-metr-anthropic-ai-kanshi-861)
 - [AIのスキル配布サイトskills.shの人気順位は、約9,100件の偽スキルに上位を埋められていた](https://ngraph.jp/blog/20261222-skills-sh-nise-skill-ninki-juni)

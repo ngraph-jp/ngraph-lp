@@ -821,6 +821,13 @@
   "sub": "OpenAIの事故報告・2026年12月",
   "title": "監視は気づいた。本人の依頼だから人は呼ばれず"
  },
+ "20261225-claude-opus-56-hozon-30nichi": {
+  "article_h1": "保存しない契約があっても、Claude Opus 5.6は30日の保存を求めることがある",
+  "fs": 67,
+  "pattern": "c7-document",
+  "sub": "AIのデータ取り扱い",
+  "title": "Opus 5.6は、保存なしでも30日残す場合がある"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,
