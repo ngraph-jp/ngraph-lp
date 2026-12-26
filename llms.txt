@@ -19,6 +19,7 @@
 
 ## ブログ（AI導入の実践知）
 
+- [冷却機の不足を見つけたGoogleの社内AIは、数える前に「どの表が正しいか」を引く](https://ngraph.jp/blog/20261226-google-kyokyumou-ai-imi-keiyaku)
 - [保存しない契約があっても、Claude Opus 5.6は30日の保存を求めることがある](https://ngraph.jp/blog/20261225-claude-opus-56-hozon-30nichi)
 - [OpenAIの監視は安全策の解除に気づいたが、社員本人の依頼だったので人に回さなかった](https://ngraph.jp/blog/20261224-openai-kanshi-irai-kaijo)
 - [Anthropic社内のAI監視に861回の仕込みを流すと、人が印を付けたのは0件だった](https://ngraph.jp/blog/20261223-metr-anthropic-ai-kanshi-861)

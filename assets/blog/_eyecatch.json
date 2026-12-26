@@ -828,6 +828,14 @@
   "sub": "AIのデータ取り扱い",
   "title": "Opus 5.6は、保存なしでも30日残す場合がある"
  },
+ "20261226-google-kyokyumou-ai-imi-keiyaku": {
+  "article_h1": "冷却機の不足を見つけたGoogleの社内AIは、数える前に「どの表が正しいか」を引く",
+  "fs": 52,
+  "pattern": "c7-chara",
+  "sub": "使い始めて数週間で、冷却機の不足を見つけた",
+  "title": "Googleの社内AIは、数える前に正しい表を引く",
+  "scene": "o01_factory_parts"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,

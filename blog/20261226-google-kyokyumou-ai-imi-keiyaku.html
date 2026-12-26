@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+
+
+<title>冷却機の不足を見つけたGoogleの社内AIは、数える前に「どの表が正しいか」を引く | NGraphブログ</title>
+<meta name="description" content="Googleが公開した供給網向けの社内AIは、数える前に言葉ごとの正しい表と条件を引きます。OpenAIの事例と比べて、会社が固定することとAIに任せることを整理しました。">
+<meta property="og:title" content="冷却機の不足を見つけたGoogleの社内AIは、数える前に「どの表が正しいか」を引く | NGraphブログ">
+<meta property="og:description" content="Googleが公開した供給網向けの社内AIは、数える前に言葉ごとの正しい表と条件を引きます。OpenAIの事例と比べて、会社が固定することとAIに任せることを整理しました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ngraph.jp/blog/20261226-google-kyokyumou-ai-imi-keiyaku">
+<meta property="og:site_name" content="株式会社NGraph">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ngraph.jp/assets/blog/20261226-google-kyokyumou-ai-imi-keiyaku.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ngraph.jp/blog/20261226-google-kyokyumou-ai-imi-keiyaku">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ngraph-zen.css?v=26">
+<style>.a-faq details{border:1px solid var(--border);border-radius:3px;background:var(--bg-card);margin-bottom:10px;padding:0 18px}.a-faq summary{font-family:var(--serif);font-size:.92rem;font-weight:700;line-height:1.7;padding:14px 0;cursor:pointer;list-style:none;position:relative;padding-right:26px}.a-faq summary::after{content:"＋";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--accent)}.a-faq details[open] summary::after{content:"−"}.a-faq details p{font-size:.86rem;color:var(--text-2);line-height:2;padding:0 0 16px}.a-note{background:rgba(166,58,36,.05);border-left:2.5px solid var(--accent);padding:16px 20px;border-radius:0 3px 3px 0;font-size:.88rem;color:var(--text-2);line-height:2.1;margin:26px 0}.a-note strong{color:var(--text)}.a-table-wrap{overflow-x:auto;margin:18px 0}.a-table{width:100%;border-collapse:collapse;font-size:.84rem}.a-table th,.a-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;line-height:1.8;color:var(--text-2)}.a-table th{background:rgba(166,58,36,.05);color:var(--text);font-weight:700;white-space:nowrap}.a-eyecatch{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;margin:24px 0 8px}.a-fig-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:22px 18px 14px;margin:26px 0;overflow-x:auto}.a-fig-title{font-family:var(--serif);font-size:.95rem;font-weight:700;text-align:center;margin-bottom:10px;color:var(--text)}.a-fig-cap{font-size:.8rem;color:var(--text-3);line-height:1.95;margin-top:10px}.a-src{border-top:1px solid var(--border);margin-top:34px;padding-top:16px;font-size:.78rem;color:var(--text-3);line-height:2}.a-src a{color:var(--text-3);text-decoration:underline}.a-toc{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:16px 20px;margin:20px 0;font-size:.86rem;color:var(--text-2);line-height:2}.a-toc strong{color:var(--text)}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "冷却機の不足を見つけたGoogleの社内AIは、数える前に「どの表が正しいか」を引く",
+ "image": "https://ngraph.jp/assets/blog/20261226-google-kyokyumou-ai-imi-keiyaku.jpg",
+ "description": "Googleが公開した供給網向けの社内AIは、数える前に言葉ごとの正しい表と条件を引きます。OpenAIの事例と比べて、会社が固定することとAIに任せることを整理しました。",
+ "datePublished": "2026-12-26",
+ "dateModified": "2026-12-26",
+ "inLanguage": "ja",
+ "mainEntityOfPage": "https://ngraph.jp/blog/20261226-google-kyokyumou-ai-imi-keiyaku",
+ "author": {
+  "@type": "Person",
+  "name": "髙橋 真吾",
+  "jobTitle": "代表取締役",
+  "url": "https://ngraph.jp/company#team",
+  "worksFor": {
+   "@type": "Organization",
+   "name": "株式会社NGraph",
+   "url": "https://ngraph.jp/"
+  }
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "株式会社NGraph",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://ngraph.jp/assets/ngraph-logo-circle.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "データベースが無く、Excelだけでも同じ考え方は使えますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "当社の考えでは、使えます。どのファイルのどのシートを見て、何を外し、いつ時点で数えるかは、表がExcelでも決められます。まずは数字を1つに絞って書いてください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "GoogleのADKを使わないと、できませんか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ADKは、AIエージェントを作るためにGoogleが公開している開発キットです。当社の考えでは、言葉ごとの正しい表と条件を書き出す作業は、道具を選ぶ前に始められます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "AIの答えは、どうやって確かめればよいですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "OpenAIは、大事な質問と人が書いた正解の集計を対にして用意し、AIの集計の結果と比べています。小さく始めるなら、答えの分かっている質問を1つ用意してください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Googleの記事に、正答率は出ていますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "この記事には出てきません。作業の速さについては、開発者が表の定義を探す手作業が数週間から数分になった、という書き方です。自社で判断するときは、自社の質問で確かめてください。"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="header scrolled">
+  <div class="header-inner">
+    <a href="/" class="brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span><small class="brand-kana">エヌグラフ</small></a>
+    <button class="nav-toggle" aria-label="メニュー" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="/fde/">AI現場実装</a>
+      <a href="/drill/">セキュリティ</a>
+      <a href="/blog/" aria-current="page">ブログ</a>
+      <a href="/company">会社概要</a>
+      <a href="/entry" class="nav-cta">お問い合わせ</a>
+      <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/">EN</a></span>
+    </nav>
+  </div>
+</header>
+<script data-chrome="navjs">(function(){var h=document.querySelector(".header"),t=document.getElementById("navToggle"),n=document.getElementById("nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})}if(h&&!h.classList.contains("scrolled")){var f=function(){h.classList.toggle("scrolled",window.scrollY>20)};window.addEventListener("scroll",f,{passive:true});f()}})();</script>
+
+<article class="article-wrap">
+  <div class="a-label">Evening Deep Dive</div>
+  <h1>冷却機の不足を見つけたGoogleの社内AIは、数える前に「どの表が正しいか」を引く</h1>
+  <span class="a-date">2026.12.26 夕 ｜ 株式会社NGraph</span>
+  <img class="a-eyecatch" src="/assets/blog/20261226-google-kyokyumou-ai-imi-keiyaku.jpg" alt="表紙。題字「Googleの社内AIは、数える前に正しい表を引く」">
+
+<p>足りているはずの冷却機が、足りていませんでした。</p>
+<p>これは、Googleが2026年12月22日に公開した社内AIの記事に出てくる話です。データセンターの設備をそろえる、供給網の仕事で使うもの。</p>
+<p>会社のデータをAIに聞くとき、先に何を決めればよいでしょうか。私たちの答えは、賢いモデル選びより前に、言葉の数え方を決めることです。</p>
+<p>「この言葉は、どの表を、どんな条件で数えるか」。これを人が決めて、AIに毎回引かせます。</p>
+<p>一方で、調べる道順まで細かく指示すると結果が悪くなる、という報告もありました。大事なのは、固定するものと任せるものの線引きです。</p>
+<div class="a-toc"><strong>この記事でわかること</strong><br>
+1. 冷却機の不足が見つかるまでに、何が起きていたか<br>
+2. AIに数えさせる前に、会社が書いておく項目<br>
+3. 固定することと、AIに任せることの分け方</div>
+
+<h2>納品済みの冷却機が、予備としても数えられていた</h2>
+<p>記事の筆者は、GoogleのTechnical LeadとTechnical Program Managerです。自社の取り組みを、自社の人が紹介した内容になります。</p>
+<p>対象は、冷却機や発電機、変圧器などの設備です。製造にかかる期間は、9〜12か月以上。1回分の設備が欠けると、サーバー室の準備が遅れかねません。</p>
+<p>しかも、データの出どころは100超。十数以上の業務や計画、商務のシステムに散らばっている状態です。</p>
+<p>そこでは、例えばこんな質問が出てきます。次の拠点の準備日までに、冷却機は足りるだけ注文し、確約が取れているか。</p>
+<p>Googleによると、社内で使い始めてから数週間のうちに、複数台の冷却機の不足が見つかりました。誰も気づいていなかった不足でした。</p>
+<p>原因はどこにあったのでしょうか。大口注文の初期の割り当ての後、上流にある計画データの同期が走ります。</p>
+<p>この同期が、拠点へ直送された分の行を、先の見通しの表から黙って落としていました。すると、納品済みの数十台が、次の拠点で使える予備にも数えられてしまいました。二重の計上です。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">納品済みの台が、予備にも数えられていた</p>
+<svg viewBox="0 0 1200 720" width="100%" style="min-width:640px" role="img" aria-label="納品済みの台が、予備にも数えられていた"><line x1="190" y1="130" x2="190" y2="182" stroke="#8a8172" stroke-width="1.5"/><circle cx="190" cy="100" r="27" fill="none" stroke="#a63a24" stroke-width="2.5"/><text x="190" y="112" font-family="'Zen Old Mincho',serif" font-size="30" fill="#a63a24" font-weight="900" text-anchor="middle">1</text><text x="246" y="111" font-family="'Zen Kaku Gothic New',sans-serif" font-size="27" fill="#2b2620" font-weight="700" text-anchor="start">大口注文の初期の割り当てが済む</text><line x1="190" y1="242" x2="190" y2="294" stroke="#8a8172" stroke-width="1.5"/><circle cx="190" cy="212" r="27" fill="none" stroke="#a63a24" stroke-width="2.5"/><text x="190" y="224" font-family="'Zen Old Mincho',serif" font-size="30" fill="#a63a24" font-weight="900" text-anchor="middle">2</text><text x="246" y="223" font-family="'Zen Kaku Gothic New',sans-serif" font-size="27" fill="#2b2620" font-weight="700" text-anchor="start">直送分の行が見通しの表から落ちる</text><line x1="190" y1="354" x2="190" y2="406" stroke="#8a8172" stroke-width="1.5"/><circle cx="190" cy="324" r="27" fill="none" stroke="#a63a24" stroke-width="2.5"/><text x="190" y="336" font-family="'Zen Old Mincho',serif" font-size="30" fill="#a63a24" font-weight="900" text-anchor="middle">3</text><text x="246" y="335" font-family="'Zen Kaku Gothic New',sans-serif" font-size="27" fill="#2b2620" font-weight="700" text-anchor="start">納品済みの台が予備にも数えられる</text><line x1="190" y1="466" x2="190" y2="518" stroke="#8a8172" stroke-width="1.5"/><circle cx="190" cy="436" r="27" fill="none" stroke="#cfc5b4" stroke-width="2.5"/><text x="190" y="448" font-family="'Zen Old Mincho',serif" font-size="30" fill="#cfc5b4" font-weight="900" text-anchor="middle">4</text><text x="246" y="447" font-family="'Zen Kaku Gothic New',sans-serif" font-size="27" fill="#2b2620" font-weight="700" text-anchor="start">AIで記録を突き合わせて不足が分かる</text><circle cx="190" cy="548" r="27" fill="none" stroke="#cfc5b4" stroke-width="2.5"/><text x="190" y="560" font-family="'Zen Old Mincho',serif" font-size="30" fill="#cfc5b4" font-weight="900" text-anchor="middle">5</text><text x="246" y="559" font-family="'Zen Kaku Gothic New',sans-serif" font-size="27" fill="#2b2620" font-weight="700" text-anchor="start">人が確かめて注文書を直す</text><text x="600.0" y="662.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">不足が分かったのは、拠点の準備の何か月も前</text><text x="8" y="704" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：Google Developers Blog（2026年12月22日）</text></svg>
+</div>
+<p>私たちが重く見たのは、誤りが静かに起きた点です。同期は、行を黙って落としました。そのため、残った表を眺めるだけでは気づきにくい、と考えています。</p>
+<p>調べたのは、供給網の管理者と計画担当者です。AIを使い、注文書、仕入先の入荷記録、配送の問題の記録、計画の記録を一度に突き合わせました。</p>
+<p>AIは不足を指摘し、直送された台を1台ずつ並べて、人が確かめられる形にしました。そのおかげで、経営側は注文書を直し、予備を割り当て直せたそうです。</p>
+<p>ここで、AIが自分で注文を直したと読まないでください。このAIは計画を勝手に書き換えない、とGoogleは書いています。</p>
+
+<h2>数える前に引く「意味の取り決め」</h2>
+<p>この仕組みの土台を、Googleは「semantic contracts」と呼んでいます。この記事では「意味の取り決め」と訳しました。中身は、業務の言葉ごとに決めた数え方の約束です。</p>
+<p>登録するのは、正しい表、必ず付ける絞り込み条件、いつ時点のデータか、出どころの優先順位です。版を管理して残し、どの依頼もこの登録を引くところから始まります。</p>
+<p>では「在庫」なら、何を書くのでしょうか。右の列に、当社が考えた例を入れました。</p>
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>項目</th><th>決める中身</th><th>例えば「在庫」なら（当社の例）</th></tr></thead>
+<tbody>
+<tr><td>正しい表</td><td>どの表を数えるか</td><td>倉庫ごとの在庫の表</td></tr>
+<tr><td>必ず付ける条件</td><td>何を外すか、何に絞るか</td><td>廃棄予定の品は外す</td></tr>
+<tr><td>時点</td><td>いつのデータか</td><td>前日の締めの時点</td></tr>
+<tr><td>優先順位</td><td>食い違ったら、どちらを採るか</td><td>棚卸しの記録を先に採る</td></tr>
+</tbody></table></div>
+<p>表の定義を、まとめてAIに渡すのではいけないのでしょうか。何十もの表の定義をそのまま渡すと、問題が起きるとGoogleは書いています。</p>
+<p>ありもしない表のつなぎ方をする。必須の条件を付け忘れる。壊れやすいコードを書く。こうした失敗につながるそうです。</p>
+<p>納品の数え方は、どうでしょうか。仕入先の納品を聞かれたら、4つの経路の表を必ず全部合わせます。</p>
+<p>拠点の数は、計算の側で重複を除いて数える決まりです。AIに表を1つだけ見せたり、文章の中で重複を除かせたりはしません。</p>
+<p>似た悩みは、OpenAIの社内にもありました。2026年1月29日の記事で紹介された、社内専用のデータ分析AIの話です。外には販売していない道具だと書かれています。</p>
+<p>同社のデータ基盤には、社内の利用者が3,500人超います。データの集まりは7万、量は600ペタバイトを超える規模です。</p>
+<p>似た表が多く、違いや使い分けを調べるのに時間がかかる、という社内の声が出ています。ログインしていない利用者を含む表と、含まない表もあるそうです。</p>
+<p>また、正しい表を選んでも、安心はできません。つなぎ方や絞り込み、空欄の扱いを誤ると、結果は黙って間違いになりうる、と同社は書いています。</p>
+<p>規模の小さい会社にも、無縁の話ではありません。例えば、営業と倉庫で「在庫」の数え方が違う会社を考えてみてください。</p>
+<p>予約の入った品を含めるかどうかで、答えは変わります。しかし、質問した人には、どちらで数えたのかが見えません。</p>
+<p>そこで、どちらを採るかは、人が先に決めておくのがおすすめです。</p>
+<p>数字の定義を1枚にそろえる話は、<a href="/blog/20261111-claude-data-nintei-query">認定の印の記事</a>でも取り上げました。AIの入れ方から相談したい場合は、<a href="/fde/">AI現場実装のページ</a>をご覧ください。</p>
+
+<h2>GoogleとOpenAIで、指示の細かさは逆に見える</h2>
+<p>ここまで読むと、手順は細かく決めるほど安全に思えます。ところがOpenAIは、反対に見える教訓を書いています。</p>
+<p>同社では、細かく手順を決めた指示が、結果を悪くしました。質問の形は似ていても、細部は別物です。固い指示が、AIを間違った道へ押しやることが多かったそうです。</p>
+<p>大きな方針だけを渡し、道順はモデルの推論に任せる。そう変えると、より頑丈になり、結果も良くなったと説明しています。</p>
+<p>Googleは、先に必ず登録を引くと固定しました。両社の考えは、ぶつかっているのでしょうか。</p>
+<p>私たちは、矛盾しないと読みました。固定しているものと、任せているものは別でした。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">固定するものと、AIに任せるもの</p>
+<svg viewBox="0 0 1200 620" width="100%" style="min-width:640px" role="img" aria-label="固定するものと、AIに任せるもの"><rect x="300" y="50" width="620" height="414" fill="none" stroke="#8a8172" stroke-width="1"/><rect x="300" y="50" width="310.0" height="207.0" fill="rgba(92,84,74,.05)"/><text x="455.0" y="130.19" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">先に登録を引く</text><text x="455.0" y="160.64" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">合計と権限は</text><text x="455.0" y="191.09" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">決まった仕組み</text><rect x="610.0" y="50" width="310.0" height="207.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="160.64" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">書類から項目を取り出す</text><rect x="300" y="257.0" width="310.0" height="207.0" fill="rgba(92,84,74,.05)"/><text x="455.0" y="352.41499999999996" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">人の注釈</text><text x="455.0" y="382.86499999999995" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">見てよい範囲</text><rect x="610.0" y="257.0" width="310.0" height="207.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="367.64" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">調べる道順は推論に任せる</text><line x1="610.0" y1="50" x2="610.0" y2="464" stroke="#2b2620" stroke-width="1.4"/><line x1="300" y1="257.0" x2="920" y2="257.0" stroke="#2b2620" stroke-width="1.4"/><text x="610.0" y="502" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="middle">左は固定する　右は任せる</text><text x="278" y="257.0" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="end">上はGoogle、下はOpenAI</text><text x="600.0" y="562.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">私たちの読み：意味・計算・権限は固定する</text><text x="8" y="604" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：GoogleとOpenAIの公開記事をもとに当社が整理</text></svg>
+</div>
+<p>OpenAIのAIにも、固定されたものがあります。その1つが、分野に詳しい人が表と列に書いた注釈です。</p>
+<p>注釈には、意図や業務上の意味、知っておくべき注意点が入ります。これは、表の意味をAIに渡す6つの層の1つです。</p>
+<p>ほかの層は、表の使われ方、コードから読み取った定義、社内文書、記憶、その場の確認です。</p>
+<p>同社の教訓には、表の形や過去の使われ方だけでは足りない、というものもあります。本当の意味は、その表を作っているコードの中にあるそうです。</p>
+<p>期間の指定が無い質問は、どう扱うのでしょうか。聞き返しても返事が無いとき、同社のAIは、直近の7日や30日などと仮に置くことがあります。</p>
+<p>当社の読みをまとめます。固定するのは、意味と計算と権限です。任せるのは、調べる道順のほうです。</p>
+<p>では、AIへの指示書には何を書けばよいのでしょうか。当社なら、書くのは言葉の意味と外す条件、そして見てよい範囲です。</p>
+<p>一方、どの表を開いて次に何を並べ替えるか、といった細かい順番は、最初から書き込みません。</p>
+<p>答えが外れたら、まず足りなかった約束を探す。そして、意味の側を直す。この順がよいと考えています。</p>
+<p>社長や導入担当者が決めるのは、前のほうです。道順の指示を書き足す前に、数え方が決まっているかを見てください。</p>
+
+<h2>合計と権限は、AIに選ばせない</h2>
+<p>Googleは、計算の役割も分けました。AIの担当は、契約書やメモから項目を取り出すところです。</p>
+<p>合計や差の確認、担当の割り振りを受け持つのは、決まった手順のプログラムとSQLです。SQLは、データベースに集計を頼むための言葉です。</p>
+<p>SQLそのものは、AIも書きます。ただし、書いたSQLは必ず機械の検査を通り、それからデータベースに届きます。</p>
+<p>請求書でも、考え方は近いと当社は見ています。<a href="/blog/k-invoice-numbers">計算は機械に任せる請求書の記事</a>も参考にしてください。</p>
+<p>見せる範囲は、どう決めているのでしょうか。Googleでは、入口のログインで利用者の段が決まります。この段を、AIは選べません。</p>
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>段の名前</th><th>主な利用者</th><th>扱える情報</th></tr></thead>
+<tbody>
+<tr><td>Operational</td><td>計画担当など</td><td>注文書、部品表、日程、予備、物流。価格は伏せる</td></tr>
+<tr><td>Commercial</td><td>購買や財務など</td><td>契約書、原価の単価表、交渉、財務の突き合わせ</td></tr>
+</tbody></table></div>
+<p>答えには、出どころを必ず添えます。元の表、データの時点、契約書の該当条項です。</p>
+<p>出どころの無い答えは、供給網と財務の仕事では使えない。Googleはそう書いていました。</p>
+<p>また、この土台は、業務担当の対話画面と開発者のAIの両方につながっています。入口が2通りあっても、下で引く約束は同じという形です。</p>
+<p>権限の考え方は、Googleの開発キットの説明にも出てきます。ADKは、AIエージェントを作るためにGoogleが公開している道具です。</p>
+<p>AIエージェントは、道具を使って作業を進めるAIを指します。</p>
+<p>ADKの道具が受け取る情報は、2種類あります。AIが決める値と、開発者が決めるTool Contextという設定です。</p>
+<p>つまり、開発者側の設定を使うと、問い合わせてよい表を限れます。読み取りだけ、この2つの表だけ、という決まりのコードも載っていました。</p>
+<p>利用者ごとに見てよい範囲が違うときは、どうでしょうか。AI自身の権限1つで動かすだけでは、守りが足りないという説明です。</p>
+<p>利用者本人の権限で動かせば、本人ができる操作しかできません。ただし、渡す権限は必要より広くなりがちで、追加の絞り込みが要ります。</p>
+<p>OpenAIのAIも、利用者がもともと見てよい表にだけ問い合わせます。権限が無いときは、その旨を伝えるか、見てよい別のデータに切り替える動きです。</p>
+
+<h2>当社の用語集でも、同じ字の別の言葉を引いた</h2>
+<p>当社にも、言葉と置き場を結ぶ小さな仕掛けがあります。表を集計する物ではなく、社内の資料を引くための用語集です。</p>
+<div class="a-note"><strong>NGraphで起きたこと：</strong>当社は2026年9月24日に、社内の言葉と、正しい資料の置き場を1行ずつ並べた用語集を作りました。きっかけは、社内で試していた道具の名前を、AIが2回聞き返したことです。資料は社内にあったのに、AIは引けませんでした。今は56語で、すべてに置き場を書いています。依頼文に登録した言葉が出ると、プログラムが該当の行をAIに渡します。12月26日、この記事の作業でも動きました。依頼文にあったのは、書き留めるという意味の英語「note them」です。ところがプログラムは、当社が記事を出しているサービス「note」の行を渡しました。字は同じでも、意味は違います。同じ言い回しで試し直しても同じ行が出ていて、まだ直していません。</div>
+<p>学んだのは、言葉と置き場の登録だけでは足りないことです。どういう場面の言葉か、という条件も要ります。</p>
+<p>Googleの登録に、必ず付ける条件が入っている理由と重なる。私たちはそう読みました。</p>
+<p>御社にも、同じ字で別の物を指す言葉はありませんか。「売上」や「在庫」を、部署ごとに聞き比べてみてください。</p>
+
+<h2>間違えやすい3つと、明日の一歩</h2>
+<p><strong>1. 表の一覧を、そのままAIに渡す。</strong>Googleは、何十もの表の定義を丸ごと渡すと、必須の条件の付け忘れなどにつながると書いています。渡す前に、言葉ごとの正しい表を決めてください。</p>
+<p><strong>2. 間違えるたびに、手順の指示を足す。</strong>OpenAIでは、固い指示がAIを間違った道へ押しやることが多くありました。足すなら、道順より先に、言葉の意味を見直します。</p>
+<p><strong>3. 合計を、文章の中でAIに出させる。</strong>Googleは、合計を決まった手順のプログラムとSQLに渡しています。AIの返事の中の足し算を、そのまま帳票に写さないでください。</p>
+<p>では、明日は何をすればよいでしょうか。選ぶのは、会議で一番よく聞く数字を1つだけ。</p>
+<p>その数字について、次の項目を1枚に書いてください。</p>
+<ul>
+<li>正しい表</li>
+<li>必ず外すもの</li>
+<li>いつ時点か</li>
+<li>確かめる人</li>
+</ul>
+<p>書けたら、答えの分かっている質問を1つ用意します。AIに同じことを聞いて、答えを比べてください。これはOpenAIの確かめ方にならった手順です。</p>
+
+<p>もし合わなければ、AIを責める前に、紙を見直します。外す条件が抜けていないか、時点がずれていないか。直す場所を探す、最初の手がかりです。</p>
+
+<h2>よくある質問</h2>
+<div class="a-faq">
+  <details><summary>データベースが無く、Excelだけでも同じ考え方は使えますか？</summary><p>当社の考えでは、使えます。どのファイルのどのシートを見て、何を外し、いつ時点で数えるかは、表がExcelでも決められます。まずは数字を1つに絞って書いてください。</p></details>
+  <details><summary>GoogleのADKを使わないと、できませんか？</summary><p>ADKは、AIエージェントを作るためにGoogleが公開している開発キットです。当社の考えでは、言葉ごとの正しい表と条件を書き出す作業は、道具を選ぶ前に始められます。</p></details>
+  <details><summary>AIの答えは、どうやって確かめればよいですか？</summary><p>OpenAIは、大事な質問と人が書いた正解の集計を対にして用意し、AIの集計の結果と比べています。小さく始めるなら、答えの分かっている質問を1つ用意してください。</p></details>
+  <details><summary>Googleの記事に、正答率は出ていますか？</summary><p>この記事には出てきません。作業の速さについては、開発者が表の定義を探す手作業が数週間から数分になった、という書き方です。自社で判断するときは、自社の質問で確かめてください。</p></details>
+</div>
+
+<p>AIに数字を聞く前に、数え方を1枚にする。明日は、会議で一番よく聞く数字の名前を紙の一番上に書いてください。</p>
+
+<div class="a-src">参考（一次情報）<br>
+・Google Developers Blog「<a href="https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/" target="_blank" rel="noopener">How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP</a>」（2026年12月22日）<br>
+・OpenAI「<a href="https://openai.com/index/inside-our-in-house-data-agent/" target="_blank" rel="noopener">Inside OpenAI’s in-house data agent</a>」（2026年1月29日）<br>
+・Agent Development Kit「<a href="https://adk.dev/safety/" target="_blank" rel="noopener">Safety and Security for AI Agents - Agent Development Kit (ADK)</a>」（2026年12月26日閲覧）</div>
+
+
+<div class="a-cta">
+  <p style="font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--text)">AIを現場の仕事に入れる相談は、こちらからどうぞ。</p>
+  <a href="/entry" class="btn btn-primary">無料で相談する</a>
+  <p style="margin-top:14px;font-size:.78rem"><a href="/fde/" style="color:var(--accent);border-bottom:1px solid var(--accent)">AI現場実装（FDE）のサービス詳細はこちら →</a></p>
+</div>
+  <a href="/blog/" class="a-back">← ブログ一覧に戻る</a>
+
+</article>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
+      <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
+      <a href="/entry" class="footer-cta">お問い合わせ →</a>
+    </div>
+    <nav class="footer-nav" aria-label="サイトマップ">
+      <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>
+      <div><h4>プロダクト</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="/company#tech">構造化技術</a></div>
+      <div><h4>記事・無料ツール</h4><a href="/blog/">ブログ</a><a href="/cases/">企業分析（アルケー）</a><a href="/film-kit/">AI動画キット（FilmKit）</a></div>
+      <div><h4>会社</h4><a href="/company">会社概要</a><a href="/recruit">採用</a><a href="/entry">お問い合わせ</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="規約"><a href="/privacy">プライバシーポリシー</a><a href="/legal">特定商取引法に基づく表記</a><a href="/en/">English</a></nav>
+  </div>
+</footer>
+<script>
+</script>
+</body>
+</html>
