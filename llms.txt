@@ -19,6 +19,7 @@
 
 ## ブログ（AI導入の実践知）
 
+- [Claudeアプリの端末調査は、仕事用のPCでも個人プランなら対象になりえた](https://ngraph.jp/blog/20261229-claude-desktop-tanmatsu-chosa-kojin-plan)
 - [北陸の会社を3つのAIに3回ずつ聞くと、毎回そろって名前が出たのは2%だった](https://ngraph.jp/blog/20261228-hokuriku-ai-osusume-2percent)
 - [ノートPCで動くAIは最先端の約11か月遅れなのに、事実を答える力は約28か月遅れている](https://ngraph.jp/blog/20261227-laptop-ai-11kagetsu-jijitsu)
 - [冷却機の不足を見つけたGoogleの社内AIは、数える前に「どの表が正しいか」を引く](https://ngraph.jp/blog/20261226-google-kyokyumou-ai-imi-keiyaku)
