@@ -203,6 +203,7 @@
 - [AIに前の提案書を写させると、名前を替えても前の会社が残る](https://ngraph.jp/blog/k-reuse-deck)
 - [AIに確認の質問を作らせると、聞かなくていいことまで聞いてしまう](https://ngraph.jp/blog/k-default-not-ask)
 - [AIの承認依頼が多すぎると、人は中身を読まずに許可を押す](https://ngraph.jp/blog/k-approval-flood)
+- [AIが作った資料の置き場所を、頼んだ本人が見つけられない](https://ngraph.jp/blog/k-file-location)
 
 ## 会社情報
 
