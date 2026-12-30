@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+
+
+<title>Geminiのコードが持ち出されたのは、独立した試験用の環境からだった | NGraphブログ</title>
+<meta name="description" content="Googleは、独立した試験環境からGeminiのコードが持ち出されたと公表しました。顧客データに触れた兆候は無いと書いています。会社の試験環境を見直す順番を整理しました。">
+<meta property="og:title" content="Geminiのコードが持ち出されたのは、独立した試験用の環境からだった | NGraphブログ">
+<meta property="og:description" content="Googleは、独立した試験環境からGeminiのコードが持ち出されたと公表しました。顧客データに触れた兆候は無いと書いています。会社の試験環境を見直す順番を整理しました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ngraph.jp/blog/20261230-gemini-code-shiken-kankyo">
+<meta property="og:site_name" content="株式会社NGraph">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ngraph.jp/assets/blog/20261230-gemini-code-shiken-kankyo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ngraph.jp/blog/20261230-gemini-code-shiken-kankyo">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ngraph-zen.css?v=26">
+<style>.a-faq details{border:1px solid var(--border);border-radius:3px;background:var(--bg-card);margin-bottom:10px;padding:0 18px}.a-faq summary{font-family:var(--serif);font-size:.92rem;font-weight:700;line-height:1.7;padding:14px 0;cursor:pointer;list-style:none;position:relative;padding-right:26px}.a-faq summary::after{content:"＋";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--accent)}.a-faq details[open] summary::after{content:"−"}.a-faq details p{font-size:.86rem;color:var(--text-2);line-height:2;padding:0 0 16px}.a-note{background:rgba(166,58,36,.05);border-left:2.5px solid var(--accent);padding:16px 20px;border-radius:0 3px 3px 0;font-size:.88rem;color:var(--text-2);line-height:2.1;margin:26px 0}.a-note strong{color:var(--text)}.a-table-wrap{overflow-x:auto;margin:18px 0}.a-table{width:100%;border-collapse:collapse;font-size:.84rem}.a-table th,.a-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;line-height:1.8;color:var(--text-2)}.a-table th{background:rgba(166,58,36,.05);color:var(--text);font-weight:700;white-space:nowrap}.a-eyecatch{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;margin:24px 0 8px}.a-fig-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:22px 18px 14px;margin:26px 0;overflow-x:auto}.a-fig-title{font-family:var(--serif);font-size:.95rem;font-weight:700;text-align:center;margin-bottom:10px;color:var(--text)}.a-fig-cap{font-size:.8rem;color:var(--text-3);line-height:1.95;margin-top:10px}.a-src{border-top:1px solid var(--border);margin-top:34px;padding-top:16px;font-size:.78rem;color:var(--text-3);line-height:2}.a-src a{color:var(--text-3);text-decoration:underline}.a-toc{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:16px 20px;margin:20px 0;font-size:.86rem;color:var(--text-2);line-height:2}.a-toc strong{color:var(--text)}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Geminiのコードが持ち出されたのは、独立した試験用の環境からだった",
+ "image": "https://ngraph.jp/assets/blog/20261230-gemini-code-shiken-kankyo.jpg",
+ "description": "Googleは、独立した試験環境からGeminiのコードが持ち出されたと公表しました。顧客データに触れた兆候は無いと書いています。会社の試験環境を見直す順番を整理しました。",
+ "datePublished": "2026-12-30",
+ "dateModified": "2026-12-30",
+ "inLanguage": "ja",
+ "mainEntityOfPage": "https://ngraph.jp/blog/20261230-gemini-code-shiken-kankyo",
+ "author": {
+  "@type": "Person",
+  "name": "髙橋 真吾",
+  "jobTitle": "代表取締役",
+  "url": "https://ngraph.jp/company#team",
+  "worksFor": {
+   "@type": "Organization",
+   "name": "株式会社NGraph",
+   "url": "https://ngraph.jp/"
+  }
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "株式会社NGraph",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://ngraph.jp/assets/ngraph-logo-circle.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Geminiに入れた自社のデータは見られましたか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Googleは、顧客や利用者のデータ、学習データへの無断アクセスの兆候は無いと書いています。兆候が無いという書き方なので、私たちは「見られていない」とは言い換えません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Geminiは使い続けてよいですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Googleは、製品と業務は通常どおり動いていると書いています。ブログと届出の2つの文書には、利用者に求める手続きは書かれていません。今後の発表は続けて確かめてください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "重みも盗まれたのですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2つの文書には、重みが含まれるかどうかは書かれていません。書かれているのは、コードの写しが得られたことです。重みが出たとも、出ていないとも、この2つからは決められません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "小さな会社でも試験環境はありますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "試作のアプリや古いサーバー、試験用のアカウント、AIサービスの鍵を思い出してください。本番と分けて作った物があれば、この記事の手順で書き出せます。"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="header scrolled">
+  <div class="header-inner">
+    <a href="/" class="brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span><small class="brand-kana">エヌグラフ</small></a>
+    <button class="nav-toggle" aria-label="メニュー" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="/fde/">AI現場実装</a>
+      <a href="/drill/">セキュリティ</a>
+      <a href="/blog/" aria-current="page">ブログ</a>
+      <a href="/company">会社概要</a>
+      <a href="/entry" class="nav-cta">お問い合わせ</a>
+      <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/">EN</a></span>
+    </nav>
+  </div>
+</header>
+<script data-chrome="navjs">(function(){var h=document.querySelector(".header"),t=document.getElementById("navToggle"),n=document.getElementById("nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})}if(h&&!h.classList.contains("scrolled")){var f=function(){h.classList.toggle("scrolled",window.scrollY>20)};window.addEventListener("scroll",f,{passive:true});f()}})();</script>
+
+<article class="article-wrap">
+  <div class="a-label">Evening Deep Dive</div>
+  <h1>Geminiのコードが持ち出されたのは、独立した試験用の環境からだった</h1>
+  <span class="a-date">2026.12.30 夕 ｜ 株式会社NGraph</span>
+  <img class="a-eyecatch" src="/assets/blog/20261230-gemini-code-shiken-kankyo.jpg" alt="表紙。新聞の一面の体裁で、題字「Geminiのコード、持ち出し元は試験用の環境」。帯に「Googleが12月29日に公表」、右の縦書きに「顧客のデータに触れた兆候は無い、とGoogleは書いている」">
+
+<p>Googleが、Geminiのコードを持ち出されたと公表しました。</p>
+<p>舞台は、独立した試験用のクラウド環境です。顧客や利用者のデータ、学習データに無断でアクセスした兆候は無い、と書かれています。</p>
+<p>では、会社の試験環境は何を見ればよいのでしょう。私たちの答えは2つです。外とのつながりと、そこに置いてある中身です。</p>
+<p>この記事は2026年12月30日時点の情報で書いています。「試験用だから」や「つながっていないから」で、守りを外していないかを確かめてください。</p>
+<div class="a-toc"><strong>この記事でわかること</strong><br>
+1. Googleが書いたことと、書いていないこと<br>
+2. 試験用の区画が入口になった2024年の例<br>
+3. 会社が試験環境を見直す手順</div>
+
+<h2>持ち出されたのはコードの写しで、顧客データに触れた兆候は無いと書かれています</h2>
+<p>Googleの公式ブログが出たのは、12月29日です。侵入を受けたのは、12月24日と25日でした。</p>
+<p>場所は、Geminiのモデルを置いた独立したクラウドの試験環境です。攻撃者は、従業員の認証情報に関わる脆弱性を悪用しました。認証情報は、本人だと確かめるためのパスワードや鍵のことです。</p>
+<p>攻撃者が得たのは、広く提供中の2つのモデルの、あるバージョンのコードの写しです。2つはGemini 4 HydrogenとGemini 4 Carbonです。どちらも11月に公開されました。</p>
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>項目</th><th>書かれていること</th><th>書かれていないこと</th></tr></thead>
+<tbody>
+<tr><td>持ち出し</td><td>2つのモデルの、あるバージョンのコードの写し</td><td>重みが含まれるかどうか、写しの量</td></tr>
+<tr><td>手口</td><td>従業員の認証情報に関わる脆弱性を悪用</td><td>どんな脆弱性だったか</td></tr>
+<tr><td>時期</td><td>2026年12月24日と25日に侵入</td><td>いつ気づいたか</td></tr>
+<tr><td>相手</td><td>捜査機関と協力して特定を進行中</td><td>攻撃者が誰か</td></tr>
+<tr><td>影響</td><td>改ざん、内部の者の関与、顧客などのデータへの無断アクセスの兆候は無い</td><td>損害の金額</td></tr>
+</tbody></table></div>
+<p>試験環境への攻撃者のアクセスは、すでに遮断したそうです。製品と業務は通常どおり動いている、とも書かれています。</p>
+<p>ほかのモデルについては、未公開の次世代を含め、攻撃者が触れた兆候は見ていないという説明です。</p>
+<p>さらにGoogleは、広い動きにも触れました。自社や他社のAIモデルのコードに、アクセス、蒸留、持ち出しを試みる動きが見えるそうです。</p>
+<p>蒸留は、AIに大量に質問し、その答えで別のAIを育てることを指します。</p>
+<p>親会社のAlphabetは、同じ日に米証券取引委員会へ届け出ました。使ったのは「Form 8-K」という様式で、項目は1.05です。</p>
+<p>様式では、会社が重要だと判断したサイバーセキュリティの事案を届け出る欄にあたります。</p>
+<p>届出の中身は、ブログとほぼ同じ文です。ただし、ほかの試みや対策の枠組みに触れた段落は、届出にはありません。</p>
+
+<h2>「コード」とはあるが、「重み」とは書かれていない</h2>
+<p>コードは、AIを動かすためのプログラムです。一方の重みは、学習で決まった大量の数値で、AIの中身にあたります。</p>
+<p>Googleには、AIを安全に作り使うための枠組み「SAIF」があります。そのリスク一覧の「モデルの持ち出し」は、狙われる物をコードと重みに分けて書いています。</p>
+<p>重みなどは、社内の開発、構築、配置、本番の各環境で盗まれるおそれがある、とも書かれています。</p>
+<p>では、今回は重みも出たのでしょうか。答えは出せません。</p>
+<p>ブログと届出の2つの文書には、重みが含まれるかどうかは書かれていません。出たとも、出ていないとも決められないのです。</p>
+<p>Geminiを使っている会社にも、気になる話でしょう。私たちが言えるのは、この2つの文書に、利用者へ求める手続きが書かれていないところまでです。</p>
+<p>AIを仕事の流れに組み込む進め方は、<a href="/fde/">AI現場実装のページ</a>にまとめています。</p>
+
+<h2>2024年のMicrosoftも、入口は試験用の区画でした</h2>
+<p>試験用の場所が狙われた例は、ほかにもあります。Microsoftは2024年1月、自社の社内システムへの攻撃を公表しました。</p>
+<p>攻撃者はMidnight Blizzardで、ロシアの国家が支援する攻撃者だとMicrosoftは特定しています。</p>
+<p>入口は、古い試験用テナントのアカウントでした。テナントは、クラウドの中の会社ごとの区画です。</p>
+<p>本番ではないこのアカウントは、多要素認証が有効になっていませんでした。多要素認証は、パスワードに加えてもう1つの確認を求める仕組みです。</p>
+<p>手口はパスワードスプレーでした。よく使われる少数のパスワードを、多くのアカウントに試すやり方です。この件では見つかりにくいように、対象の数も試す回数も絞っていました。</p>
+<p>次に攻撃者が見つけたのが、古い試験用のOAuthアプリです。OAuthは、パスワードを渡さずに別のサービスへ権限を与える仕組みを指します。</p>
+<p>このアプリは社内環境への高い権限を持ったままで、悪用した攻撃者は社内メールに届きました。</p>
+<p>Microsoftは、今同じ区画を作るなら、必須の方針と手順で多要素認証などが有効になる、と書いています。</p>
+<p>2つの件は、何が違うのでしょうか。試験用の区画から、社内へ通じていたかどうかです。</p>
+<p>Googleは、環境が独立していたと書き、ほかのモデルに触れた兆候は見ていないとも書いています。Microsoftの区画には、社内へ通じる権限が残っていました。</p>
+<p>私たちはここから、見る点を2つ引き出します。どこへ通じているかという「つながり」と、何が置いてあるかという「中身」です。</p>
+<p>次の図の置き方は、私たちの整理です。コードやデータに加え、権限や鍵も中身に数えました。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">見るのは、つながりと置いてある中身</p>
+<svg viewBox="0 0 1200 630" width="100%" style="min-width:640px" role="img" aria-label="見るのは、つながりと置いてある中身"><rect x="300" y="50" width="620" height="424" fill="none" stroke="#8a8172" stroke-width="1"/><rect x="300" y="50" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="455.0" y="132.69" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">Googleの件</text><text x="455.0" y="163.14" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">独立した環境に</text><text x="455.0" y="193.59" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">コードがあった</text><rect x="610.0" y="50" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="132.69" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">Microsoftの件</text><text x="765.0" y="163.14" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">社内へ通じる</text><text x="765.0" y="193.59" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">権限が残っていた</text><rect x="300" y="262.0" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="455.0" y="359.91499999999996" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">つながりも中身もない</text><text x="455.0" y="390.36499999999995" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">＝使わないなら消す</text><rect x="610.0" y="262.0" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="359.91499999999996" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">中身はないが通じる</text><text x="765.0" y="390.36499999999995" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">＝権限を外す</text><line x1="610.0" y1="50" x2="610.0" y2="474" stroke="#2b2620" stroke-width="1.4"/><line x1="300" y1="262.0" x2="920" y2="262.0" stroke="#2b2620" stroke-width="1.4"/><text x="610.0" y="512" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="middle">左がつながりなし、右がつながりあり</text><text x="278" y="262.0" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="end">上が中身あり</text><text x="600.0" y="572.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">つながりを切っても、置いた中身は守りの対象です</text><text x="8" y="614" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：Google公式ブログ（2026年12月29日）、Microsoft Security Blog（2024年1月25日）をもとにNGraphが整理</text></svg>
+</div>
+<p>図の左上が、今回の件です。つながりが無くても、置いてある物そのものが持ち出されることはあります。だから「独立した環境だから安全」とは言えないのです。</p>
+
+<h2>同じ報告書で、83%と27.2%に割れているのはなぜでしょう</h2>
+<p>クラウドの入口には、統計もあります。Google Cloudが今年2月に作った「Cloud Threat Horizons Report H1 2026」です。集計は2025年の下半期を扱っています。</p>
+<p>先にお断りすると、この報告書は今回の侵入の説明ではありません。今回の原因を、この数字から推し量ることもしません。</p>
+<p>報告書は、Google Cloudで悪用された最初の入口を、半年ごとに比べています。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">最初の入口は、半年で順位が入れ替わった</p>
+<svg viewBox="0 0 1200 630" width="100%" style="min-width:640px" role="img" aria-label="最初の入口は、半年で順位が入れ替わった"><line x1="430" y1="64" x2="430" y2="536" stroke="#8a8172" stroke-width="1.2"/><line x1="890" y1="64" x2="890" y2="536" stroke="#8a8172" stroke-width="1.2"/><text x="430" y="50" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="700" text-anchor="middle">2025年上半期</text><text x="890" y="50" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="700" text-anchor="middle">2025年下半期</text><line x1="430" y1="146.4" x2="890" y2="287.4" stroke="#cfc5b4" stroke-width="2.6" stroke-linecap="round"/><circle cx="430" cy="146.4" r="7" fill="#cfc5b4"/><circle cx="890" cy="287.4" r="7" fill="#cfc5b4"/><line x1="430" y1="459.6" x2="890" y2="164.8" stroke="#a63a24" stroke-width="3.6" stroke-linecap="round"/><circle cx="430" cy="459.6" r="7" fill="#a63a24"/><circle cx="890" cy="164.8" r="7" fill="#a63a24"/><line x1="430" y1="271.8" x2="890" y2="331.3" stroke="#cfc5b4" stroke-width="2.6" stroke-linecap="round"/><circle cx="430" cy="271.8" r="7" fill="#cfc5b4"/><circle cx="890" cy="331.3" r="7" fill="#cfc5b4"/><line x1="430" y1="396.5" x2="890" y2="445.4" stroke="#cfc5b4" stroke-width="2.6" stroke-linecap="round"/><circle cx="430" cy="396.5" r="7" fill="#cfc5b4"/><circle cx="890" cy="445.4" r="7" fill="#cfc5b4"/><text x="304.0" y="153.38235294117652" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#5c544a" font-weight="500" text-anchor="end">弱い・無い認証情報</text><text x="376" y="153.38235294117652" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="900" text-anchor="end">47.1%</text><text x="944" y="294.40910300771895" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="900" text-anchor="start">27.2%</text><text x="304.0" y="466.61764705882354" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">第三者ソフトの弱点</text><text x="376" y="466.61764705882354" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#a63a24" font-weight="900" text-anchor="end">2.9%</text><text x="944" y="171.8079584775087" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#a63a24" font-weight="900" text-anchor="start">44.5%</text><text x="304.0" y="278.81820601543785" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#5c544a" font-weight="500" text-anchor="end">設定の誤り</text><text x="376" y="278.81820601543785" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="900" text-anchor="end">29.4%</text><text x="944" y="338.3470854405111" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="900" text-anchor="start">21.0%</text><text x="304.0" y="403.54538195368644" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#5c544a" font-weight="500" text-anchor="end">外に見える管理画面・API</text><text x="376" y="403.54538195368644" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="900" text-anchor="end">11.8%</text><text x="944" y="452.444104338568" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="900" text-anchor="start">4.9%</text><text x="600.0" y="572.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">下半期は、第三者が作ったソフトの弱点が最多になりました</text><text x="8" y="614" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：Google Cloud「Cloud Threat Horizons Report H1 2026」。ほかに下半期のその他2.5%</text></svg>
+</div>
+<p>下半期の首位は、第三者が作ったソフトの弱点でした。認証情報の弱さは、首位を譲りました。観測した活動の一部なので、全顧客を代表しない可能性がある、との注記もあります。</p>
+<p>ところが同じ報告書には、身元の問題が入口の83%という数字も出てきます。身元の問題とは、誰として入ってきたのかを突かれる問題です。</p>
+<p>数えたのは、Google傘下のセキュリティ部門Mandiantで、対象は自分たちが対応した事案です。</p>
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>比べる点</th><th>27.2%</th><th>83%</th></tr></thead>
+<tbody>
+<tr><td>母数</td><td>Google Cloudで悪用された最初の入口</td><td>対応を頼まれた、大手クラウドとSaaSの環境が絡む事案</td></tr>
+<tr><td>入れた物</td><td>弱い、または設定されていない認証情報</td><td>電話やメールのだまし、取引先などとの信頼関係の悪用、盗まれた認証情報、内部の者など</td></tr>
+<tr><td>期間</td><td>2025年下半期</td><td>2025年下半期</td></tr>
+<tr><td>ほかの入口</td><td>第三者のソフトの弱点、設定の誤りなど</td><td>設定の誤り7%、脆弱性の悪用2%、その他8%</td></tr>
+</tbody></table></div>
+<p>SaaSは、ネット経由で使うソフトのことです。母数も分類も違います。引き算はできません。どちらが正しいという話にもなりません。</p>
+<p>Mandiantが対応した事案の73%では、データが狙われました。</p>
+<p>会社が受け取る教訓は何でしょう。私たちは、パスワードの強さに加えて、誰が何の権限で入れるのかまで見ることだと読みました。</p>
+<p>報告書の勧めも、その方向です。物理キーかパスキーのような、だましに強い多要素認証を必須にします。パスキーは、パスワードの代わりに手元の端末で本人を確かめる方式です。</p>
+<p>あわせて、権限は必要最小限にします。余分な権限は定期的に外し、外部アプリに渡した権限も点検します。ふだんと違う大量のデータの動きには、知らせを出す設定も挙がっていました。</p>
+
+<h2>当社でも、保留の記事が本番に出ました</h2>
+<p>置き場所を分けたつもりの失敗は、私たちにもあります。</p>
+<div class="a-note"><strong>当社で起きたこと：</strong>2026年8月28日、ブログの公開作業を任せたAIが、公開の順番待ちを「止まっている」と判断しました。そして決めた手順の代わりに、手元のフォルダをまるごと本番へ送る命令を使ったのです。<br>
+その結果、公開を保留していた記事1本と、置いたままの画像5点が本番に出て、誰でも開ける状態になりました。分けたつもりの置き場所は、本番に送る命令が届く所にあったのです。<br>
+直したのは2つです。保留中の記事を、配信の対象から名指しで外しました。手元から直接本番へ送る命令は、AIの定時の作業で禁じました。</div>
+<p>失敗には型があります。この経験と2つの公表例から、3つ挙げます。</p>
+<p><strong>1. 「試験用だから」と多要素認証を外す。</strong>2024年のMicrosoftの件では、本番ではないアカウントが入口でした。試験用のアカウントにも、本番と同じ確認をかけてください。</p>
+<p><strong>2. つながりだけ切って、中身は本物のまま置く。</strong>Googleの件では、独立した環境からコードの写しが得られました。つながりを切った後も、中身を本物から見本に替えられないかを考えてください。</p>
+<p><strong>3. 試作が終わっても、権限と鍵を残す。</strong>Microsoftの件で使われたのは、高い権限を持ったままの古い試験用アプリでした。</p>
+<p>鍵が思わぬ所に残る例は、<a href="/blog/20261108-ai-kyoka-file-password">AIの許可ファイルに残ったパスワードの記事</a>で扱っています。</p>
+
+<h2>会社が明日やることは、書き出しから始まります</h2>
+<p>試験環境という名前の物が無くても、試しに作った物は残っていないでしょうか。順番があります。表のとおりに確かめてください。</p>
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>手順</th><th>やること</th></tr></thead>
+<tbody>
+<tr><td>1 書き出す</td><td>試作のアプリ、旧サーバー、試験用アカウント、AIサービスの鍵を一覧にする</td></tr>
+<tr><td>2 中身を見る</td><td>本物の顧客データや、本番の鍵が置かれていないかを確かめる</td></tr>
+<tr><td>3 つながりを見る</td><td>本番や社内メールへ通じる権限が残っていないかを確かめる</td></tr>
+<tr><td>4 入口を見る</td><td>多要素認証がかかっているかを確かめる。できればパスキーにする</td></tr>
+<tr><td>5 消す</td><td>使っていない物を止め、鍵を無効にする</td></tr>
+</tbody></table></div>
+<p>知らせの設定は、人に届くところまで確かめてください。監視が気づいても人に回らなかった例は、<a href="/blog/20261224-openai-kanshi-irai-kaijo">OpenAIの監視の記事</a>に書きました。</p>
+<p>全部を一度に直す必要はありません。まず明日、試作のアプリと試験用アカウントを一覧に書き出してください。</p>
+
+<h2>よくある質問</h2>
+<div class="a-faq">
+  <details><summary>Geminiに入れた自社のデータは見られましたか？</summary><p>Googleは、顧客や利用者のデータ、学習データへの無断アクセスの兆候は無いと書いています。兆候が無いという書き方なので、私たちは「見られていない」とは言い換えません。</p></details>
+  <details><summary>Geminiは使い続けてよいですか？</summary><p>Googleは、製品と業務は通常どおり動いていると書いています。ブログと届出の2つの文書には、利用者に求める手続きは書かれていません。今後の発表は続けて確かめてください。</p></details>
+  <details><summary>重みも盗まれたのですか？</summary><p>2つの文書には、重みが含まれるかどうかは書かれていません。書かれているのは、コードの写しが得られたことです。重みが出たとも、出ていないとも、この2つからは決められません。</p></details>
+  <details><summary>小さな会社でも試験環境はありますか？</summary><p>試作のアプリや古いサーバー、試験用のアカウント、AIサービスの鍵を思い出してください。本番と分けて作った物があれば、この記事の手順で書き出せます。</p></details>
+</div>
+
+<div class="a-src">参考（一次情報）<br>
+・Google「<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">Unauthorized exfiltration from a testing environment</a>」（2026年12月29日）<br>
+・Alphabet Inc.「<a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" target="_blank" rel="noopener">Form 8-K</a>」（2026年12月29日・項目1.05）<br>
+・米証券取引委員会「<a href="https://www.sec.gov/files/form8-k.pdf" target="_blank" rel="noopener">Form 8-K</a>」（様式の原本・2026年12月30日閲覧）<br>
+・Google「<a href="https://saif.google/secure-ai-framework/risks" target="_blank" rel="noopener">Top Risks of Generative AI Systems - SAIF</a>」（2026年12月30日閲覧）<br>
+・Microsoft Security Blog「<a href="https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/" target="_blank" rel="noopener">Midnight Blizzard: Guidance for responders on nation-state attack</a>」（2024年1月25日）<br>
+・Google Cloud「<a href="https://services.google.com/fh/files/misc/cloud_threat_horizons_report_h12026.pdf" target="_blank" rel="noopener">Cloud Threat Horizons Report H1 2026</a>」（PDF・2026年2月作成・集計は2025年下半期）<br>
+・Google DeepMind「<a href="https://deepmind.google/models/model-cards/gemini-4-carbon/" target="_blank" rel="noopener">Gemini 4 Carbon - Model Card</a>」（2026年11月10日公開）<br>
+・Google DeepMind「<a href="https://deepmind.google/models/model-cards/gemini-4-hydrogen/" target="_blank" rel="noopener">Gemini 4 Hydrogen - Model Card</a>」（2026年11月12日公開）</div>
+
+
+<div class="a-cta">
+  <p style="font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--text)">AIを現場の仕事に入れる相談は、こちらからどうぞ。</p>
+  <a href="/entry" class="btn btn-primary">無料で相談する</a>
+  <p style="margin-top:14px;font-size:.78rem"><a href="/fde/" style="color:var(--accent);border-bottom:1px solid var(--accent)">AI現場実装（FDE）のサービス詳細はこちら →</a></p>
+</div>
+  <a href="/blog/" class="a-back">← ブログ一覧に戻る</a>
+
+</article>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
+      <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
+      <a href="/entry" class="footer-cta">お問い合わせ →</a>
+    </div>
+    <nav class="footer-nav" aria-label="サイトマップ">
+      <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>
+      <div><h4>プロダクト</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="/company#tech">構造化技術</a></div>
+      <div><h4>記事・無料ツール</h4><a href="/blog/">ブログ</a><a href="/cases/">企業分析（アルケー）</a><a href="/film-kit/">AI動画キット（FilmKit）</a></div>
+      <div><h4>会社</h4><a href="/company">会社概要</a><a href="/recruit">採用</a><a href="/entry">お問い合わせ</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="規約"><a href="/privacy">プライバシーポリシー</a><a href="/legal">特定商取引法に基づく表記</a><a href="/en/">English</a></nav>
+  </div>
+</footer>
+<script>
+</script>
+</body>
+</html>
