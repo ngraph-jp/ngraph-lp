@@ -19,6 +19,7 @@
 
 ## ブログ（AI導入の実践知）
 
+- [AIが16回書き直した文章を、Claudeの採点は98%以上で選び、人は8%しか選ばなかった](https://ngraph.jp/blog/20261231-ai-suikou-16kai-8percent)
 - [Geminiのコードが持ち出されたのは、独立した試験用の環境からだった](https://ngraph.jp/blog/20261230-gemini-code-shiken-kankyo)
 - [Claudeアプリの端末調査は、仕事用のPCでも個人プランなら対象になりえた](https://ngraph.jp/blog/20261229-claude-desktop-tanmatsu-chosa-kojin-plan)
 - [北陸の会社を3つのAIに3回ずつ聞くと、毎回そろって名前が出たのは2%だった](https://ngraph.jp/blog/20261228-hokuriku-ai-osusume-2percent)

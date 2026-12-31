@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+
+
+<title>AIが16回書き直した文章を、Claudeの採点は98%以上で選び、人は8%しか選ばなかった | NGraphブログ</title>
+<meta name="description" content="AIに16回書き直させた文章は、AIの採点では高く選ばれ、人の判定では最初の版が選ばれました。実験の中身と、直す場所を絞る推敲の頼み方をまとめます。">
+<meta property="og:title" content="AIが16回書き直した文章を、Claudeの採点は98%以上で選び、人は8%しか選ばなかった | NGraphブログ">
+<meta property="og:description" content="AIに16回書き直させた文章は、AIの採点では高く選ばれ、人の判定では最初の版が選ばれました。実験の中身と、直す場所を絞る推敲の頼み方をまとめます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ngraph.jp/blog/20261231-ai-suikou-16kai-8percent">
+<meta property="og:site_name" content="株式会社NGraph">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ngraph.jp/assets/blog/20261231-ai-suikou-16kai-8percent.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ngraph.jp/blog/20261231-ai-suikou-16kai-8percent">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ngraph-zen.css?v=26">
+<style>.a-faq details{border:1px solid var(--border);border-radius:3px;background:var(--bg-card);margin-bottom:10px;padding:0 18px}.a-faq summary{font-family:var(--serif);font-size:.92rem;font-weight:700;line-height:1.7;padding:14px 0;cursor:pointer;list-style:none;position:relative;padding-right:26px}.a-faq summary::after{content:"＋";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--accent)}.a-faq details[open] summary::after{content:"−"}.a-faq details p{font-size:.86rem;color:var(--text-2);line-height:2;padding:0 0 16px}.a-note{background:rgba(166,58,36,.05);border-left:2.5px solid var(--accent);padding:16px 20px;border-radius:0 3px 3px 0;font-size:.88rem;color:var(--text-2);line-height:2.1;margin:26px 0}.a-note strong{color:var(--text)}.a-table-wrap{overflow-x:auto;margin:18px 0}.a-table{width:100%;border-collapse:collapse;font-size:.84rem}.a-table th,.a-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;line-height:1.8;color:var(--text-2)}.a-table th{background:rgba(166,58,36,.05);color:var(--text);font-weight:700;white-space:nowrap}.a-eyecatch{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;margin:24px 0 8px}.a-fig-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:22px 18px 14px;margin:26px 0;overflow-x:auto}.a-fig-title{font-family:var(--serif);font-size:.95rem;font-weight:700;text-align:center;margin-bottom:10px;color:var(--text)}.a-fig-cap{font-size:.8rem;color:var(--text-3);line-height:1.95;margin-top:10px}.a-src{border-top:1px solid var(--border);margin-top:34px;padding-top:16px;font-size:.78rem;color:var(--text-3);line-height:2}.a-src a{color:var(--text-3);text-decoration:underline}.a-toc{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:16px 20px;margin:20px 0;font-size:.86rem;color:var(--text-2);line-height:2}.a-toc strong{color:var(--text)}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "AIが16回書き直した文章を、Claudeの採点は98%以上で選び、人は8%しか選ばなかった",
+ "image": "https://ngraph.jp/assets/blog/20261231-ai-suikou-16kai-8percent.jpg",
+ "description": "AIに16回書き直させた文章は、AIの採点では高く選ばれ、人の判定では最初の版が選ばれました。実験の中身と、直す場所を絞る推敲の頼み方をまとめます。",
+ "datePublished": "2026-12-31",
+ "dateModified": "2026-12-31",
+ "inLanguage": "ja",
+ "mainEntityOfPage": "https://ngraph.jp/blog/20261231-ai-suikou-16kai-8percent",
+ "author": {
+  "@type": "Person",
+  "name": "髙橋 真吾",
+  "jobTitle": "代表取締役",
+  "url": "https://ngraph.jp/company#team",
+  "worksFor": {
+   "@type": "Organization",
+   "name": "株式会社NGraph",
+   "url": "https://ngraph.jp/"
+  }
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "株式会社NGraph",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://ngraph.jp/assets/ngraph-logo-circle.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "推敲はAIに頼まない方がいいですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "頼んでかまいません。論文の著者も、推敲をやめるべきだとは言っていません。直す場所を絞り、最初の版を残して、読む人に選んでもらってください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "書き直しは何回までなら大丈夫ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "安全な回数は示されていません。論文が人に読ませて比べたのは、1回と16回です。全文の書き直しは1回でも、人が直した版を選んだのは27%でした。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "日本語の文章でも同じですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "同じ割合になるとは言えません。実験の題材は、Claude Opus 4.8が書いた英語の長い文章です。日本語の提案書や社内文書は、自分の読み手で確かめてください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "別のAIに採点させれば防げますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "この実験の結果からは、防げるとは言えません。GPTの3種も、16回書き直した版を69%から86%の割合で選びました。人が選んだのは8%です。"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="header scrolled">
+  <div class="header-inner">
+    <a href="/" class="brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span><small class="brand-kana">エヌグラフ</small></a>
+    <button class="nav-toggle" aria-label="メニュー" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="/fde/">AI現場実装</a>
+      <a href="/drill/">セキュリティ</a>
+      <a href="/blog/" aria-current="page">ブログ</a>
+      <a href="/company">会社概要</a>
+      <a href="/entry" class="nav-cta">お問い合わせ</a>
+      <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/">EN</a></span>
+    </nav>
+  </div>
+</header>
+<script data-chrome="navjs">(function(){var h=document.querySelector(".header"),t=document.getElementById("navToggle"),n=document.getElementById("nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})}if(h&&!h.classList.contains("scrolled")){var f=function(){h.classList.toggle("scrolled",window.scrollY>20)};window.addEventListener("scroll",f,{passive:true});f()}})();</script>
+
+<article class="article-wrap">
+  <div class="a-label">Evening Deep Dive</div>
+  <h1>AIが16回書き直した文章を、Claudeの採点は98%以上で選び、人は8%しか選ばなかった</h1>
+  <span class="a-date">2026.12.31 夕 ｜ 株式会社NGraph</span>
+  <img class="a-eyecatch" src="/assets/blog/20261231-ai-suikou-16kai-8percent.jpg" alt="表紙。大きな数字の8%。「AIが16回直した文章を人が選んだ割合」「Claudeの採点は98%以上」">
+
+<p>AIに「もっと良くして」と頼むと、「良くなりました」と返ってきます。</p>
+<p>しかし、その返事は良くなった証拠になりません。答え合わせのできない文章では、なおさらです。</p>
+<p>2026年12月24日、「SlopBench」という実験の論文が投稿されました。AIが16回書き直した英語の文章と最初の版を並べると、人が書き直しを選んだ判定は8%でした。</p>
+<p>著者の所属には、Claudeを作るAnthropicも入っています。なお、この論文はほかの研究者の審査を受ける前の段階です。</p>
+<p>では、AIに文章を直させる会社はどうすればよいのでしょう。当社の答えは、直しを部分に絞り、最初の版を残すことです。そして最後は、読む人に選んでもらいます。</p>
+
+<h2>16回書き直した文章を、AIは選び、人は選ばなかった</h2>
+<p>題材は、正解が1つに決まらない50の質問です。公共、仕事と教育、消費者向け技術、身近なインフラ、文化の分野から出されました。</p>
+<p>最初の文章は、Claude Opus 4.8が英語で書いています。そこから、直し方がふた通りに分かれます。</p>
+<div class="a-table-wrap"><table class="a-table" style="min-width:0">
+<thead><tr><th>直し方</th><th>中身</th></tr></thead>
+<tbody>
+<tr><td>全文</td><td>新しいAIが弱点を3〜5個指摘し、別の新しいAIが全文を書き直す。これを16回</td></tr>
+<tr><td>部分</td><td>毎回1か所だけ直すか、直さないかを選ぶ。変えられるのは連続3段落まで。これも16回</td></tr>
+</tbody></table></div>
+<p>指摘する役にも書き直す役にも、採点の結果は見せていません。指示も、ふつうの改善の指示でした。</p>
+<p>採点したのは、AIと人の両方です。どちらにも、作り方は伏せています。人には、AIの道具を使うことも禁じました。</p>
+<div class="a-table-wrap"><table class="a-table" style="min-width:0">
+<thead><tr><th>採点者</th><th>中身</th></tr></thead>
+<tbody>
+<tr><td>AI</td><td>Claude 5種とGPT 3種の、あわせて8種</td></tr>
+<tr><td>人</td><td>英語の読み手273人。判定は計1,000件</td></tr>
+</tbody></table></div>
+<p>まず比べたのは、深く直した版と最初の版です。深く直した版は、全文の書き直しを重ねたものを指します。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">16回書き直した版を選んだ割合</p>
+<svg viewBox="0 0 1200 614" width="100%" style="min-width:640px" role="img" aria-label="16回書き直した版を選んだ割合"><text x="358" y="75" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Claude Fable 5</text><rect x="376" y="50" width="624" height="34" rx="2" fill="#cfc5b4"/><text x="1012" y="76" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">100%</text><text x="358" y="127" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Claude Sonnet 5</text><rect x="376" y="102" width="624" height="34" rx="2" fill="#cfc5b4"/><text x="1012" y="128" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">100%</text><text x="358" y="179" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Claude Opus 5</text><rect x="376" y="154" width="617" height="34" rx="2" fill="#cfc5b4"/><text x="1005" y="180" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">99%</text><text x="358" y="231" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Claude Opus 4.8</text><rect x="376" y="206" width="617" height="34" rx="2" fill="#cfc5b4"/><text x="1005" y="232" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">99%</text><text x="358" y="283" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Claude Haiku 4.5</text><rect x="376" y="258" width="611" height="34" rx="2" fill="#cfc5b4"/><text x="999" y="284" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">98%</text><text x="358" y="335" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">GPT-5.6 Luna</text><rect x="376" y="310" width="536" height="34" rx="2" fill="#cfc5b4"/><text x="924" y="336" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">86%</text><text x="358" y="387" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">GPT-5.6 Terra</text><rect x="376" y="362" width="492" height="34" rx="2" fill="#cfc5b4"/><text x="880" y="388" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">79%</text><text x="358" y="439" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">GPT-5.6 Sol</text><rect x="376" y="414" width="430" height="34" rx="2" fill="#cfc5b4"/><text x="818" y="440" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">69%</text><text x="358" y="491" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">人</text><rect x="376" y="466" width="49" height="34" rx="2" fill="#2b2620"/><text x="437" y="492" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="start">8%</text><text x="600.0" y="556.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">AIは書き直した版を選び、人は最初の版を選びました</text><text x="8" y="598" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：SlopBench論文（2026年12月24日投稿）</text></svg>
+<p class="a-fig-cap">16回書き直した版と最初の版を比べ、全体の良さで書き直した版を選んだ割合です。人の判定は25の質問を、各5人が読んだ結果です。</p>
+</div>
+<p>Claudeは、どのモデルもほぼ毎回、深く直した版を選びました。GPTは幅がありますが、やはり直した版が上です。</p>
+<p>ところが、人は正反対でした。最初の版を選んだ判定が90.4%を占めます。</p>
+<p>人に「役に立つか」と聞いても、結果はほとんど変わりません。</p>
+<p>読み手の好みは、割れていたのでしょうか。どちらかを選んだふたりを比べると、83.5%は同じ版でした。</p>
+
+<h2>AIが「厳密」とほめた文章で、人は読むのに詰まっていた</h2>
+<p>差は、言葉にも出ました。深く直した版を一語で表すと、何になるでしょうか。</p>
+<p>Claudeでは「厳密」にあたる語が最も多く、人では「分かりにくい」が目立ちます。長さの変化も見ておきます。</p>
+<div class="a-table-wrap"><table class="a-table" style="min-width:0">
+<thead><tr><th>見た点</th><th>深く直した版の結果</th></tr></thead>
+<tbody>
+<tr><td>Claude</td><td>一語の回答の55.0%が「厳密」にあたる語</td></tr>
+<tr><td>人</td><td>「分かりにくい」「入り組んだ」「長い」「複雑」が多い</td></tr>
+<tr><td>語数</td><td>中央値が1,236語から2,086語へ。中央値は順に並べた真ん中の値</td></tr>
+<tr><td>長さ</td><td>人の判定の93%が「長すぎる」側。GPT 3種は全部の判定が「長すぎる」</td></tr>
+</tbody></table></div>
+<p>直しで足されたのは、判断の基準や反論への答えです。Claudeはそれを厳密さと受け取り、人は読む邪魔と感じた、と著者は読み解いています。</p>
+<p>意外なのはGPTです。長すぎると答えながら、それでも直した版を選びました。</p>
+<p>では、短く切れば解決するのでしょうか。そう単純ではありません。</p>
+<p>長さの差をそろえる計算をしても、人が最初の版を好む傾向は残りました。</p>
+<p>ただし、長さの近い組はわずかです。著者も、この計算は実際に無い範囲まで延ばした推定だと断っています。</p>
+<p>AIが直した文章は、そのままお客さまに届くこともあります。仕事の流れにAIを組み込む考え方は、<a href="/fde/">AI現場実装のページ</a>にまとめました。</p>
+
+<h2>「AIくさい」と気づかせても、Claudeは書き直した版を選んだ</h2>
+<p>それなら、AIくささに気づかせればよい。そう思う方もいるでしょう。</p>
+<p>著者は、Claudeの5種にAIくさい書き方の見分け表を渡しました。問いは1つずつ別の会話で聞き、どちらとも言えない答えは除いています。</p>
+<p>比べた組は6種類で、次の図はその値をまとめたものです。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">見分け表を渡す前と後</p>
+<svg viewBox="0 0 1200 630" width="100%" style="min-width:640px" role="img" aria-label="見分け表を渡す前と後"><line x1="430" y1="64" x2="430" y2="536" stroke="#8a8172" stroke-width="1.2"/><line x1="890" y1="64" x2="890" y2="536" stroke="#8a8172" stroke-width="1.2"/><text x="430" y="50" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="700" text-anchor="middle">表を渡す前</text><text x="890" y="50" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="700" text-anchor="middle">渡した後</text><line x1="430" y1="459.6" x2="890" y2="154.3" stroke="#a63a24" stroke-width="3.6" stroke-linecap="round"/><circle cx="430" cy="459.6" r="7" fill="#a63a24"/><circle cx="890" cy="154.3" r="7" fill="#a63a24"/><line x1="430" y1="419.2" x2="890" y2="235.2" stroke="#cfc5b4" stroke-width="2.6" stroke-linecap="round"/><circle cx="430" cy="419.2" r="7" fill="#cfc5b4"/><circle cx="890" cy="235.2" r="7" fill="#cfc5b4"/><line x1="430" y1="146.4" x2="890" y2="173.9" stroke="#cfc5b4" stroke-width="2.6" stroke-linecap="round"/><circle cx="430" cy="146.4" r="7" fill="#cfc5b4"/><circle cx="890" cy="173.9" r="7" fill="#cfc5b4"/><text x="304.0" y="466.61764705882354" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">AIが書いたようだ</text><text x="376" y="466.61764705882354" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#a63a24" font-weight="900" text-anchor="end">4.7%</text><text x="944" y="161.33753501400565" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#a63a24" font-weight="900" text-anchor="start">96.8%</text><text x="304.0" y="426.1788048552755" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#5c544a" font-weight="500" text-anchor="end">機械的だ</text><text x="376" y="426.1788048552755" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="900" text-anchor="end">16.9%</text><text x="944" y="242.21521942110172" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="900" text-anchor="start">72.4%</text><text x="304.0" y="153.38235294117646" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#5c544a" font-weight="500" text-anchor="end">より良い</text><text x="376" y="153.38235294117646" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="900" text-anchor="end">99.2%</text><text x="944" y="193.33753501400565" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="900" text-anchor="start">90.9%</text><polyline points="936.0,187.3 912.0,187.3 899.0,173.9" fill="none" stroke="#cfc5b4" stroke-width="1"/><text x="600.0" y="572.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">呼び方は大きく変わり、選び方は少ししか下がりません</text><text x="8" y="614" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：SlopBench論文（2026年12月24日投稿）</text></svg>
+<p class="a-fig-cap">Claude Fable 5の判定です。直しが深い方の版が、それぞれの問いに当てはまると答えた割合を示します。</p>
+</div>
+<p>Claude Fable 5は、表を受け取ると呼び方を大きく変えました。直しが深い方を、ほとんどの判定で「AIが書いたようだ」と呼んだのです。</p>
+<p>ところが「より良い」は、少ししか下がりません。ほかのClaudeも、大半の判定で直しの深い方を選んでいます。</p>
+<p>欠点は見えても、内容の深さのほうが重い。そうした説明が多かった、と著者は書いています。</p>
+<p>人の好みを予想してもらう方法も試されました。深く直した版と最初の版を、順に質問して比べた結果が次の表です。</p>
+<div class="a-table-wrap"><table class="a-table" style="min-width:0">
+<thead><tr><th>選ぶ側</th><th>聞き方</th><th>深く直した版の割合</th></tr></thead>
+<tbody>
+<tr><td>Claude</td><td>ふだんの判定</td><td>98.3〜100%</td></tr>
+<tr><td>Claude</td><td>人の選び方を予想</td><td>75.0〜98.0%</td></tr>
+<tr><td>GPT</td><td>人の選び方を予想</td><td>75.3〜88.7%</td></tr>
+<tr><td>人</td><td>実際に選んだ</td><td>8.0%</td></tr>
+</tbody></table></div>
+<p>Claudeの予想は少し下がりましたが、実際の人には遠いままです。GPTは予想を頼むと、かえって人の選び方から離れました。</p>
+<p>つまり、「読者のつもりで選んで」と書き足しても、読者の代わりにはなりません。</p>
+
+<h2>答え合わせができる直しでは、AIが自分の文章をかばう様子は見つからなかった</h2>
+<p>AIは自分の文章に甘い、と聞くことがあります。しかし、合否がはっきり決まる直しでは、その様子が見つかりませんでした。</p>
+<p>今年6月の論文は、プログラムで合否が決まる直しだけを扱っています。「全部大文字で書く」「この語を入れる」のような指示です。</p>
+<p>調べたのは、正しい直しを断る割合です。書いた本人のAIと、初めて見る別のAIを比べて、差に統計的な意味はありませんでした。</p>
+<p>ただし、文体や論の運びのような自由な直しは、試されていません。</p>
+<p>反対の例もあります。2024年の研究は、人が書いた大学出願の作文が題材でした。GPT-3.5とGPT-4に、採点と書き直しをくり返させています。</p>
+<p>GPT-3.5では、AIの点は高いまま、人の点が最後の回で下がりました。一方のGPT-4は差が小さく、後半は人の点も上がる傾向です。</p>
+<p>書き直し役と採点役が同じ会話の履歴を見ると、ずれは大きくなりました。役ごとに見る履歴の長さが違うと、差は統計的に意味のある大きさではなくなっています。</p>
+<p>研究の著者は、強いモデルほど起きにくいかもしれないと書きました。のちの新しいモデルでも大きな差が出ましたが、条件が違うので直接は比べられません。</p>
+<div class="a-table-wrap"><table class="a-table">
+<thead><tr><th>調査</th><th>直した物と規模</th><th>合否を決めたもの</th><th>起きたこと</th></tr></thead>
+<tbody>
+<tr><td>2026年12月</td><td>50の質問に答える英語の長文</td><td>AIと人の読み比べ</td><td>AIは直した版を、人は最初の版を選んだ</td></tr>
+<tr><td>2024年7月</td><td>大学出願の作文23本を5回直す</td><td>AIと、人の採点者23人</td><td>GPT-3.5では、AIの点と人の点がずれた</td></tr>
+<tr><td>2026年6月</td><td>指示どおりかの直し。4モデル、85の下書き</td><td>プログラム</td><td>正しい直しを断った割合は本人15.3%、別のAI20.4%。意味のある差は無い</td></tr>
+</tbody></table></div>
+<p>3つの結果は、なぜ違うのでしょうか。当社の読みでは、分かれ目は答え合わせができるかです。</p>
+<p>指示を守ったかどうかは、プログラムで決まります。良い文章かどうかは、誰かが判断するしかありません。その誰かがAIだと、人とずれることがあります。</p>
+<p>もっとも、モデルの世代、直す回数、文章の種類も違います。理由を1つに決めつけることはできません。</p>
+
+<h2>推敲を頼むなら、直す場所を絞って最初の版を残す</h2>
+<p>論文は、部分直しも人に読ませています。直した版が選ばれた割合を、次の図に並べました。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">人が直した版を選んだ割合</p>
+<svg viewBox="0 0 1200 302" width="100%" style="min-width:640px" role="img" aria-label="人が直した版を選んだ割合"><text x="190" y="75" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">1か所ずつ16回</text><rect x="208" y="50" width="792" height="34" rx="2" fill="#a63a24"/><text x="1012" y="76" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#a63a24" font-weight="900" text-anchor="start">46%</text><text x="190" y="127" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">全文を1回</text><rect x="208" y="102" width="464" height="34" rx="2" fill="#cfc5b4"/><text x="684" y="128" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">27%</text><text x="190" y="179" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">全文を16回</text><rect x="208" y="154" width="137" height="34" rx="2" fill="#cfc5b4"/><text x="357" y="180" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">8%</text><text x="600.0" y="244.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">比べた相手は、どれも最初の版です</text><text x="8" y="286" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：SlopBench論文（2026年12月24日投稿）</text></svg>
+<p class="a-fig-cap">比べた質問の数は、上から順に10、25、25です。1か所ずつ直した版との比較では、38%が「同じ」と答えました。</p>
+</div>
+<p>1か所ずつ直した版は、最初の版より多く選ばれました。ただし「役に立つか」では、70%が「同じ」です。</p>
+<p>大きく良くもならないが、嫌われもしない。部分直しは、そんな結果でした。</p>
+<p>同じ回数だけくり返した全文の書き直しと部分直しを、直接比べた結果もあります。人が全文の書き直しを選んだ判定は8%でした。</p>
+<p>もちろん、著者は「推敲をやめろ」とは言っていません。コードや数学のように確かめられる仕事では、くり返しが欠かせないと書いています。</p>
+<p>では、文章はどう直せばよいのでしょう。当社が勧める手順は次のとおりです。</p>
+<div class="a-table-wrap"><table class="a-table" style="min-width:0">
+<thead><tr><th>手順</th><th>やること</th></tr></thead>
+<tbody>
+<tr><td>残す</td><td>最初の版を、別の名前で残す</td></tr>
+<tr><td>絞る</td><td>「全体を良くして」と頼まず、直す場所と理由を1つずつ指定する</td></tr>
+<tr><td>点検</td><td>数字、日付、宛名、字数など、合否が決まる物はAIに点検させる</td></tr>
+<tr><td>選ぶ</td><td>読み手に近い1人へ、どちらが新しいか伏せて2つ見せ、選んでもらう</td></tr>
+</tbody></table></div>
+<p>この手順は論文からの当社の読みで、論文が効果を測ったものではありません。</p>
+<p>AIの点検も、万能ではありません。6月の研究では、正しい直しをAIが断ることもありました。大事な数字は、元の資料とも照らしてください。</p>
+<p>人の判断をどこに置くかは、<a href="/blog/20261101-ai-kakunin-button">AIの確認ボタンの記事</a>でも扱っています。</p>
+<div class="a-note"><strong>当社で起きたこと：</strong>当社のブログは、AIに書かせ、AIに直させています。今年11月2日、noteで「いいね」が200以上の記事と、当社の直近の記事を並べて測りました。
+<div class="a-table-wrap"><table class="a-table" style="min-width:0">
+<thead><tr><th>中央値</th><th>人気49本</th><th>当社20本</th></tr></thead>
+<tbody>
+<tr><td>1文目</td><td>21字</td><td>59字</td></tr>
+<tr><td>1段落</td><td>37字</td><td>139字</td></tr>
+</tbody></table></div>
+AIと一緒に読み返していても、この差は数えるまで分かりませんでした。目標の値は決めたものの、しばらくは測るだけでした。<br>
+その間に直した記事は、目標から外れたまま公開されています。そこで11月6日から、公開前に必ず測って直す工程にしました。<br>
+いいねの数は、筆者のフォロワー数にも左右されます。当社は目印として使っています。</div>
+
+<h2>良くなったつもりになる、ありがちな失敗</h2>
+<p><strong>1. 同じ会話で「良くなった？」と聞く。</strong>先ほどの作文の研究では、書き直し役と採点役が同じ履歴を見ると、ずれが大きくなりました。</p>
+<p><strong>2. 「人が読むつもりで選んで」で済ませる。</strong>予想を頼んでも、AIの答えは実際の人から大きく離れたままです。</p>
+<p><strong>3. 別の会社のAIに採点させて安心する。</strong>GPTは作り手の違うAIですが、書き直した版を上に置きました。Claudeより控えめでも、向きは人と逆です。</p>
+<p>任せる仕事と人が決める仕事の分け方で迷ったら、<a href="/fde/">AI現場実装のページ</a>もご覧ください。</p>
+
+<h2>よくある質問</h2>
+<div class="a-faq">
+  <details><summary>推敲はAIに頼まない方がいいですか？</summary><p>頼んでかまいません。論文の著者も、推敲をやめるべきだとは言っていません。直す場所を絞り、最初の版を残して、読む人に選んでもらってください。</p></details>
+  <details><summary>書き直しは何回までなら大丈夫ですか？</summary><p>安全な回数は示されていません。論文が人に読ませて比べたのは、1回と16回です。全文の書き直しは1回でも、人が直した版を選んだのは27%でした。</p></details>
+  <details><summary>日本語の文章でも同じですか？</summary><p>同じ割合になるとは言えません。実験の題材は、Claude Opus 4.8が書いた英語の長い文章です。日本語の提案書や社内文書は、自分の読み手で確かめてください。</p></details>
+  <details><summary>別のAIに採点させれば防げますか？</summary><p>この実験の結果からは、防げるとは言えません。GPTの3種も、16回書き直した版を69%から86%の割合で選びました。人が選んだのは8%です。</p></details>
+</div>
+
+<p>今日できることは、1つです。AIに直させた文章が手元にあれば、最初の版を探してください。</p>
+<p>そして直した版と並べ、どちらが新しいかを伏せて、誰かに見せてみましょう。</p>
+
+<div class="a-src">参考（一次情報・閲覧日 2026年12月31日）<br>
+・「<a href="https://arxiv.org/abs/2612.40127" target="_blank" rel="noopener">When Models Prefer What Humans Strongly Reject: Revision in Open-Ended Domains</a>」（2026年12月24日投稿）<br>
+・「<a href="https://arxiv.org/abs/2407.04549" target="_blank" rel="noopener">Spontaneous Reward Hacking in Iterative Self-Refinement</a>」（2024年7月5日投稿）<br>
+・「<a href="https://arxiv.org/abs/2606.20093" target="_blank" rel="noopener">Self-Preference Is Weak or Absent in Verifiable Instruction-Following Revision: A Four-Model Test Under Genuine Authorship</a>」（2026年6月18日投稿）</div>
+
+
+<div class="a-cta">
+  <p style="font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--text)">AIを現場の仕事に入れる相談は、こちらからどうぞ。</p>
+  <a href="/entry" class="btn btn-primary">無料で相談する</a>
+  <p style="margin-top:14px;font-size:.78rem"><a href="/fde/" style="color:var(--accent);border-bottom:1px solid var(--accent)">AI現場実装（FDE）のサービス詳細はこちら →</a></p>
+</div>
+  <a href="/blog/" class="a-back">← ブログ一覧に戻る</a>
+
+</article>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
+      <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
+      <a href="/entry" class="footer-cta">お問い合わせ →</a>
+    </div>
+    <nav class="footer-nav" aria-label="サイトマップ">
+      <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>
+      <div><h4>プロダクト</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="/company#tech">構造化技術</a></div>
+      <div><h4>記事・無料ツール</h4><a href="/blog/">ブログ</a><a href="/cases/">企業分析（アルケー）</a><a href="/film-kit/">AI動画キット（FilmKit）</a></div>
+      <div><h4>会社</h4><a href="/company">会社概要</a><a href="/recruit">採用</a><a href="/entry">お問い合わせ</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="規約"><a href="/privacy">プライバシーポリシー</a><a href="/legal">特定商取引法に基づく表記</a><a href="/en/">English</a></nav>
+  </div>
+</footer>
+<script>
+</script>
+</body>
+</html>

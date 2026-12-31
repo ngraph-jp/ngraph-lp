@@ -865,6 +865,13 @@
   "sub": "Googleが12月29日に公表",
   "title": "Geminiのコード、持ち出し元は試験用の環境"
  },
+ "20261231-ai-suikou-16kai-8percent": {
+  "article_h1": "AIが16回書き直した文章を、Claudeの採点は98%以上で選び、人は8%しか選ばなかった",
+  "fs": 54,
+  "pattern": "c7-bignumber",
+  "sub": "Claudeの採点は98%以上",
+  "title": "AIが16回直した文章を人が選んだ割合"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,
