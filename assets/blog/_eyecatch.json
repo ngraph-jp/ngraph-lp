@@ -872,6 +872,13 @@
   "sub": "Claudeの採点は98%以上",
   "title": "AIが16回直した文章を人が選んだ割合"
  },
+ "20270101-gemini-25-pro-jidou-tsukekae": {
+  "article_h1": "Gemini 2.5 Proと書いたままのコードにも、1月1日からの2倍の料金がかかる",
+  "fs": 71,
+  "pattern": "c7-memo",
+  "sub": "古いモデル名は、Googleが付け替える",
+  "title": "Gemini 2.5 Proと書いたコードにも1月1日からの2倍の料金がかかる"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,
