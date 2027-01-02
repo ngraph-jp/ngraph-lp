@@ -879,6 +879,13 @@
   "sub": "古いモデル名は、Googleが付け替える",
   "title": "Gemini 2.5 Proと書いたコードにも1月1日からの2倍の料金がかかる"
  },
+ "20270102-claude-chat-title-sift": {
+  "article_h1": "Claudeが不正検知の会社に渡していたのは、会話ではなくチャットの題名だった",
+  "fs": 66,
+  "pattern": "c7-document",
+  "sub": "題名の共有",
+  "title": "Claudeが渡していたのは、会話ではなく題名だった"
+ },
  "ai-and-humans": {
   "article_h1": "AIは仕事を奪わない、時間を返す——現場で決めた「AIに任せる仕事・人が握る仕事」の線引き",
   "fs": null,

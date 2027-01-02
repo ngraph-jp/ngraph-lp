@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L96HMXRK1D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L96HMXRK1D');
+</script>
+
+
+<title>Claudeが不正検知の会社に渡していたのは、会話ではなくチャットの題名だった | NGraphブログ</title>
+<meta name="description" content="Anthropicは、Claudeのチャットの題名を不正検知の委託先へ意図せず送っていたと説明しました。対象の使い方と期間、今日確かめる事をまとめます。">
+<meta property="og:title" content="Claudeが不正検知の会社に渡していたのは、会話ではなくチャットの題名だった | NGraphブログ">
+<meta property="og:description" content="Anthropicは、Claudeのチャットの題名を不正検知の委託先へ意図せず送っていたと説明しました。対象の使い方と期間、今日確かめる事をまとめます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ngraph.jp/blog/20270102-claude-chat-title-sift">
+<meta property="og:site_name" content="株式会社NGraph">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ngraph.jp/assets/blog/20270102-claude-chat-title-sift.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ngraph.jp/blog/20270102-claude-chat-title-sift">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ngraph-zen.css?v=26">
+<style>.a-faq details{border:1px solid var(--border);border-radius:3px;background:var(--bg-card);margin-bottom:10px;padding:0 18px}.a-faq summary{font-family:var(--serif);font-size:.92rem;font-weight:700;line-height:1.7;padding:14px 0;cursor:pointer;list-style:none;position:relative;padding-right:26px}.a-faq summary::after{content:"＋";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--accent)}.a-faq details[open] summary::after{content:"−"}.a-faq details p{font-size:.86rem;color:var(--text-2);line-height:2;padding:0 0 16px}.a-note{background:rgba(166,58,36,.05);border-left:2.5px solid var(--accent);padding:16px 20px;border-radius:0 3px 3px 0;font-size:.88rem;color:var(--text-2);line-height:2.1;margin:26px 0}.a-note strong{color:var(--text)}.a-table-wrap{overflow-x:auto;margin:18px 0}.a-table{width:100%;border-collapse:collapse;font-size:.84rem}.a-table th,.a-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;line-height:1.8;color:var(--text-2)}.a-table th{background:rgba(166,58,36,.05);color:var(--text);font-weight:700;white-space:nowrap}.a-eyecatch{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:4px;margin:24px 0 8px}.a-fig-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:22px 18px 14px;margin:26px 0;overflow-x:auto}.a-fig-title{font-family:var(--serif);font-size:.95rem;font-weight:700;text-align:center;margin-bottom:10px;color:var(--text)}.a-fig-cap{font-size:.8rem;color:var(--text-3);line-height:1.95;margin-top:10px}.a-src{border-top:1px solid var(--border);margin-top:34px;padding-top:16px;font-size:.78rem;color:var(--text-3);line-height:2}.a-src a{color:var(--text-3);text-decoration:underline}.a-toc{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:16px 20px;margin:20px 0;font-size:.86rem;color:var(--text-2);line-height:2}.a-toc strong{color:var(--text)}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Claudeが不正検知の会社に渡していたのは、会話ではなくチャットの題名だった",
+ "image": "https://ngraph.jp/assets/blog/20270102-claude-chat-title-sift.jpg",
+ "description": "Anthropicは、Claudeのチャットの題名を不正検知の委託先へ意図せず送っていたと説明しました。対象の使い方と期間、今日確かめる事をまとめます。",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "inLanguage": "ja",
+ "mainEntityOfPage": "https://ngraph.jp/blog/20270102-claude-chat-title-sift",
+ "author": {
+  "@type": "Person",
+  "name": "髙橋 真吾",
+  "jobTitle": "代表取締役",
+  "url": "https://ngraph.jp/company#team",
+  "worksFor": {
+   "@type": "Organization",
+   "name": "株式会社NGraph",
+   "url": "https://ngraph.jp/"
+  }
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "株式会社NGraph",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://ngraph.jp/assets/ngraph-logo-circle.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "会話の中身も渡ったのですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Anthropicは、会話の全文は共有していないと説明しています。ただし題名は、入力した文をそのまま引用することがあります。本文の一部が題名に出ていないかは、自分の一覧で確かめてください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "APIで使っている会社も対象ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "題名は、Claude APIからは共有されていないと説明されています。APIのリクエストと応答も同じです。ただし開発者向けの管理画面Claude Consoleでは、ページのアドレスに検索の文字などが含まれた可能性があります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "シークレットチャットの題名も送られたのですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "今回のヘルプには、その記述が見当たりません。シークレットチャットは履歴にもメモリにも残りませんが、既定で30日は保持されます。今回の件の回避策になるとは言えません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "渡ったデータは、もう消えたのですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Anthropicは、Siftが速やかな削除に協力していると書いています。削除が終わったとは書かれていません。調査も続いていて、追加で分かればページを更新するそうです。"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="header scrolled">
+  <div class="header-inner">
+    <a href="/" class="brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span><small class="brand-kana">エヌグラフ</small></a>
+    <button class="nav-toggle" aria-label="メニュー" id="navToggle">☰</button>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="/fde/">AI現場実装</a>
+      <a href="/drill/">セキュリティ</a>
+      <a href="/blog/" aria-current="page">ブログ</a>
+      <a href="/company">会社概要</a>
+      <a href="/entry" class="nav-cta">お問い合わせ</a>
+      <span class="lang-switch"><span class="on">JA</span><span class="sep">/</span><a href="/en/">EN</a></span>
+    </nav>
+  </div>
+</header>
+<script data-chrome="navjs">(function(){var h=document.querySelector(".header"),t=document.getElementById("navToggle"),n=document.getElementById("nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.tagName==="A")n.classList.remove("open")})}if(h&&!h.classList.contains("scrolled")){var f=function(){h.classList.toggle("scrolled",window.scrollY>20)};window.addEventListener("scroll",f,{passive:true});f()}})();</script>
+
+<article class="article-wrap">
+  <div class="a-label">Evening Deep Dive</div>
+  <h1>Claudeが不正検知の会社に渡していたのは、会話ではなくチャットの題名だった</h1>
+  <span class="a-date">2027.01.02 夕 ｜ 株式会社NGraph</span>
+  <img class="a-eyecatch" src="/assets/blog/20270102-claude-chat-title-sift.jpg" alt="表紙。Claudeが渡していたのは、会話ではなく題名だった。不正検知の会社へ、2024年6月から2026年12月">
+
+<p>Claudeのチャットの題名が、外の会社へ渡っていました。</p>
+<p>Anthropicが公式ヘルプで説明しています。渡した先は、偽のアカウントや不正を見つけるために使う委託先のSiftです。委託先は、仕事の一部を任せる外部の会社を指します。</p>
+<p>会話の全文は渡っていません。それでも、題名には仕事の中身が出ることがあります。しかも今回は、法人向けのプランも範囲に入りました。</p>
+<p>当社も、毎日の仕事でClaudeを使っています。社長や担当者が今日確かめる事を、順に書きます。</p>
+<div class="a-toc"><strong>この記事でわかること</strong><br>
+1. 何が渡り、何が渡っていないか<br>
+2. 自社の使い方が範囲に入るか<br>
+3. 今日やる事と、やりがちな失敗</div>
+
+<h2>渡ったのは会話の全文ではなく、題名などでした</h2>
+<p>同社は、意図せず送っていたと書いています。Siftに全部は要らないデータで、送るべきではなかった、という説明です。</p>
+<p>渡った題名は、チャット、プロジェクト、アーティファクトの3つ。アーティファクトは、Claudeが作る文書や画面などの成果物のことです。</p>
+<div class="a-table-wrap"><table class="a-table" style="min-width:0">
+<thead><tr><th>種類</th><th>中身</th><th>条件</th></tr></thead>
+<tbody>
+<tr><td>題名</td><td>チャット、プロジェクト、成果物の題名</td><td>下の章の使い方と期間</td></tr>
+<tr><td>アドレス</td><td>入力済みの文が含まれた可能性</td><td>文が付いたリンクから開いた場合</td></tr>
+<tr><td>管理画面</td><td>検索の文字、利用状況の絞り込み、共有リンクの入力の冒頭</td><td>Claude Console。含まれた可能性</td></tr>
+<tr><td>位置</td><td>端末の位置</td><td>限られた場合。スマホアプリに位置情報を許可した人</td></tr>
+<tr><td>全文</td><td>会話の全文</td><td>共有していないと説明</td></tr>
+</tbody></table></div>
+<p>では、題名とは何でしょうか。多くの場合は、Claudeが自動で付けた短い要約です。</p>
+<p>ただし、入力した文をそのまま引用することがあります。利用者が自分で直すことも可能です。つまり、書いた言葉が題名に残る場合があります。</p>
+<p>位置については、2025年9月から2026年7月に公開されたアプリが対象です。Siftが端末の位置を集めた可能性がある、と書かれています。</p>
+<p>Anthropicによると、Siftは題名のデータをモデルの学習に使わないと同社に保証しました。開発者向けのAPIについては、リクエストも応答も共有していないそうです。APIは、自社のシステムからAIを呼び出す窓口を指します。</p>
+<p>第三者の記録もあります。ある開発者が、自分のMacのClaude Desktopに残った通信の控えを<a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence" target="_blank" rel="noopener">GitHubで公開</a>しました。</p>
+<p>題名がアカウントの識別子などと一緒に送られていた、という主張です。会話の本文はその通信に入っていなかった、と本人も書いています。これはAnthropicの説明ではなく、当社も検証していません。</p>
+
+<h2>対象の期間は、使い方ごとに違います</h2>
+<p>自社は入るのでしょうか。まず、社員がどこでClaudeを開いているかを見てください。</p>
+<div class="a-table-wrap"><table class="a-table" style="min-width:0">
+<thead><tr><th>使い方</th><th>対象の期間</th></tr></thead>
+<tbody>
+<tr><td>Web版とClaude Desktop</td><td>全プラン。2024年6月〜2026年12月</td></tr>
+<tr><td>Web版のClaude Code</td><td>2026年1月〜5月</td></tr>
+<tr><td>Claude Desktop上のClaude Code</td><td>2026年1月〜12月</td></tr>
+<tr><td>Claude Duet（WebとDesktop）</td><td>2026年9月〜12月</td></tr>
+</tbody></table></div>
+<div class="a-fig-wrap">
+<p class="a-fig-title">いちばん長いのは、Web版とDesktopの31か月</p>
+<svg viewBox="0 0 1200 354" width="100%" style="min-width:640px" role="img" aria-label="いちばん長いのは、Web版とDesktopの31か月"><text x="421" y="75" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Web版とDesktop</text><rect x="439" y="50" width="561" height="34" rx="2" fill="#a63a24"/><text x="1012" y="76" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#a63a24" font-weight="900" text-anchor="start">31か月</text><text x="421" y="127" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">DesktopのClaude Code</text><rect x="439" y="102" width="217" height="34" rx="2" fill="#cfc5b4"/><text x="668" y="128" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">12か月</text><text x="421" y="179" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Web版のClaude Code</text><rect x="439" y="154" width="90" height="34" rx="2" fill="#cfc5b4"/><text x="541" y="180" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">5か月</text><text x="421" y="231" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="end">Claude Duet</text><rect x="439" y="206" width="72" height="34" rx="2" fill="#cfc5b4"/><text x="523" y="232" font-family="'Zen Kaku Gothic New',sans-serif" font-size="24" fill="#8a8172" font-weight="900" text-anchor="start">4か月</text><text x="600.0" y="296.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">同じ件でも、使い方で期間が違います</text><text x="8" y="338" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：Anthropic公式ヘルプの対象期間から当社が計算</text></svg>
+<p class="a-fig-cap">期間の両端の月を含めて数えました。当社の計算です。Claude APIやターミナルのClaude Codeは、題名を共有していない経路です。</p>
+</div>
+<p>一方で、題名を共有していないと書かれた経路もあります。</p>
+<ul>
+<li>Claude API</li>
+<li>Amazon Bedrock、Google Vertex AI、Microsoft Foundry</li>
+<li>ターミナルで使うClaude Code</li>
+<li>Claude Desktopを第三者の基盤につなぐモード</li>
+<li>Claude for Government</li>
+</ul>
+<p>同じClaude Codeでも、開く場所で扱いが違います。ターミナルは対象外の経路ですが、DesktopとWeb版は期間つきで対象です。</p>
+<p>社内でAIの使い方が把握できていないなら、仕事の流れから整理する方法があります。<a href="/fde/">AI現場実装のページ</a>にまとめました。</p>
+
+<h2>法人プランでも、今回は範囲に入ります</h2>
+<p>「会社で契約しているから大丈夫」と思うかもしれません。今回は、そうとは言えません。</p>
+<p>12月29日に当社は、<a href="/blog/20261229-claude-desktop-tanmatsu-chosa-kojin-plan">Claudeアプリの端末調査の記事</a>を出しました。これは今回とは別の件です。</p>
+<p>端末調査のテストは、2026年12月15日から27日まで。対象は個人プランのアカウントの10%未満で、TeamとEnterpriseでは動かしていないという説明でした。</p>
+<p>題名の件は違います。Web版とClaude Desktopは、全プランが対象です。</p>
+<div class="a-fig-wrap">
+<p class="a-fig-title">12月の端末調査と違い、題名の件は法人プランも入る</p>
+<svg viewBox="0 0 1200 630" width="100%" style="min-width:640px" role="img" aria-label="12月の端末調査と違い、題名の件は法人プランも入る"><rect x="300" y="50" width="620" height="424" fill="none" stroke="#8a8172" stroke-width="1"/><rect x="300" y="50" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="455.0" y="147.91500000000002" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">端末調査：個人プランの一</text><text x="455.0" y="178.365" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">部が対象</text><rect x="610.0" y="50" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="765.0" y="147.91500000000002" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">端末調査：法人向けは動か</text><text x="765.0" y="178.365" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">さず</text><rect x="300" y="262.0" width="310.0" height="212.0" fill="rgba(92,84,74,.05)"/><text x="455.0" y="375.14" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#2b2620" font-weight="700" text-anchor="middle">題名の共有：範囲に入る</text><rect x="610.0" y="262.0" width="310.0" height="212.0" fill="rgba(166,58,36,.08)"/><text x="765.0" y="375.14" font-family="'Zen Kaku Gothic New',sans-serif" font-size="21" fill="#a63a24" font-weight="700" text-anchor="middle">題名の共有：範囲に入る</text><line x1="610.0" y1="50" x2="610.0" y2="474" stroke="#2b2620" stroke-width="1.4"/><line x1="300" y1="262.0" x2="920" y2="262.0" stroke="#2b2620" stroke-width="1.4"/><text x="610.0" y="512" font-family="'Zen Kaku Gothic New',sans-serif" font-size="20" fill="#5c544a" font-weight="500" text-anchor="middle">左が個人プラン、右がTeamとEnterprise</text><text x="600.0" y="572.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">法人契約だから関係ない、とは言えません</text><text x="8" y="614" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：Anthropicの2つの公式説明から当社が整理</text></svg>
+<p class="a-fig-cap">下の段はWeb版とClaude Desktopの話です。上の段と下の段は、別の件です。</p>
+</div>
+<p>見分けるポイントは何でしょうか。私たちは、件ごとに対象の表を読み直すことだと考えます。</p>
+<p>前の件で外れたプランが、次の件でも外れるとは限りません。法人契約の会社も、今回は社員の使い方を確かめましょう。</p>
+
+<h2>委託先の一覧に社名はあり、渡す項目は見えませんでした</h2>
+<p>Siftは、隠れた相手だったのでしょうか。そうではありません。</p>
+<p>当社は2027年1月2日に、Anthropicの<a href="https://trust.anthropic.com/subprocessors" target="_blank" rel="noopener">委託先の一覧</a>を開きました。載っていたのは22件。Siftの欄は、次の表示でした。</p>
+<div class="a-table-wrap"><table class="a-table" style="min-width:0">
+<thead><tr><th>欄</th><th>Siftの表示</th></tr></thead>
+<tbody>
+<tr><td>対象の製品</td><td>All products except Claude for Government</td></tr>
+<tr><td>用途</td><td>Fraud and abuse detection</td></tr>
+<tr><td>場所</td><td>United States</td></tr>
+</tbody></table></div>
+<p>用途は、不正と悪用の検知という意味です。同じ用途が付く会社は、全部で5件ありました。Sift、Arkose Labs、Persona、Yoti、hCaptchaです。PersonaとYotiの対象は、Free、Pro、Maxと書かれています。</p>
+<p>各社の欄にあるのは、社名、対象の製品、用途、場所とリンクです。閲覧した一覧の表示には、渡すデータの項目の欄は見当たりませんでした。</p>
+<p>ここが、当社がいちばん気になった点です。一覧を読めば「誰に」は分かります。「何を」までは、この表示から読み取れませんでした。</p>
+<p>もちろん、載っていたから問題ないという話ではありません。同社自身が、送るべきではなかったと書いています。</p>
+<p>なお、全部の委託先と共有しているデータは監査中だそうです。監査は、中身を調べ直す点検のこと。追加で分かれば知らせる、とあります。</p>
+
+<h2>題名だけでも、仕事の中身はどこまで読めるか</h2>
+<p>「題名くらいなら平気」でしょうか。当社の手元で数えてみました。</p>
+<div class="a-note"><strong>当社で数えたこと：</strong>2027年1月2日、当社のClaude Desktop上のClaude Codeで、一覧の新しい順に200本の題名を集計しました。<br>
+定時作業の題名と重複を除くと、85種類です。あらかじめ決めた18語のどれかを含むかを調べました。見積、請求、提案、契約、応募、プレゼン、報告、訪問、メールなどです。<br>
+当てはまったのは31種類。85のうち36%でした。<br>
+題名は、自動で付いたものと自分たちで付けたものが混ざっています。実際に送られたかは、当社の側では確かめていません。</div>
+<div class="a-fig-wrap">
+<p class="a-fig-title">当社の題名は、36%に仕事の言葉があった</p>
+<svg viewBox="0 0 1200 630" width="100%" style="min-width:640px" role="img" aria-label="当社の題名は、36%に仕事の言葉があった"><circle cx="330" cy="289" r="128" fill="none" stroke="#ddd5c6" stroke-width="40"/><circle cx="330" cy="289" r="128" fill="none" stroke="#a63a24" stroke-width="40" stroke-dasharray="289.5 514.7" transform="rotate(-90 330 289)" stroke-linecap="butt"/><text x="330" y="311" font-family="'Zen Kaku Gothic New',sans-serif" font-size="66" fill="#a63a24" font-weight="900" text-anchor="middle">36%</text><text x="660" y="263" font-family="'Zen Kaku Gothic New',sans-serif" font-size="30" fill="#2b2620" font-weight="700" text-anchor="start">仕事の言葉を含む題名</text><text x="600.0" y="572.0" font-family="'Zen Old Mincho',serif" font-size="24" fill="#2b2620" font-weight="900" text-anchor="middle">85種類のうち31種類でした</text><text x="8" y="614" font-family="'Zen Kaku Gothic New',sans-serif" font-size="13" fill="#8a8172" font-weight="400" text-anchor="start">出所：当社集計（2027年1月2日）</text></svg>
+<p class="a-fig-cap">言葉が入っているかを数えただけの目安です。題名が実際に送られたかは、確かめていません。</p>
+</div>
+<p>正直に言うと、思ったより多いと感じました。題名は目次のつもりで付けるものです。外へ出る文字だとは考えていませんでした。</p>
+<p>例えば「A社向け見積の値引き案」という題名があるとします。本文がなくても、相手と用件と方針が1行で伝わります。</p>
+<p>御社の一覧はどうでしょうか。まず20本ほど開いて、相手の名前や金額があるかを見てください。</p>
+<p>法令や取引先との約束に当たるかは、題名の中身と契約で変わります。心配な題名があれば、担当者や専門家に確かめてください。</p>
+
+<h2>今日やる事は5つ。よくある失敗は3つです</h2>
+<p>上の2つは、すぐ終わる作業です。残りは社内の決まりと確認になります。</p>
+<ol>
+<li>開いているタブを読み込み直し、Claude Desktopを再起動する。iOSとAndroidのアプリは1.260709以降にする</li>
+<li>スマホの設定で、Claudeに位置情報を許しているかを見直す。要らなければ切る</li>
+<li>入力済みの文が付いたリンクに、社内の情報を入れない</li>
+<li>題名に相手の名前、金額、個人名を入れないと決める</li>
+<li>使っているAIや業務ソフトの委託先一覧を開き、どの項目を渡すかを尋ねる</li>
+</ol>
+<p>題名の決まりには、続きがあります。題名は入力した文を引くことがあるので、頼み始めの1文にも固有の名前を書かないのが安全だと当社は考えます。</p>
+<p>入力済みのリンクとは、開くと入力欄に文が入った状態になるリンクです。社内の手順書に貼っているなら、中の文を確かめましょう。</p>
+<p>委託先に尋ねる文は短くて足ります。「御社の委託先のうち、当社の入力や題名を受け取る会社と、その項目を教えてください」。</p>
+<p>続いて、失敗の話です。</p>
+<p><strong>1. 題名を後から直せば済むと思う。</strong>渡った後の分は、手元で直しても取り戻せないというのが当社の見方です。削除は、AnthropicとSiftの対応になります。</p>
+<p><strong>2. 法人プランだから関係ないと思う。</strong>Web版とDesktopは、全プランが対象でした。</p>
+<p><strong>3. 「本文は送っていない」で確認を終える。</strong>題名、アドレス、位置のそれぞれに条件があります。表の行を1つずつ当てはめてください。</p>
+<p>どの業務にAIを使い、何を入れないか。この線引きから一緒に決めたい場合は、<a href="/fde/">AI現場実装のページ</a>をご覧ください。</p>
+
+<h2>よくある質問</h2>
+<div class="a-faq">
+  <details><summary>会話の中身も渡ったのですか？</summary><p>Anthropicは、会話の全文は共有していないと説明しています。ただし題名は、入力した文をそのまま引用することがあります。本文の一部が題名に出ていないかは、自分の一覧で確かめてください。</p></details>
+  <details><summary>APIで使っている会社も対象ですか？</summary><p>題名は、Claude APIからは共有されていないと説明されています。APIのリクエストと応答も同じです。ただし開発者向けの管理画面Claude Consoleでは、ページのアドレスに検索の文字などが含まれた可能性があります。</p></details>
+  <details><summary>シークレットチャットの題名も送られたのですか？</summary><p>今回のヘルプには、その記述が見当たりません。シークレットチャットは履歴にもメモリにも残りませんが、既定で30日は保持されます。今回の件の回避策になるとは言えません。</p></details>
+  <details><summary>渡ったデータは、もう消えたのですか？</summary><p>Anthropicは、Siftが速やかな削除に協力していると書いています。削除が終わったとは書かれていません。調査も続いていて、追加で分かればページを更新するそうです。</p></details>
+</div>
+
+<p>今日は、Claudeの一覧を開いて題名を20本読んでみてください。直す決まりは、そこから見えてきます。</p>
+
+<div class="a-src">参考（一次情報・閲覧日 2027年1月2日）<br>
+・Anthropic「<a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" target="_blank" rel="noopener">Chat titles and location data erroneously shared with our fraud prevention provider</a>」（2027年1月1日更新）<br>
+・Anthropic「<a href="https://trust.anthropic.com/subprocessors" target="_blank" rel="noopener">Anthropic Trust Center</a>」（委託先の一覧）<br>
+・Anthropic「<a href="https://support.claude.com/en/articles/12260368-use-incognito-chats" target="_blank" rel="noopener">Use incognito chats</a>」（2026年12月1日）<br>
+第三者の記録（Anthropicの説明ではありません）<br>
+・GitHub「<a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence" target="_blank" rel="noopener">claude-sift-beacon-evidence</a>」</div>
+
+
+<div class="a-cta">
+  <p style="font-family:var(--serif);font-size:1.02rem;font-weight:700;color:var(--text)">AIを現場の仕事に入れる相談は、こちらからどうぞ。</p>
+  <a href="/entry" class="btn btn-primary">無料で相談する</a>
+  <p style="margin-top:14px;font-size:.78rem"><a href="/fde/" style="color:var(--accent);border-bottom:1px solid var(--accent)">AI現場実装（FDE）のサービス詳細はこちら →</a></p>
+</div>
+  <a href="/blog/" class="a-back">← ブログ一覧に戻る</a>
+
+</article>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="/" class="footer-brand"><img src="/assets/ngraph-logo-circle.png" alt=""><span>NGraph</span></a>
+      <p class="footer-tag">現実世界の意味を、AIが読める形に。</p>
+      <p class="footer-addr"><span class="biz">株式会社NGraph</span><span class="nb">〒918-8231 福井県福井市問屋町1丁目124番地</span> <span class="nb">ラフォーレ北野201</span></p>
+      <a href="/entry" class="footer-cta">お問い合わせ →</a>
+    </div>
+    <nav class="footer-nav" aria-label="サイトマップ">
+      <div><h4>サービス</h4><a href="/fde/">AI現場実装（FDE）</a><a href="/drill/">NGraph Cyber Drill</a><a href="/localai/">Local AI Pack</a><a href="/starter/">生成AI導入 初期セット</a></div>
+      <div><h4>プロダクト</h4><a href="https://nicomachos.com/" target="_blank" rel="noopener">Teles</a><a href="https://autowrite.jp/" target="_blank" rel="noopener">AutoWrite</a><a href="/company#tech">構造化技術</a></div>
+      <div><h4>記事・無料ツール</h4><a href="/blog/">ブログ</a><a href="/cases/">企業分析（アルケー）</a><a href="/film-kit/">AI動画キット（FilmKit）</a></div>
+      <div><h4>会社</h4><a href="/company">会社概要</a><a href="/recruit">採用</a><a href="/entry">お問い合わせ</a></div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NGraph Inc.</span>
+    <nav aria-label="規約"><a href="/privacy">プライバシーポリシー</a><a href="/legal">特定商取引法に基づく表記</a><a href="/en/">English</a></nav>
+  </div>
+</footer>
+<script>
+</script>
+</body>
+</html>
